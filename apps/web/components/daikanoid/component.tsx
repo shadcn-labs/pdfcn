@@ -61,8 +61,9 @@ export const Daikanoid = ({
     const paddle = new Paddle();
     const ui = new UI(state);
     const monoFont =
-      getComputedStyle(document.body).getPropertyValue("--font-mono").trim() ||
-      "monospace";
+      getComputedStyle(document.body)
+        .getPropertyValue("--font-goeist-mono")
+        .trim() || "monospace";
 
     let animationFrame = 0;
     let disposed = false;

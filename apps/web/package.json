@@ -22,6 +22,7 @@
     "cn": "^0.2.6",
     "fumadocs-core": "^16.8.4",
     "fumadocs-mdx": "^14.3.1",
+    "goeist": "^0.1.0",
     "jiti": "^2.6.1",
     "jotai": "^2.19.1",
     "lru-cache": "^11.3.5",
