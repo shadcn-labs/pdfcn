@@ -22,6 +22,7 @@ const eventSchema = z.object({
     "copy_registry_command",
     "keyboard_shortcut_navigate",
     "copy_agent_prompt",
+    "subscribe_weekly",
   ]),
   properties: z
     .record(
