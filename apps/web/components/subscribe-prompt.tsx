@@ -147,7 +147,10 @@ export const SubscribePrompt = () => {
             className="text-muted-foreground hover:text-foreground h-auto w-fit gap-1 p-0 px-0 text-xs font-medium hover:no-underline has-[>svg]:px-0"
           >
             <a
-              href={addQueryParams(LINK.SHADCN_WEEKLY_LATEST_ISSUE, UTM_PARAMS)}
+              href={addQueryParams(
+                LINK.SHADCN_WEEKLY_LATEST_ISSUE,
+                UTM_PARAMS.SOURCE
+              )}
               target="_blank"
               rel="noreferrer"
             >
@@ -233,7 +236,7 @@ export const SubscribePrompt = () => {
               className="flex-1 justify-center"
             >
               <a
-                href={addQueryParams(LINK.X_SHADCN_LABS, UTM_PARAMS)}
+                href={addQueryParams(LINK.X_SHADCN_LABS, UTM_PARAMS.SOURCE)}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Follow Shadcn Labs on X"
@@ -249,7 +252,7 @@ export const SubscribePrompt = () => {
               className="flex-1 justify-center"
             >
               <a
-                href={addQueryParams(LINK.GITHUB, UTM_PARAMS)}
+                href={addQueryParams(LINK.GITHUB, UTM_PARAMS.SOURCE)}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Star pdfcn on GitHub"
