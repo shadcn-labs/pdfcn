@@ -43,6 +43,16 @@ const cornerButton =
 const easeOut = [0.23, 1, 0.32, 1] as const;
 
 /*
+ * The confirmation replaces the form (and its focused Subscribe button), so it
+ * takes focus itself whenever it appears: screen readers announce it and the
+ * next Tab reaches "Read the latest issue". A stable function, so React calls
+ * it on mount only, not on every render.
+ */
+const focusOnMount = (node: HTMLElement | null) => {
+  node?.focus({ preventScroll: true });
+};
+
+/*
  * How the views swap: clicks slide in the direction of travel, reduced motion
  * only fades, and keyboard (Escape, Enter/Space) swaps instantly. Movement is
  * a transform, so it runs on the compositor, and a 2px blur blends the
@@ -299,8 +309,10 @@ export const SubscribePrompt = () => {
           </span>
           <output className="flex flex-col gap-1">
             <h2
+              ref={focusOnMount}
               id="subscribe-prompt-title"
-              className="text-[17px] font-semibold tracking-tight text-balance"
+              tabIndex={-1}
+              className="text-[17px] font-semibold tracking-tight text-balance outline-none"
             >
               Thanks for subscribing!
             </h2>
