@@ -44,12 +44,21 @@ const easeOut = [0.23, 1, 0.32, 1] as const;
 
 /*
  * The confirmation replaces the form (and its focused Subscribe button), so it
- * takes focus itself whenever it appears: screen readers announce it and the
- * next Tab reaches "Read the latest issue". A stable function, so React calls
- * it on mount only, not on every render.
+ * takes focus itself when it appears: screen readers announce it and the next
+ * Tab reaches "Read the latest issue". Only while the visitor is still in the
+ * prompt, though: if they moved on to something else on the page while the
+ * request was pending, focus stays there. A stable function, so React calls it
+ * on mount only, not on every render.
  */
 const focusOnMount = (node: HTMLElement | null) => {
-  node?.focus({ preventScroll: true });
+  const active = document.activeElement;
+  const inPrompt =
+    !active ||
+    active === document.body ||
+    node?.closest("dialog")?.contains(active);
+  if (node && inPrompt) {
+    node.focus({ preventScroll: true });
+  }
 };
 
 /*
