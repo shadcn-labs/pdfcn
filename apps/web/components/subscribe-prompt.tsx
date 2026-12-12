@@ -10,7 +10,7 @@ import {
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { Variants } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import {
@@ -93,20 +93,17 @@ export const SubscribePrompt = () => {
   const [view, setView] = useState<"main" | "weekly">("main");
   const [direction, setDirection] = useState(1);
   const weeklyCard = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   /*
-   * The card animates to the height of the view inside it instead of jumping:
-   * the incoming view is measured, and the leaving one is ignored.
+   * The card animates to the height of the views wrapper instead of jumping.
+   * The leaving view is taken out of the flow while it exits (popLayout), so
+   * the wrapper is always as tall as the current view.
    */
-  const [viewNode, setViewNode] = useState<HTMLDivElement | null>(null);
+  const [views, setViews] = useState<HTMLDivElement | null>(null);
   const [viewHeight, setViewHeight] = useState<number | "auto">("auto");
-  const trackView = useCallback((node: HTMLDivElement | null) => {
-    if (node) {
-      setViewNode(node);
-    }
-  }, []);
 
   useEffect(() => {
-    if (!viewNode) {
+    if (!views) {
       return;
     }
     const observer = new ResizeObserver(([entry]) => {
@@ -114,9 +111,9 @@ export const SubscribePrompt = () => {
         setViewHeight(entry.borderBoxSize[0]?.blockSize ?? "auto");
       }
     });
-    observer.observe(viewNode);
+    observer.observe(views);
     return () => observer.disconnect();
-  }, [viewNode]);
+  }, [views]);
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -128,6 +125,10 @@ export const SubscribePrompt = () => {
   };
 
   const showMain = () => {
+    // stay on the signup while it is sending, so its confirmation is seen
+    if (status === "loading") {
+      return;
+    }
     setDirection(-1);
     setView("main");
     // focus returns to the card that opened the signup (also when Motion reuses it mid-exit)
@@ -140,10 +141,26 @@ export const SubscribePrompt = () => {
     }
   };
 
-  /* Escape goes back from the signup view, and dismisses from the main view */
+  /*
+   * Escape goes back from the signup view, and dismisses from the main view.
+   * Only while the visitor is in the prompt (or nowhere in particular): an
+   * Escape meant for a search box or a menu elsewhere leaves it alone.
+   */
   useHotkeys(
     "esc",
-    () => (view === "weekly" ? showMain() : dismiss()),
+    (event) => {
+      const active = document.activeElement;
+      const elsewhere =
+        active && active !== document.body && !dialog.current?.contains(active);
+      if (event.defaultPrevented || elsewhere) {
+        return;
+      }
+      if (view === "weekly") {
+        showMain();
+      } else {
+        dismiss();
+      }
+    },
     { enableOnFormTags: true, enabled: open },
     [view, status, dismiss]
   );
@@ -400,6 +417,7 @@ export const SubscribePrompt = () => {
       <AnimatePresence>
         {open ? (
           <motion.dialog
+            ref={dialog}
             open
             aria-labelledby="subscribe-prompt-title"
             aria-describedby="subscribe-prompt-description"
@@ -423,7 +441,8 @@ export const SubscribePrompt = () => {
                 type="button"
                 aria-label="Back"
                 onClick={showMain}
-                className={cn(cornerButton, "left-3")}
+                disabled={status === "loading"}
+                className={cn(cornerButton, "left-3 disabled:opacity-50")}
               >
                 <ArrowLeftIcon aria-hidden="true" className="size-4" />
               </button>
@@ -438,28 +457,29 @@ export const SubscribePrompt = () => {
             </button>
 
             <motion.div
-              className="relative overflow-hidden"
+              className="overflow-hidden"
               initial={false}
               animate={{ height: viewHeight }}
               transition={{ duration: 0.28, ease: easeOut }}
             >
-              <AnimatePresence
-                initial={false}
-                mode="popLayout"
-                custom={direction}
-              >
-                <motion.div
-                  key={view}
-                  ref={trackView}
+              <div ref={setViews} className="relative">
+                <AnimatePresence
+                  initial={false}
+                  mode="popLayout"
                   custom={direction}
-                  variants={slide}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
                 >
-                  {view === "main" ? main : weekly}
-                </motion.div>
-              </AnimatePresence>
+                  <motion.div
+                    key={view}
+                    custom={direction}
+                    variants={slide}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                  >
+                    {view === "main" ? main : weekly}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </motion.div>
           </motion.dialog>
         ) : null}
