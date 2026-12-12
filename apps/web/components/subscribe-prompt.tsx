@@ -10,7 +10,7 @@ import {
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { Variants } from "motion/react";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import {
@@ -41,24 +41,28 @@ const cornerButton =
 
 const easeOut = [0.23, 1, 0.32, 1] as const;
 
-/** The views slide in the direction of travel (`custom`: 1 forward, -1 back). */
+/*
+ * The views slide in the direction of travel (`custom`: 1 forward, -1 back).
+ * `x`, `y` and `scale` (not a `transform` string) so MotionConfig's
+ * reducedMotion="user" can turn the movement off.
+ */
 const slide: Variants = {
   center: {
     filter: "blur(0px)",
     opacity: 1,
-    transform: "translateX(0px)",
     transition: { duration: 0.28, ease: easeOut },
+    x: 0,
   },
   enter: (direction: number) => ({
     filter: "blur(2px)",
     opacity: 0,
-    transform: `translateX(${direction * 40}px)`,
+    x: direction * 40,
   }),
   exit: (direction: number) => ({
     filter: "blur(2px)",
     opacity: 0,
-    transform: `translateX(${direction * -40}px)`,
     transition: { duration: 0.15, ease: easeOut },
+    x: direction * -40,
   }),
 };
 
@@ -89,6 +93,30 @@ export const SubscribePrompt = () => {
   const [view, setView] = useState<"main" | "weekly">("main");
   const [direction, setDirection] = useState(1);
   const weeklyCard = useRef<HTMLButtonElement>(null);
+  /*
+   * The card animates to the height of the view inside it instead of jumping:
+   * the incoming view is measured, and the leaving one is ignored.
+   */
+  const [viewNode, setViewNode] = useState<HTMLDivElement | null>(null);
+  const [viewHeight, setViewHeight] = useState<number | "auto">("auto");
+  const trackView = useCallback((node: HTMLDivElement | null) => {
+    if (node) {
+      setViewNode(node);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!viewNode) {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) {
+        setViewHeight(entry.borderBoxSize[0]?.blockSize ?? "auto");
+      }
+    });
+    observer.observe(viewNode);
+    return () => observer.disconnect();
+  }, [viewNode]);
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -375,16 +403,18 @@ export const SubscribePrompt = () => {
             open
             aria-labelledby="subscribe-prompt-title"
             aria-describedby="subscribe-prompt-description"
-            initial={{ opacity: 0, transform: "translateY(24px) scale(0.98)" }}
+            initial={{ opacity: 0, scale: 0.98, y: 24 }}
             animate={{
               opacity: 1,
-              transform: "translateY(0px) scale(1)",
+              scale: 1,
               transition: { duration: 0.35, ease: [0.32, 0.72, 0, 1] },
+              y: 0,
             }}
             exit={{
               opacity: 0,
-              transform: "translateY(16px) scale(0.98)",
+              scale: 0.98,
               transition: { duration: 0.2, ease: easeOut },
+              y: 16,
             }}
             className="bg-popover text-popover-foreground fixed right-4 bottom-4 left-auto z-50 m-0 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto rounded-2xl border p-0 shadow-xl sm:right-6 sm:bottom-6 sm:w-[22rem] sm:max-h-[calc(100dvh-3rem)] print:hidden"
           >
@@ -407,7 +437,12 @@ export const SubscribePrompt = () => {
               <XIcon aria-hidden="true" className="size-4" />
             </button>
 
-            <div className="relative overflow-hidden">
+            <motion.div
+              className="relative overflow-hidden"
+              initial={false}
+              animate={{ height: viewHeight }}
+              transition={{ duration: 0.28, ease: easeOut }}
+            >
               <AnimatePresence
                 initial={false}
                 mode="popLayout"
@@ -415,6 +450,7 @@ export const SubscribePrompt = () => {
               >
                 <motion.div
                   key={view}
+                  ref={trackView}
                   custom={direction}
                   variants={slide}
                   initial="enter"
@@ -424,7 +460,7 @@ export const SubscribePrompt = () => {
                   {view === "main" ? main : weekly}
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </motion.div>
           </motion.dialog>
         ) : null}
       </AnimatePresence>

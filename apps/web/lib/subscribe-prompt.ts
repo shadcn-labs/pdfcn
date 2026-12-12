@@ -15,6 +15,7 @@ export const wasRecentlyDismissed = (
 ): boolean =>
   typeof dismissedAt === "number" &&
   Number.isFinite(dismissedAt) &&
+  now >= dismissedAt &&
   now - dismissedAt < SUBSCRIBE_PROMPT_DISMISS_MS;
 
 /** Reads the stored dismissal timestamp, guarding against storage/SSR throwups. */
