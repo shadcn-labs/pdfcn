@@ -7,9 +7,9 @@ export interface LabsNavLink {
 }
 
 export const LABS_LATEST = {
-  description: "Beautiful transitions, made simple",
-  href: "https://transition-kit.space",
-  name: "transition-kit",
+  description: "shadcn/ui port for Effect UI",
+  href: "https://shadcn-effect.com",
+  name: "shadcn-effect",
 } as const satisfies LabsNavLink;
 
 export const LABS_REGISTRIES = [
@@ -27,7 +27,7 @@ export const LABS_REGISTRIES = [
   { href: "https://www.shadcn-form.com", name: "form-builder" },
   { href: "https://sensory-ui.com", name: "sensory-ui" },
   { href: "https://pinui.xyz", name: "pin-ui" },
-  { href: "https://www.evilbuttons.com", name: "evil-buttons" },
+  { href: "https://transition-kit.space", name: "transition-kit" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_TEMPLATES = [
