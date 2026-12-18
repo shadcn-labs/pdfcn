@@ -8,7 +8,7 @@ export interface LabsNavLink {
 
 export const LABS_LATEST = {
   description: "shadcn/ui components, ported to Effect UI",
-  href: "https://github.com/shadcn-labs/shadcn-effect",
+  href: "https://shadcn-effect.com",
   name: "shadcn-effect",
 } as const satisfies LabsNavLink;
 
