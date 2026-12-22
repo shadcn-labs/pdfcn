@@ -191,6 +191,14 @@ export const CommandMenu = ({
     [tree, currentBase]
   );
 
+  const handleOpenChange = useCallback((nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (!nextOpen) {
+      setCopyPayload("");
+      setShowGoToPage(false);
+    }
+  }, []);
+
   const handleDocPageHighlight = useCallback(
     (item: { url: string; name?: string }) => {
       setShowGoToPage(true);
@@ -212,12 +220,18 @@ export const CommandMenu = ({
     [currentBase, packageManager]
   );
 
-  const runCommand = useCallback((command: () => unknown) => {
-    setOpen(false);
-    command();
-  }, []);
+  const runCommand = useCallback(
+    (command: () => unknown) => {
+      handleOpenChange(false);
+      command();
+    },
+    [handleOpenChange]
+  );
 
-  const handleOpenClick = useCallback(() => setOpen(true), []);
+  const handleOpenClick = useCallback(
+    () => handleOpenChange(true),
+    [handleOpenChange]
+  );
 
   const handleFilter = useCallback(
     (value: string, search: string, keywords?: string[]) => {
@@ -263,22 +277,23 @@ export const CommandMenu = ({
         }
 
         e.preventDefault();
-        setOpen((prev) => {
-          if (!prev) {
-            const metaKeyPressed = e.metaKey ? "cmd+k" : "ctrl+k";
-            trackEvent({
-              name: "open_command_menu",
-              properties: {
-                key: e.key === "/" ? "/" : metaKeyPressed,
-                method: "keyboard",
-              },
-            });
-          }
-          return !prev;
-        });
+        if (open) {
+          handleOpenChange(false);
+        } else {
+          const metaKeyPressed = e.metaKey ? "cmd+k" : "ctrl+k";
+          trackEvent({
+            name: "open_command_menu",
+            properties: {
+              key: e.key === "/" ? "/" : metaKeyPressed,
+              method: "keyboard",
+            },
+          });
+          handleOpenChange(true);
+        }
       }
 
       if (
+        open &&
         e.key === "c" &&
         (e.metaKey || e.ctrlKey) &&
         copyPayload.includes("shadcn@latest")
@@ -292,10 +307,17 @@ export const CommandMenu = ({
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [copyPayload, runCommand, copyToClipboard, copyFeedback]);
+  }, [
+    open,
+    handleOpenChange,
+    copyPayload,
+    runCommand,
+    copyToClipboard,
+    copyFeedback,
+  ]);
 
   return (
-    <Dialog open={open} onOpenChange={setOpen} sounds>
+    <Dialog open={open} onOpenChange={handleOpenChange} sounds>
       <DialogTrigger asChild>
         <Button
           variant="secondary"
