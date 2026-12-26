@@ -29,6 +29,7 @@ import {
   fmtNum,
   getDefaultPalette,
   getGraphWidth,
+  horizontalScale,
   normalizeData,
   polarToCartesian,
   smoothPath,
@@ -99,6 +100,7 @@ const renderBarChart = (
   const axisColor = theme.colors.foreground;
   const range = yMax - yMin || 1;
   const toY = (v: number) => chartY + chartH - ((v - yMin) / range) * chartH;
+  const zeroY = toY(0);
 
   return (
     <>
@@ -114,9 +116,9 @@ const renderBarChart = (
 
       <Line
         x1={chartX}
-        y1={chartY + chartH}
+        y1={zeroY}
         x2={chartX + chartW}
-        y2={chartY + chartH}
+        y2={zeroY}
         stroke={axisColor}
         strokeWidth={1}
       />
@@ -130,9 +132,10 @@ const renderBarChart = (
               const val = s.data[ci]?.value ?? 0;
               const color =
                 s.data[ci]?.color ?? s.color ?? palette[si % palette.length];
-              const barH = ((val - yMin) / range) * chartH;
+              const valueY = toY(val);
+              const barH = Math.abs(zeroY - valueY);
               const bx = groupLeft + si * barW;
-              const by = chartY + chartH - barH;
+              const by = Math.min(zeroY, valueY);
               return (
                 // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
                 <G key={`bar-${ci}-${si}`}>
@@ -146,7 +149,7 @@ const renderBarChart = (
                   {showValues && barH > 10 && (
                     <SvgText
                       x={bx + barW / 2 - 0.5}
-                      y={by - 2}
+                      y={val < 0 ? valueY + 7 : valueY - 2}
                       fill={axisColor}
                       textAnchor="middle"
                       style={{ fontSize: 6 }}
@@ -182,13 +185,13 @@ const renderHorizontalBarChart = (
 ) => {
   const { chartX, chartY, chartW, chartH, xLabels } = layout;
   const nCategories = xLabels.length;
-  const allValues = series.flatMap((s) => s.data.map((d) => d.value));
-  const maxVal = Math.max(...allValues, 1);
   const rowH = chartH / nCategories;
   const barH = rowH * 0.5;
   const textColor = theme.colors.mutedForeground;
   const axisColor = theme.colors.foreground;
   const labelW = 60;
+  const toX = horizontalScale(series, chartX + labelW, chartW - labelW);
+  const zeroX = toX(0);
 
   return (
     <>
@@ -199,7 +202,7 @@ const renderHorizontalBarChart = (
           series[0]?.data[ci]?.color ??
           series[0]?.color ??
           palette[ci % palette.length];
-        const barW = (val / maxVal) * (chartW - labelW);
+        const valueX = toX(val);
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
           <G key={`hbar-${ci}`}>
@@ -213,15 +216,15 @@ const renderHorizontalBarChart = (
               {truncate(label, 14)}
             </SvgText>
             <Rect
-              x={chartX + labelW}
+              x={Math.min(zeroX, valueX)}
               y={rowY + (rowH - barH) / 2}
-              width={Math.max(barW, 1)}
+              width={Math.max(Math.abs(valueX - zeroX), 1)}
               height={barH}
               fill={color}
             />
             {showValues && (
               <SvgText
-                x={chartX + labelW + barW + 3}
+                x={Math.max(zeroX, valueX) + 3}
                 y={rowY + rowH / 2 + 3}
                 fill={axisColor}
                 textAnchor="start"
@@ -234,9 +237,9 @@ const renderHorizontalBarChart = (
         );
       })}
       <Line
-        x1={chartX + labelW}
+        x1={zeroX}
         y1={chartY}
-        x2={chartX + labelW}
+        x2={zeroX}
         y2={chartY + chartH}
         stroke={axisColor}
         strokeWidth={1}
@@ -266,6 +269,7 @@ const renderLineAreaChart = (
 
   const xFor = (i: number) => chartX + (i / Math.max(nPoints - 1, 1)) * chartW;
   const yFor = (v: number) => chartY + chartH - ((v - yMin) / range) * chartH;
+  const baseY = isArea ? yFor(0) : chartY + chartH;
 
   return (
     <>
@@ -281,9 +285,9 @@ const renderLineAreaChart = (
 
       <Line
         x1={chartX}
-        y1={chartY + chartH}
+        y1={baseY}
         x2={chartX + chartW}
-        y2={chartY + chartH}
+        y2={baseY}
         stroke={axisColor}
         strokeWidth={1}
       />
@@ -300,7 +304,7 @@ const renderLineAreaChart = (
         const firstPoint = points.at(0);
         const areaPath =
           isArea && points.length > 1 && lastPoint && firstPoint
-            ? `${lineDStr} L ${lastPoint.x} ${chartY + chartH} L ${firstPoint.x} ${chartY + chartH} Z`
+            ? `${lineDStr} L ${lastPoint.x} ${baseY} L ${firstPoint.x} ${baseY} Z`
             : null;
 
         return (
@@ -656,9 +660,10 @@ const renderTextFallback = (
   if (variant === "horizontal-bar") {
     const labelWidth = 60;
     const rowHeight = chartH / Math.max(xLabels.length, 1);
-    const maxValue = Math.max(
-      ...series.flatMap((item) => item.data.map((point) => point.value)),
-      1
+    const toX = horizontalScale(
+      series,
+      chartX + labelWidth,
+      chartW - labelWidth
     );
 
     return (
@@ -673,7 +678,6 @@ const renderTextFallback = (
       >
         {xLabels.map((label, index) => {
           const value = series[0]?.data[index]?.value ?? 0;
-          const barWidth = (value / maxValue) * (chartW - labelWidth);
           return (
             <View key={`fallback-horizontal-${label}`}>
               <PDFText
@@ -693,7 +697,7 @@ const renderTextFallback = (
                     ...labelStyle,
                     color: textColor,
                     fontSize: 6,
-                    left: chartX + labelWidth + barWidth + 3,
+                    left: Math.max(toX(0), toX(value)) + 3,
                     top: chartY + index * rowHeight + rowHeight / 2 - 4,
                     width: 28,
                   }}
@@ -774,7 +778,7 @@ const renderTextFallback = (
                   fontSize: 6,
                   left,
                   textAlign: "center",
-                  top: toY(value) - 8,
+                  top: value < 0 ? toY(value) + 2 : toY(value) - 8,
                   width: barWidth,
                 }}
               >
