@@ -95,6 +95,21 @@ export const computeYTicks = (
   });
 };
 
+/**
+ * Map values onto the x-axis of a horizontal bar chart. Zero is always inside
+ * the range, so negative bars can extend left of it.
+ */
+export const horizontalScale = (
+  series: GraphSeries[],
+  startX: number,
+  plotW: number
+): ((v: number) => number) => {
+  const allValues = series.flatMap((s) => s.data.map((d) => d.value));
+  const min = Math.min(...allValues, 0);
+  const max = Math.max(...allValues, 1);
+  return (v) => startX + ((v - min) / (max - min)) * plotW;
+};
+
 /** Format a number for display on axis labels. */
 export const fmtNum = (v: number): string => {
   if (Math.abs(v) >= 1_000_000) {
