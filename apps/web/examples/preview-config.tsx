@@ -30,6 +30,7 @@ const BLOCK_NAMES = new Set([
   "report-operations",
   "quarterly-report",
   "report-security",
+  "receipt",
   "resume",
   "shipping-label",
   "work-order",
@@ -72,6 +73,10 @@ const COMPONENT_SIZES: Record<
   "page-header": {
     height: pointToCssPixel(240),
     width: pointToCssPixel(595),
+  },
+  receipt: {
+    height: pointToCssPixel(595),
+    width: pointToCssPixel(420),
   },
   "shipping-label": {
     height: pointToCssPixel(432),

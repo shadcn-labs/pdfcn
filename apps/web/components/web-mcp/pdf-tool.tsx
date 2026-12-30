@@ -25,6 +25,7 @@ const BLOCK_NAMES = [
   "report-marketing",
   "report-operations",
   "report-security",
+  "receipt",
   "shipping-label",
   "work-order",
 ];
