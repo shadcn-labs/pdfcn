@@ -77,10 +77,12 @@ const sampleOperationsData: BaseReportData = {
 
 export const OperationsReportDocument = ({
   theme,
+  document,
   data = sampleOperationsData,
 }: ReportTemplateProps) => (
   <ReportTemplateFrame
     theme={theme}
+    document={document}
     data={data}
     titlePrefix="Operations Report"
     statusLabel="Ops: Watch"

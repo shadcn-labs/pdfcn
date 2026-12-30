@@ -8,6 +8,8 @@ import {
 } from "react";
 import type { ReactNode, CSSProperties } from "react";
 
+import { usePdfcnTheme } from "@/registry/bases/forme/components/theme-provider";
+
 type AnyProps = Record<string, unknown> & {
   children?: ReactNode;
   style?: CSSProperties;
@@ -110,5 +112,8 @@ export const Path = (props: AnyProps) =>
 export const SvgText = (props: AnyProps) =>
   createElement(
     "text",
-    normalizeSvgProps({ fontFamily: "sans-serif", ...props })
+    normalizeSvgProps({
+      fontFamily: usePdfcnTheme().typography.body.fontFamily,
+      ...props,
+    })
   );

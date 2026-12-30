@@ -30,11 +30,11 @@ importers:
   apps/web:
     dependencies:
       '@formepdf/core':
-        specifier: ^0.25.0
-        version: 0.25.0(react@19.2.5)
+        specifier: ^0.34.1
+        version: 0.34.1(react@19.2.5)
       '@formepdf/react':
-        specifier: ^0.25.0
-        version: 0.25.0(react@19.2.5)
+        specifier: ^0.34.1
+        version: 0.34.1(react@19.2.5)
       '@takumi-rs/helpers':
         specifier: ^2.10.0
         version: 2.10.0(react@19.2.5)
@@ -142,8 +142,8 @@ importers:
         version: 4.3.6
     devDependencies:
       '@formepdf/cli':
-        specifier: ^0.25.0
-        version: 0.25.0(react@19.2.5)
+        specifier: ^0.34.1
+        version: 0.34.1(react@19.2.5)
       '@tailwindcss/postcss':
         specifier: ^4.2.4
         version: 4.2.4
@@ -665,32 +665,32 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@formepdf/cli@0.25.0':
-    resolution: {integrity: sha512-/Jioid+Pve/0LcolTWykEi1PRaEgKPYwLPbJ9PgYeJtHx8+jNSVsaD1h2bKsG6EsZywFnhV0039L/BQVw6Bh3Q==}
+  '@formepdf/cli@0.34.1':
+    resolution: {integrity: sha512-7goLQC11PDu+/qH4TZ1mXPjcBivWLSU+qVN5zl95IPHVe8O8jhBYJl5VmusBIAsOvTYTIDg4o6u8nDAyg84lHg==}
     hasBin: true
 
-  '@formepdf/core@0.25.0':
-    resolution: {integrity: sha512-elxPOq5BT9X9vCBH9nx1Q9sYiizvRKu70cGRXC4nDOJGt482QcUye7R2OUHq5lCqoNTl3HElGhNcW0t/1Eh+PA==}
+  '@formepdf/core@0.34.1':
+    resolution: {integrity: sha512-1JJoK506ArWOCDQzV20mJMykP74wCbJHOtOXBzSL1WnlTx+L9HFkokjmQRGH6238lre0UpWve7GGU/7s70eUhA==}
     peerDependencies:
       react: ^18 || ^19
 
-  '@formepdf/html@0.25.0':
-    resolution: {integrity: sha512-qo/PHgpNLdgUt/HmKORiiqikJ8VquOHp3v8IcB6RAGPZEiAwfyQk7saGLxcyQgzoUphgIen5BUo+nypzmqjMaA==}
+  '@formepdf/html@0.34.1':
+    resolution: {integrity: sha512-yRr2MU6nLWthAeSuWDi5i+DdiWsu0ILtZWFAxxzqjfiYy7e6Xn3uHGA5ZLlhVki/GVejYGHvWeFGw+MPZAdBnw==}
     engines: {node: '>=18'}
     hasBin: true
 
-  '@formepdf/react@0.25.0':
-    resolution: {integrity: sha512-ZcM/807fuuxyk1vTUJu9rsj9vpM1IjSfV6iTh2kHxHTi+Md9L/rFmiCh/YTsUbYJ2c1Dmz33z9f66C8EzFCHzw==}
+  '@formepdf/react@0.34.1':
+    resolution: {integrity: sha512-dpbOy2gSEvL5SgBI3eCqb6Y61ZSAronKQV9TAYUzCIQXzRP7EshMewFS0tLf3T8fLBua9FmqJ0aPS4JieDrwCg==}
     peerDependencies:
       react: ^18 || ^19
 
-  '@formepdf/renderer@0.25.0':
-    resolution: {integrity: sha512-xuKpy+ZUuzIcklqjEA9+3+yhSWGJFe6ir03MkGs1X6SiIducdiuWi6VBstjq7rzbqK4mutCfNxP/gJBUHpbkZg==}
+  '@formepdf/renderer@0.34.1':
+    resolution: {integrity: sha512-WXS0ZCaOUkwbh2bNr4d6zlyJCImE7poumoYcXfiSKpdUcmWpr1cPhtmWS6osHooBBQ9jPD0EQZPBeEqiX1xLNw==}
     peerDependencies:
       react: ^18 || ^19
 
-  '@formepdf/shared@0.25.0':
-    resolution: {integrity: sha512-0S3Vs3m6nev/XsDRR9LGmeZSXqFxCtHVnjVBTlyPhPQeeAPIE0S7DrvdneQqrhNMx2D6+58irR5eUOoyY3jsgg==}
+  '@formepdf/shared@0.34.1':
+    resolution: {integrity: sha512-VxYq0JE0wXNmr/aswxw7ljFzAmqD6fvqePyRRVMCguhrCAZXByNgr3ZRDka0zZj/SX7DSZ/xIe9i9zJ8koMlYg==}
 
   '@hono/node-server@1.19.14':
     resolution: {integrity: sha512-GwtvgtXxnWsucXvbQXkRgqksiH2Qed37H9xHZocE5sA3N8O8O8/8FA3uclQXxXVzc9XBZuEOMK7+r02FmSpHtw==}
@@ -5100,9 +5100,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@formepdf/cli@0.25.0(react@19.2.5)':
+  '@formepdf/cli@0.34.1(react@19.2.5)':
     dependencies:
-      '@formepdf/renderer': 0.25.0(react@19.2.5)
+      '@formepdf/renderer': 0.34.1(react@19.2.5)
       chokidar: 4.0.3
       open: 10.2.0
       ws: 8.21.2
@@ -5111,27 +5111,27 @@ snapshots:
       - react
       - utf-8-validate
 
-  '@formepdf/core@0.25.0(react@19.2.5)':
+  '@formepdf/core@0.34.1(react@19.2.5)':
     dependencies:
-      '@formepdf/react': 0.25.0(react@19.2.5)
+      '@formepdf/react': 0.34.1(react@19.2.5)
       react: 19.2.5
 
-  '@formepdf/html@0.25.0': {}
+  '@formepdf/html@0.34.1': {}
 
-  '@formepdf/react@0.25.0(react@19.2.5)':
+  '@formepdf/react@0.34.1(react@19.2.5)':
     dependencies:
-      '@formepdf/shared': 0.25.0
+      '@formepdf/shared': 0.34.1
       react: 19.2.5
 
-  '@formepdf/renderer@0.25.0(react@19.2.5)':
+  '@formepdf/renderer@0.34.1(react@19.2.5)':
     dependencies:
-      '@formepdf/core': 0.25.0(react@19.2.5)
-      '@formepdf/html': 0.25.0
-      '@formepdf/react': 0.25.0(react@19.2.5)
+      '@formepdf/core': 0.34.1(react@19.2.5)
+      '@formepdf/html': 0.34.1
+      '@formepdf/react': 0.34.1(react@19.2.5)
       esbuild: 0.28.2
       react: 19.2.5
 
-  '@formepdf/shared@0.25.0':
+  '@formepdf/shared@0.34.1':
     dependencies:
       parse5: 7.3.0
 

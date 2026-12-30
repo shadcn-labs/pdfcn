@@ -12,6 +12,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import { Totals } from "@/registry/bases/forme/components/totals/totals";
 import { Rect, Svg } from "@/registry/bases/forme/lib/pdf-svg";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -47,7 +48,7 @@ const DASH_GAP = 3;
 const DashedRule = ({ color, width }: { color: string; width: number }) => {
   const dashes = Math.ceil(width / (DASH_LENGTH + DASH_GAP));
   return (
-    <Svg height={1} width={width}>
+    <Svg alt="Divider" height={1} width={width}>
       {Array.from({ length: dashes }, (_, i) => (
         <Rect
           fill={color}
@@ -132,7 +133,11 @@ const ReceiptContent = ({ data }: { data: ReceiptData }) => {
               Receipt
             </Text>
             {data.companyLogo ? (
-              <PdfImage src={data.companyLogo} style={styles.logo} />
+              <PdfImage
+                alt={data.companyName}
+                src={data.companyLogo}
+                style={styles.logo}
+              />
             ) : null}
             <Text noMargin style={styles.companyName}>
               {data.companyName}
@@ -212,10 +217,12 @@ const stripUndefined = <T extends object>(obj?: T): Partial<T> =>
 
 export const ReceiptDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: ReceiptData;
 } & Partial<ReceiptData>) => {
   const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
@@ -235,7 +242,7 @@ export const ReceiptDocument = ({
   };
 
   return (
-    <PdfcnThemeProvider theme={theme}>
+    <PdfcnThemeProvider theme={theme} document={document}>
       <ReceiptContent data={merged} />
     </PdfcnThemeProvider>
   );

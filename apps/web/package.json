@@ -12,8 +12,8 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
-    "@formepdf/core": "^0.25.0",
-    "@formepdf/react": "^0.25.0",
+    "@formepdf/core": "^0.34.1",
+    "@formepdf/react": "^0.34.1",
     "@takumi-rs/helpers": "^2.10.0",
     "@vercel/analytics": "^2.0.1",
     "@web-kits/audio": "^0.1.0",
@@ -51,7 +51,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@formepdf/cli": "^0.25.0",
+    "@formepdf/cli": "^0.34.1",
     "@tailwindcss/postcss": "^4.2.4",
     "@types/mdx": "^2.0.13",
     "@types/node": "^25.6.0",

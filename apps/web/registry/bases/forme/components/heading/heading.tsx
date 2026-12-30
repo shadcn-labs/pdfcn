@@ -3,7 +3,10 @@ import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/forme/components/theme-provider";
-import { StyleSheet, Text } from "@/registry/bases/forme/lib/pdf-primitives";
+import {
+  HeadingText,
+  StyleSheet,
+} from "@/registry/bases/forme/lib/pdf-primitives";
 import type { Style } from "@/registry/bases/forme/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/forme/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
@@ -175,5 +178,9 @@ export const Heading = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <Text style={mergePdfStyles(styleArray)}>{children}</Text>;
+  return (
+    <HeadingText level={safeLevel} style={mergePdfStyles(styleArray)}>
+      {children}
+    </HeadingText>
+  );
 };

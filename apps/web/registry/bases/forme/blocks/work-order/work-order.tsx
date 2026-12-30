@@ -20,6 +20,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { WorkOrderData, WorkOrderPriority } from "./work-order.types";
@@ -160,7 +161,11 @@ const WorkOrderContent = ({ data }: { data: WorkOrderData }) => {
             variant="logo-left"
             logo={
               data.companyLogo ? (
-                <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
+                <PdfImage
+                  alt={data.companyName}
+                  src={data.companyLogo}
+                  style={{ margin: 0 }}
+                />
               ) : undefined
             }
             title={data.companyName}
@@ -437,12 +442,14 @@ const WorkOrderContent = ({ data }: { data: WorkOrderData }) => {
 
 export const WorkOrderDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: WorkOrderData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <WorkOrderContent data={data} />
   </PdfcnThemeProvider>
 );

@@ -1,5 +1,11 @@
 import {
   Fixed as FormeFixed,
+  H1,
+  H2,
+  H3,
+  H4,
+  H5,
+  H6,
   Image as FormeImage,
   Link as FormeLink,
   StyleSheet,
@@ -8,6 +14,7 @@ import {
 } from "@formepdf/react";
 import type {
   FixedProps,
+  HeadingProps,
   ImageProps,
   LinkProps,
   Style,
@@ -51,6 +58,23 @@ export const View = ({ style, ...props }: WithStyle<ViewProps>) => (
 export const Text = ({ style, ...props }: WithStyle<TextProps>) => (
   <FormeText {...props} style={mergeFormeStyles(style)} />
 );
+
+const HEADINGS = { 1: H1, 2: H2, 3: H3, 4: H4, 5: H5, 6: H6 } as const;
+
+/** Text tagged as a heading, without Forme's default heading margins. */
+export const HeadingText = ({
+  level,
+  style,
+  ...props
+}: WithStyle<HeadingProps> & { level: keyof typeof HEADINGS }) => {
+  const HeadingTag = HEADINGS[level];
+  return (
+    <HeadingTag
+      {...props}
+      style={{ marginBottom: 0, marginTop: 0, ...mergeFormeStyles(style) }}
+    />
+  );
+};
 
 export const Link = ({ style, ...props }: WithStyle<LinkProps>) => (
   <FormeLink {...props} style={mergeFormeStyles(style)} />

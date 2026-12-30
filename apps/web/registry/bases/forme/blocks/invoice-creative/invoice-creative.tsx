@@ -16,6 +16,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceCreativeData } from "./invoice-creative.types";
@@ -266,12 +267,14 @@ const InvoiceCreativeContent = ({ data }: { data: InvoiceCreativeData }) => {
 
 export const InvoiceCreativeDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: InvoiceCreativeData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <InvoiceCreativeContent data={data} />
   </PdfcnThemeProvider>
 );

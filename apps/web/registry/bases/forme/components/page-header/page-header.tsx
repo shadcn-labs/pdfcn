@@ -7,6 +7,7 @@ import {
 } from "@/registry/bases/forme/components/theme-provider";
 import {
   Fixed,
+  HeadingText,
   Text as PDFText,
   StyleSheet,
   View,
@@ -288,7 +289,9 @@ const renderBranded = (
   noWrap: boolean
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
-    <PDFText style={titleStyles as never}>{title}</PDFText>
+    <HeadingText level={1} style={titleStyles as never}>
+      {title}
+    </HeadingText>
     {subtitle && (
       <PDFText style={[styles.subtitle, styles.subtitleBranded] as never}>
         {subtitle}
@@ -306,7 +309,9 @@ const renderCentered = (
   noWrap: boolean
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
-    <PDFText style={titleStyles as never}>{title}</PDFText>
+    <HeadingText level={1} style={titleStyles as never}>
+      {title}
+    </HeadingText>
     {subtitle && (
       <PDFText style={[styles.subtitle, styles.subtitleCentered] as never}>
         {subtitle}
@@ -326,7 +331,9 @@ const renderLogoRight = (
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
     <View style={styles.logoRightContent}>
-      <PDFText style={titleStyles as never}>{title}</PDFText>
+      <HeadingText level={1} style={titleStyles as never}>
+        {title}
+      </HeadingText>
       {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     </View>
     {logo && <View style={styles.logoRightLogoContainer}>{logo}</View>}
@@ -347,7 +354,9 @@ const renderLogoLeft = (
   <View wrap={!noWrap} style={containerStyles as never}>
     {logo && <View style={styles.logoContainer}>{logo}</View>}
     <View style={styles.logoContent}>
-      <PDFText style={titleStyles as never}>{title}</PDFText>
+      <HeadingText level={1} style={titleStyles as never}>
+        {title}
+      </HeadingText>
       {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     </View>
     {(rightText || rightSubText) && (
@@ -374,7 +383,9 @@ const renderTwoColumn = (
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
     <View style={styles.twoColumnLeft}>
-      <PDFText style={titleStyles as never}>{title}</PDFText>
+      <HeadingText level={1} style={titleStyles as never}>
+        {title}
+      </HeadingText>
       {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     </View>
     {(address || phone || email) && (
@@ -399,7 +410,9 @@ const renderMinimal = (
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
     <View style={styles.minimalLeft}>
-      <PDFText style={titleStyles as never}>{title}</PDFText>
+      <HeadingText level={1} style={titleStyles as never}>
+        {title}
+      </HeadingText>
       {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     </View>
     {(rightText || rightSubText) && (
@@ -425,7 +438,9 @@ const renderSimple = (
 ) => (
   <View wrap={!noWrap} style={containerStyles as never}>
     <View style={styles.simpleLeft}>
-      <PDFText style={titleStyles as never}>{title}</PDFText>
+      <HeadingText level={1} style={titleStyles as never}>
+        {title}
+      </HeadingText>
       {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     </View>
     {(rightText || rightSubText) && (

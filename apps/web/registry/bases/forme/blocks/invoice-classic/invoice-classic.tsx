@@ -17,6 +17,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceClassicData } from "./invoice-classic.types";
@@ -78,6 +79,7 @@ const InvoiceClassicContent = ({ data }: { data: InvoiceClassicData }) => {
             variant="logo-left"
             logo={
               <PdfImage
+                alt={data.companyName}
                 src={data.logo ?? "/favicon.png"}
                 style={{ margin: 0 }}
               />
@@ -205,12 +207,14 @@ const InvoiceClassicContent = ({ data }: { data: InvoiceClassicData }) => {
 
 export const InvoiceClassicDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: InvoiceClassicData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <InvoiceClassicContent data={data} />
   </PdfcnThemeProvider>
 );

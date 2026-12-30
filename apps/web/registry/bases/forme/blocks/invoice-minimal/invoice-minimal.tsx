@@ -16,6 +16,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceMinimalData } from "./invoice-minimal.types";
@@ -234,12 +235,14 @@ const InvoiceMinimalContent = ({ data }: { data: InvoiceMinimalData }) => {
 
 export const InvoiceMinimalDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: InvoiceMinimalData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <InvoiceMinimalContent data={data} />
   </PdfcnThemeProvider>
 );

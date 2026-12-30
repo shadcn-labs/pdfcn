@@ -14,12 +14,14 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { BaseReportData } from "./report.types";
 
 export interface ReportTemplateProps {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: BaseReportData;
 }
 
@@ -410,6 +412,7 @@ export const ReportLayout = ({
 
 export const ReportTemplateFrame = ({
   theme,
+  document,
   data,
   titlePrefix,
   statusLabel,
@@ -438,7 +441,7 @@ export const ReportTemplateFrame = ({
   }
 
   return (
-    <PdfcnThemeProvider theme={theme}>
+    <PdfcnThemeProvider theme={theme} document={document}>
       <ReportLayout
         data={data}
         titlePrefix={titlePrefix}

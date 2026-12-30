@@ -42,7 +42,7 @@ export type PdfImageVariant =
 
 /**
  * Image element with layout presets, caption, and aspect ratio support.
- * Props - `src` | `variant` | `width` | `height` | `fit` | `position` | `caption` | `aspectRatio` | `borderRadius` | `noWrap` | `style`
+ * Props - `src` | `variant` | `width` | `height` | `fit` | `position` | `caption` | `alt` | `aspectRatio` | `borderRadius` | `noWrap` | `style`
  * @see {@link PdfImageProps}
  */
 export interface PdfImageProps {
@@ -59,6 +59,11 @@ export interface PdfImageProps {
    */
   position?: string;
   caption?: string;
+  /**
+   * Description for screen readers.
+   * @default caption
+   */
+  alt?: string;
   aspectRatio?: number;
   borderRadius?: number;
   /**
@@ -135,6 +140,7 @@ export const PdfImage = ({
   fit,
   position = "50% 50%",
   caption,
+  alt = caption,
   aspectRatio,
   borderRadius,
   noWrap = true,
@@ -184,7 +190,7 @@ export const PdfImage = ({
 
   const content = (
     <View style={styles.container}>
-      <Image src={src as never} style={imageStyles as never} />
+      <Image src={src as never} alt={alt} style={imageStyles as never} />
       {caption ? <PDFText style={styles.caption}>{caption}</PDFText> : null}
     </View>
   );

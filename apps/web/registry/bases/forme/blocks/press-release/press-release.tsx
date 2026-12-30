@@ -9,6 +9,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { PressReleaseProps } from "./press-release.types";
@@ -79,7 +80,11 @@ const PressReleaseContent = ({ data }: { data: PressReleaseProps }) => {
             variant="logo-left"
             logo={
               data.companyLogo ? (
-                <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
+                <PdfImage
+                  alt={data.companyName}
+                  src={data.companyLogo}
+                  style={{ margin: 0 }}
+                />
               ) : undefined
             }
             title={data.companyName}
@@ -178,13 +183,15 @@ const PressReleaseContent = ({ data }: { data: PressReleaseProps }) => {
 
 export const PressReleaseDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: PressReleaseProps;
 } & Partial<PressReleaseProps>) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <PressReleaseContent data={{ ...sampleData, ...data, ...props }} />
   </PdfcnThemeProvider>
 );

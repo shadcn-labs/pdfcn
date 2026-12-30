@@ -59,7 +59,12 @@ export const Barcode = ({
   const width = (encoded.modules + QUIET_ZONE_MODULES * 2) * MODULE_WIDTH;
   return (
     <View style={containerStyles as never}>
-      <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+      <Svg
+        alt={`Barcode: ${data}`}
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+      >
         {encoded.bars.map((bar) => (
           <Rect
             key={`bar-${bar.x}`}

@@ -17,6 +17,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type {
@@ -332,13 +333,15 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
 
 export const MeetingMinutesDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: MeetingMinutesProps;
 } & Partial<MeetingMinutesProps>) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <MeetingMinutesContent data={{ ...sampleData, ...data, ...props }} />
   </PdfcnThemeProvider>
 );

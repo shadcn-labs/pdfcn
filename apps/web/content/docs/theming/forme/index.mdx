@@ -75,6 +75,33 @@ export function Invoice() {
 }
 ```
 
+## Accessible and Archival PDFs
+
+Every Forme block takes a `document` prop. It accepts the options of Forme's `Document`, such as `lang`, `author`, `subject`, `pdfUa`, `pdfUa2`, `pdfa` and `pdfVersion`, and overrides what the block sets.
+
+```tsx
+<InvoiceClassicDocument document={{ lang: "en-US", pdfUa: true, pdfa: "2a" }} />
+```
+
+When you build your own document, set these options on `<Document>` directly. `PdfcnThemeProvider` only applies its `document` prop when the provider wraps the component that returns `<Document>`, as the blocks do. It has no effect inside a `<Page>`.
+
+PDF/UA and PDF/A need every font embedded, and the default theme uses Helvetica, which isn't. Register the fonts you use, or install the metric-compatible standard fonts:
+
+```bash
+npm install @formepdf/fonts-standard
+```
+
+```tsx
+import { standardFonts } from "@formepdf/fonts-standard";
+import { Font } from "@formepdf/react";
+
+for (const font of standardFonts()) {
+  Font.register(font);
+}
+```
+
+Use `alt` on `PdfImage` to describe images. Titles and headings are tagged as headings. Lists and tables are tagged as plain groups of text for now, so screen readers won't announce rows and columns.
+
 ## Color Tokens
 
 All color values must be hex strings (e.g., `#1a1a1a`). React PDF supports hex, `rgb()`, and `hsl()` — but NOT `oklch`.
