@@ -149,6 +149,36 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Code PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/code/code.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/code/code.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/code/code.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.types.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/code/code.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.utils.ts"
+        }
+      ],
+      "name": "takumi/code",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Code",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Columns PDF component (takumi)",
       "files": [
         {
@@ -624,6 +654,31 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Title PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/title/title.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/title/title.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/title/title.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.types.ts"
+        }
+      ],
+      "name": "takumi/title",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Title",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Totals PDF component (takumi)",
       "files": [
         {
@@ -661,6 +716,32 @@
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Watermark",
       "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Business Letter PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/business-letter/business-letter.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/business-letter/business-letter.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/business-letter/business-letter.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/business-letter/business-letter.types.ts"
+        }
+      ],
+      "name": "takumi/business-letter",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/page-footer",
+        "@pdfcn/takumi/pdf-image",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Business Letter",
+      "type": "registry:block"
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers", "qrcode"],
@@ -740,6 +821,31 @@
         "@pdfcn/takumi/text"
       ],
       "title": "Invoice Classic",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Cover Letter PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/cover-letter/cover-letter.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/cover-letter/cover-letter.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/cover-letter/cover-letter.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/cover-letter/cover-letter.types.ts"
+        }
+      ],
+      "name": "takumi/cover-letter",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/page-footer",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Cover Letter",
       "type": "registry:block"
     },
     {
@@ -994,6 +1100,34 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Project Proposal PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/project-proposal/project-proposal.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/project-proposal/project-proposal.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/project-proposal/project-proposal.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/project-proposal/project-proposal.types.ts"
+        }
+      ],
+      "name": "takumi/project-proposal",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/graph",
+        "@pdfcn/takumi/keep-together",
+        "@pdfcn/takumi/page-number",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/signature",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Project Proposal",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Report Financial PDF block (takumi)",
       "files": [
         {
@@ -1142,6 +1276,37 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Quarterly Report PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quarterly-report/quarterly-report.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quarterly-report/quarterly-report.types.ts"
+        }
+      ],
+      "name": "takumi/quarterly-report",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/graph",
+        "@pdfcn/takumi/keep-together",
+        "@pdfcn/takumi/list",
+        "@pdfcn/takumi/page-footer",
+        "@pdfcn/takumi/page-header",
+        "@pdfcn/takumi/page-number",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/stack",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Quarterly Report",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Medical Intake Form PDF block (takumi)",
       "files": [
         {
@@ -1169,6 +1334,36 @@
         "@pdfcn/takumi/text"
       ],
       "title": "Medical Intake Form",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Quote Estimate PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/quote-estimate/quote-estimate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quote-estimate/quote-estimate.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/quote-estimate/quote-estimate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quote-estimate/quote-estimate.types.ts"
+        }
+      ],
+      "name": "takumi/quote-estimate",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/key-value",
+        "@pdfcn/takumi/list",
+        "@pdfcn/takumi/page-footer",
+        "@pdfcn/takumi/pdf-image",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/signature",
+        "@pdfcn/takumi/table",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Quote Estimate",
       "type": "registry:block"
     },
     {
@@ -1686,6 +1881,36 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Code PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/code/code.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/code/code.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/code/code.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.types.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/code/code.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.utils.ts"
+        }
+      ],
+      "name": "forme/code",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Code",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Columns PDF component (forme)",
       "files": [
         {
@@ -2157,6 +2382,31 @@
       "name": "forme/text",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Text",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Title PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/title/title.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/title/title.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/title/title.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.types.ts"
+        }
+      ],
+      "name": "forme/title",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Title",
       "type": "registry:ui"
     },
     {
