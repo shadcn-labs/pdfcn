@@ -2,7 +2,7 @@
 
 A **base** is the PDF engine an item targets. pdfcn keeps one implementation per base with the
 same file names, exports, and props, so users switch engines by switching the registry
-namespace (`@pdfcn/takumi/...` or `@pdfcn/forme/...`). The list of bases lives in
+namespace (`@pdfcn/takumi/...`, `@pdfcn/forme/...`, or `@pdfcn/bloodpdf/...`). The list of bases lives in
 `apps/web/registry/bases.ts`.
 
 ## At a glance
@@ -100,6 +100,29 @@ const bytes = await renderPdf(JSON.stringify(serialize(<InvoiceDocument />)));
 
 Serialize in the same module that builds the tree so Forme sees one copy of its primitives.
 
+## bloodpdf
+
+`bloodpdf` turns HTML and CSS into a PDF with a WASM engine, in Node and the browser. Components
+follow the Takumi ones and use `@/registry/bases/bloodpdf/lib/pdf-primitives`, so page scaffolds
+and point-to-pixel conversion work the same way. The differences:
+
+- **Tables** render as real `<table>` elements, so headers repeat on every page.
+- **Page numbers**: `PageNumber` works in the body, and `fixed` repeats it on every page.
+- **Fonts** are passed as TTF or WOFF bytes; the built-in ones only cover Western European text.
+- **Next.js** apps that render in the browser need the `turbopack.resolveAlias` entry shown in
+  `apps/web/next.config.mjs`.
+
+**Rendering to bytes** goes through the `renderPdf` helper installed with the base:
+
+```tsx
+import { renderPdf } from "@/lib/render-pdf";
+
+const { pdf } = await renderPdf(<InvoiceDocument />, {
+  margin: "0px",
+  pageSize: "A4",
+});
+```
+
 ## Serving a PDF from a Next.js route (consumer)
 
 Render on the server and return the bytes with a PDF content type. Takumi shown; for Forme,
@@ -130,9 +153,10 @@ margin (the docs preview uses 40pt).
 
 ## Choosing a base (consumer question)
 
-The pdfcn API is the same on both, so choose by runtime and engine fit: Takumi when you want
+The pdfcn API is the same on every base, so choose by runtime and engine fit: Takumi when you want
 HTML/CSS-style layout and Tailwind-like styling rendered through `takumi-pdf`; Forme when you
-want a React PDF component model that renders in the browser as well as on the server. Existing
+want a React PDF component model that renders in the browser as well as on the server; bloodpdf when
+you want HTML/CSS paged media, such as table headers that repeat on every page. Existing
 code in the user's app, or an engine already in their dependencies, is the strongest signal.
 
 ## Proposed bases

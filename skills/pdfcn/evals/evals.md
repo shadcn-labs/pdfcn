@@ -62,12 +62,12 @@ with the documented `imports missing` message.
 
 ### 4. Rendering bases
 
-> What's the difference between Takumi and Forme rendering bases?
+> What's the difference between pdfcn's rendering bases?
 
 - [ ] Names the npm packages of each base and states that the pdfcn API is the same.
 - [ ] Explains page setup: Takumi pages sized by render options with blocks padding themselves
       (`minHeight: 841`); Forme `Page size` + `margin` with the footer first.
-- [ ] States that `Section noWrap` does nothing on Takumi and `KeepTogether` works on both.
+- [ ] States that `Section noWrap` does nothing on Takumi and `KeepTogether` works on every base.
 - [ ] Shows how each base renders to bytes, and names pdfme (#13) and Unlayer Elements (#14) as
       proposals.
 
