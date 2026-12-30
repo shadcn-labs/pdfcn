@@ -34,7 +34,7 @@ apps/web/
 │   ├── types/                    # pdf-components.ts (Style, PDFComponentProps), pdf-themes.ts
 │   └── bases/<base>/
 │       ├── registry.ts           # { name, sourceDir, examplesDir }
-│       ├── lib/                  # pdf-primitives.tsx, pdf-svg.tsx, resolve-color.ts (+ forme maybe-fixed.tsx)
+│       ├── lib/                  # resolve-color.ts (+ forme and bloodpdf pdf-primitives.tsx, pdf-svg.tsx)
 │       ├── components/<name>/    # building blocks: text, table, section, page-header, …
 │       │   └── theme-provider.tsx
 │       └── blocks/<name>/        # full documents: invoices, reports, forms, …

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Barcode } from "@/registry/bases/takumi/components/barcode/barcode";
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import {
@@ -11,13 +13,6 @@ import {
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
 import { Totals } from "@/registry/bases/takumi/components/totals/totals";
-import {
-  View,
-  Document,
-  Page,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import { Rect, Svg } from "@/registry/bases/takumi/lib/pdf-svg";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { ReceiptData } from "./receipt.types";
@@ -39,8 +34,6 @@ const sampleData: ReceiptData = {
   total: 18.5,
 };
 
-/** A5 portrait — compact half-page receipt. */
-const RECEIPT_SIZE = { height: 595, width: 420 };
 const COLUMN_WIDTH = 300;
 
 /** Dashed rule built from small rects — renderers ignore stroke-dasharray. */
@@ -50,9 +43,12 @@ const DASH_GAP = 3;
 const DashedRule = ({ color, width }: { color: string; width: number }) => {
   const dashes = Math.ceil(width / (DASH_LENGTH + DASH_GAP));
   return (
-    <Svg height={1} width={width}>
+    <svg
+      viewBox={`0 0 ${width} ${1}`}
+      style={{ height: "1pt", width: `${width}pt` }}
+    >
       {Array.from({ length: dashes }, (_, i) => (
-        <Rect
+        <rect
           fill={color}
           height={1}
           key={i * (DASH_LENGTH + DASH_GAP)}
@@ -61,60 +57,61 @@ const DashedRule = ({ color, width }: { color: string; width: number }) => {
           y={0}
         />
       ))}
-    </Svg>
+    </svg>
   );
 };
 
 const ReceiptContent = ({ data }: { data: ReceiptData }) => {
   const theme = usePdfcnTheme();
   const { spacing, typography } = theme.primitives;
-  const styles = StyleSheet.create({
+  const styles = {
     barcodeArea: {
       alignItems: "center",
-      marginTop: spacing[4],
+      marginTop: `${spacing[4]}pt`,
     },
     column: {
       alignSelf: "center",
-      width: COLUMN_WIDTH,
+      width: `${COLUMN_WIDTH}pt`,
     },
     companyName: {
       color: theme.colors.foreground,
-      fontSize: typography.lg,
+      fontSize: `${typography.lg}pt`,
       fontWeight: "bold",
       textAlign: "center",
     },
     date: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "center",
     },
     divider: {
-      marginVertical: spacing[3],
+      marginBottom: `${spacing[3]}pt`,
+      marginTop: `${spacing[3]}pt`,
     },
     eyebrow: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      letterSpacing: 2,
-      marginBottom: spacing[2],
+      fontSize: `${typography.xs}pt`,
+      letterSpacing: "2pt",
+      marginBottom: `${spacing[2]}pt`,
       textAlign: "center",
       textTransform: "uppercase",
     },
     header: {
-      marginBottom: spacing[2],
+      marginBottom: `${spacing[2]}pt`,
     },
     logo: {
       alignSelf: "center",
-      height: 32,
-      marginBottom: spacing[2],
+      height: "32pt",
+      marginBottom: `${spacing[2]}pt`,
     },
     thankYou: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      marginTop: spacing[4],
+      fontSize: `${typography.xs}pt`,
+      marginTop: `${spacing[4]}pt`,
       textAlign: "center",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
   const currency = data.currency ?? "$";
   const fmt = (value: number) => `${currency}${value.toFixed(2)}`;
 
@@ -127,82 +124,115 @@ const ReceiptContent = ({ data }: { data: ReceiptData }) => {
   ];
 
   return (
-    <Document title={`Receipt ${data.receiptNumber}`}>
-      <Page size={RECEIPT_SIZE} style={{ flex: 1, padding: 24 }}>
-        <View style={styles.column}>
-          <View style={styles.header}>
-            <Text noMargin style={styles.eyebrow}>
-              Receipt
-            </Text>
-            {data.companyLogo ? (
-              <PdfImage src={data.companyLogo} style={styles.logo} />
-            ) : null}
-            <Text noMargin style={styles.companyName}>
-              {data.companyName}
-            </Text>
-            <Text noMargin style={styles.date}>
-              {data.date}
-            </Text>
-          </View>
+    <div
+      style={{
+        display: "flex",
+        flex: 1,
+        flexDirection: "column",
+        padding: "24pt",
+      }}
+    >
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.column }}
+      >
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.header }}
+        >
+          <Text noMargin style={styles.eyebrow}>
+            Receipt
+          </Text>
+          {data.companyLogo ? (
+            <PdfImage src={data.companyLogo} style={styles.logo} />
+          ) : null}
+          <Text noMargin style={styles.companyName}>
+            {data.companyName}
+          </Text>
+          <Text noMargin style={styles.date}>
+            {data.date}
+          </Text>
+        </div>
 
-          <View style={styles.divider}>
-            <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
-          </View>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.divider,
+          }}
+        >
+          <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
+        </div>
 
-          <Table variant="compact">
-            <TableRow header>
-              <TableCell>Item</TableCell>
+        <Table variant="compact">
+          <TableRow header>
+            <TableCell>Item</TableCell>
+            <TableCell align="center" width={40}>
+              Qty
+            </TableCell>
+            <TableCell align="right" width={64}>
+              Total
+            </TableCell>
+          </TableRow>
+          {data.items.map((item) => (
+            <TableRow key={item.name}>
+              <TableCell>{item.name}</TableCell>
               <TableCell align="center" width={40}>
-                Qty
+                {`${item.qty}`}
               </TableCell>
               <TableCell align="right" width={64}>
-                Total
+                {fmt(item.total)}
               </TableCell>
             </TableRow>
-            {data.items.map((item) => (
-              <TableRow key={item.name}>
-                <TableCell>{item.name}</TableCell>
-                <TableCell align="center" width={40}>
-                  {`${item.qty}`}
-                </TableCell>
-                <TableCell align="right" width={64}>
-                  {fmt(item.total)}
-                </TableCell>
-              </TableRow>
-            ))}
-          </Table>
+          ))}
+        </Table>
 
-          <View style={styles.divider}>
-            <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
-          </View>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.divider,
+          }}
+        >
+          <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
+        </div>
 
-          <Totals
-            align="full"
-            items={totalsItems}
-            total={fmt(data.total)}
-            totalLabel={`Paid by ${data.paymentMethod}`}
+        <Totals
+          align="full"
+          items={totalsItems}
+          total={fmt(data.total)}
+          totalLabel={`Paid by ${data.paymentMethod}`}
+        />
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.divider,
+          }}
+        >
+          <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.barcodeArea,
+          }}
+        >
+          <Barcode
+            caption={data.receiptNumber}
+            data={data.barcodeValue ?? data.receiptNumber}
+            height={36}
           />
+        </div>
 
-          <View style={styles.divider}>
-            <DashedRule color={theme.colors.border} width={COLUMN_WIDTH} />
-          </View>
-
-          <View style={styles.barcodeArea}>
-            <Barcode
-              caption={data.receiptNumber}
-              data={data.barcodeValue ?? data.receiptNumber}
-              height={36}
-            />
-          </View>
-
-          {data.thankYouNote ? (
-            <Text noMargin style={styles.thankYou}>
-              {data.thankYouNote}
-            </Text>
-          ) : null}
-        </View>
-      </Page>
-    </Document>
+        {data.thankYouNote ? (
+          <Text noMargin style={styles.thankYou}>
+            {data.thankYouNote}
+          </Text>
+        ) : null}
+      </div>
+    </div>
   );
 };
 

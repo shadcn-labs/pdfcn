@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { KeyValue } from "@/registry/bases/takumi/components/key-value/key-value";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { PageHeader } from "@/registry/bases/takumi/components/page-header/page-header";
@@ -14,12 +16,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceCorporateData } from "./invoice-corporate.types";
@@ -70,151 +66,169 @@ const sampleData: InvoiceCorporateData = {
 const InvoiceCorporateContent = ({ data }: { data: InvoiceCorporateData }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     infoColumn: {
       flex: 1,
     },
     infoGrid: {
       flexDirection: "row",
-      gap: 24,
-      marginBottom: theme.spacing.sectionGap,
+      gap: "24pt",
+      marginBottom: `${theme.spacing.sectionGap}pt`,
     },
     infoLabel: {
       color: theme.colors.mutedForeground,
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      letterSpacing: 0.6,
-      marginBottom: 6,
+      letterSpacing: "0.6pt",
+      marginBottom: "6pt",
       textTransform: "uppercase",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     summaryCard: {
       backgroundColor: theme.colors.muted,
-      borderRadius: theme.primitives.borderRadius.md,
-      marginTop: 20,
-      padding: 16,
+      borderRadius: `${theme.primitives.borderRadius.md}pt`,
+      marginTop: "20pt",
+      padding: "16pt",
     },
     summaryRow: {
       flexDirection: "row",
       justifyContent: "flex-end",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`Invoice ${data.invoiceNumber}`}>
-      <Page size="A4" style={styles.page}>
-        <PageHeader
-          variant="logo-right"
-          logo={
-            <PdfImage
-              src={data.logo ?? "/favicon.png"}
-              width={56}
-              height={56}
-              style={{ margin: 0 }}
-            />
-          }
-          title={data.companyName}
-          subtitle={`${data.subtitle}  ·  ${data.companyAddress}`}
-          style={{ marginBottom: theme.spacing.sectionGap }}
-        />
-        <View style={styles.infoGrid}>
-          <View style={styles.infoColumn}>
-            <Text style={styles.infoLabel} noMargin>
-              Invoice Details
-            </Text>
-            <KeyValue
-              size="sm"
-              items={[
-                { key: "Invoice #", value: data.invoiceNumber },
-                { key: "Issue Date", value: data.invoiceDate },
-                { key: "Due Date", value: data.dueDate },
-                { key: "Payment", value: data.paymentTerms.method },
-              ]}
-            />
-          </View>
-          <View style={styles.infoColumn}>
-            <Text style={styles.infoLabel} noMargin>
-              Bill To
-            </Text>
-            <Text variant="sm" weight="semibold" noMargin>
-              {data.billTo.name}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.billTo.address}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.billTo.email}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.billTo.phone}
-            </Text>
-          </View>
-        </View>
-        <Table variant="bordered">
-          <TableHeader>
-            <TableRow header>
-              <TableCell>Description</TableCell>
-              <TableCell align="center">Qty</TableCell>
-              <TableCell align="right">Unit Price</TableCell>
-              <TableCell align="right">Amount</TableCell>
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <PageHeader
+        variant="logo-right"
+        logo={
+          <PdfImage
+            src={data.logo ?? "/favicon.png"}
+            width={56}
+            height={56}
+            style={{ margin: 0 }}
+          />
+        }
+        title={data.companyName}
+        subtitle={`${data.subtitle}  ·  ${data.companyAddress}`}
+        style={{ marginBottom: `${theme.spacing.sectionGap}pt` }}
+      />
+      <div style={{ display: "flex", ...styles.infoGrid }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.infoColumn,
+          }}
+        >
+          <Text style={styles.infoLabel} noMargin>
+            Invoice Details
+          </Text>
+          <KeyValue
+            size="sm"
+            items={[
+              { key: "Invoice #", value: data.invoiceNumber },
+              { key: "Issue Date", value: data.invoiceDate },
+              { key: "Due Date", value: data.dueDate },
+              { key: "Payment", value: data.paymentTerms.method },
+            ]}
+          />
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.infoColumn,
+          }}
+        >
+          <Text style={styles.infoLabel} noMargin>
+            Bill To
+          </Text>
+          <Text variant="sm" weight="semibold" noMargin>
+            {data.billTo.name}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.billTo.address}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.billTo.email}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.billTo.phone}
+          </Text>
+        </div>
+      </div>
+      <Table variant="bordered">
+        <TableHeader>
+          <TableRow header>
+            <TableCell>Description</TableCell>
+            <TableCell align="center">Qty</TableCell>
+            <TableCell align="right">Unit Price</TableCell>
+            <TableCell align="right">Amount</TableCell>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.items.map((item, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static PDF list, no reordering
+            <TableRow key={index}>
+              <TableCell>{item.description}</TableCell>
+              <TableCell align="center">{`${item.quantity}`}</TableCell>
+              <TableCell align="right">{`$${item.unitPrice.toLocaleString()}`}</TableCell>
+              <TableCell align="right">{`$${(item.quantity * item.unitPrice).toLocaleString()}`}</TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data.items.map((item, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static PDF list, no reordering
-              <TableRow key={index}>
-                <TableCell>{item.description}</TableCell>
-                <TableCell align="center">{`${item.quantity}`}</TableCell>
-                <TableCell align="right">{`$${item.unitPrice.toLocaleString()}`}</TableCell>
-                <TableCell align="right">{`$${(item.quantity * item.unitPrice).toLocaleString()}`}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <View style={styles.summaryCard}>
-          <View style={styles.summaryRow}>
-            <View style={{ width: 260 }}>
-              <KeyValue
-                size="md"
-                dividerThickness={1}
-                dividerColor="border"
-                items={[
-                  {
-                    key: "Subtotal",
-                    value: `$${data.summary.subtotal.toLocaleString()}`,
+          ))}
+        </TableBody>
+      </Table>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.summaryCard,
+        }}
+      >
+        <div style={{ display: "flex", ...styles.summaryRow }}>
+          <div
+            style={{ display: "flex", flexDirection: "column", width: "260pt" }}
+          >
+            <KeyValue
+              size="md"
+              dividerThickness={1}
+              dividerColor="border"
+              items={[
+                {
+                  key: "Subtotal",
+                  value: `$${data.summary.subtotal.toLocaleString()}`,
+                },
+                { key: "Tax (8%)", value: `$${data.summary.tax.toFixed(2)}` },
+                {
+                  key: "Total Due",
+                  keyStyle: { fontSize: "13pt", fontWeight: "bold" },
+                  value: `$${data.summary.total.toFixed(2)}`,
+                  valueStyle: {
+                    color: theme.colors.primary,
+                    fontSize: "14pt",
+                    fontWeight: "bold",
                   },
-                  { key: "Tax (8%)", value: `$${data.summary.tax.toFixed(2)}` },
-                  {
-                    key: "Total Due",
-                    keyStyle: { fontSize: 13, fontWeight: "bold" },
-                    value: `$${data.summary.total.toFixed(2)}`,
-                    valueStyle: {
-                      color: theme.colors.primary,
-                      fontSize: 14,
-                      fontWeight: "bold",
-                    },
-                  },
-                ]}
-                divided
-              />
-            </View>
-          </View>
-        </View>
-        <PageFooter
-          leftText={data.notes}
-          rightText="Page 1 of 1"
-          sticky
-          pagePadding={25}
-        />
-      </Page>
-    </Document>
+                },
+              ]}
+              divided
+            />
+          </div>
+        </div>
+      </div>
+      <PageFooter
+        leftText={data.notes}
+        rightText="Page 1 of 1"
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

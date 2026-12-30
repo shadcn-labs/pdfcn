@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -41,7 +37,7 @@ export interface DividerProps extends Omit<PDFComponentProps, "children"> {
 
 const createDividerStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights } = t.primitives;
-  return StyleSheet.create({
+  return {
     base: { borderBottomColor: t.colors.border, borderBottomStyle: "solid" },
     dashed: { borderBottomStyle: "dashed" },
     dotted: { borderBottomStyle: "dotted" },
@@ -54,21 +50,34 @@ const createDividerStyles = (t: PdfcnTheme) => {
     labelText: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       fontWeight: fontWeights.medium,
-      letterSpacing: t.primitives.letterSpacing.wider * 10,
-      paddingHorizontal: spacing[3],
+      letterSpacing: `${t.primitives.letterSpacing.wider * 10}pt`,
+      paddingLeft: `${spacing[3]}pt`,
+      paddingRight: `${spacing[3]}pt`,
       textTransform: "uppercase",
     },
-    medium: { borderBottomWidth: spacing[1] },
+    medium: { borderBottomWidth: `${spacing[1]}pt` },
     solid: { borderBottomStyle: "solid" },
-    spacingLg: { marginVertical: t.spacing.sectionGap },
-    spacingMd: { marginVertical: t.spacing.componentGap },
-    spacingNone: { marginVertical: spacing[0] },
-    spacingSm: { marginVertical: t.spacing.paragraphGap },
-    thick: { borderBottomWidth: spacing[2] },
-    thin: { borderBottomWidth: spacing[0.5] },
-  });
+    spacingLg: {
+      marginBottom: `${t.spacing.sectionGap}pt`,
+      marginTop: `${t.spacing.sectionGap}pt`,
+    },
+    spacingMd: {
+      marginBottom: `${t.spacing.componentGap}pt`,
+      marginTop: `${t.spacing.componentGap}pt`,
+    },
+    spacingNone: {
+      marginBottom: `${spacing[0]}pt`,
+      marginTop: `${spacing[0]}pt`,
+    },
+    spacingSm: {
+      marginBottom: `${t.spacing.paragraphGap}pt`,
+      marginTop: `${t.spacing.paragraphGap}pt`,
+    },
+    thick: { borderBottomWidth: `${spacing[2]}pt` },
+    thin: { borderBottomWidth: `${spacing[0.5]}pt` },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Divider = ({
@@ -100,7 +109,7 @@ export const Divider = ({
   };
 
   if (label) {
-    const lineStyle: Style[] = [
+    const lineStyle: CSSProperties[] = [
       styles.labelLine,
       thicknessMap[thickness],
       variantMap[variant],
@@ -108,30 +117,50 @@ export const Divider = ({
     if (color) {
       lineStyle.push({ borderBottomColor: resolveColor(color, theme.colors) });
     }
-    const containerStyles: Style[] = [
+    const containerStyles: CSSProperties[] = [
       styles.labelContainer,
       spacingMap[spacing],
     ];
     if (width !== undefined) {
-      containerStyles.push({ width } as Style);
+      containerStyles.push({
+        width: typeof width === "number" ? `${width}pt` : width,
+      } as CSSProperties);
     }
     if (style) {
       containerStyles.push(...[style].flat());
     }
-    const labelTextStyle: Style[] = [styles.labelText];
+    const labelTextStyle: CSSProperties[] = [styles.labelText];
     if (color) {
       labelTextStyle.push({ color: resolveColor(color, theme.colors) });
     }
     return (
-      <View style={containerStyles}>
-        <View style={lineStyle} />
-        <PDFText style={labelTextStyle}>{label}</PDFText>
-        <View style={lineStyle} />
-      </View>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...containerStyles),
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...Object.assign({}, ...lineStyle),
+          }}
+        />
+        <span style={Object.assign({}, ...labelTextStyle)}>{label}</span>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...Object.assign({}, ...lineStyle),
+          }}
+        />
+      </div>
     );
   }
 
-  const styleArray: Style[] = [
+  const styleArray: CSSProperties[] = [
     styles.base,
     spacingMap[spacing],
     variantMap[variant],
@@ -141,10 +170,20 @@ export const Divider = ({
     styleArray.push({ borderBottomColor: resolveColor(color, theme.colors) });
   }
   if (width !== undefined) {
-    styleArray.push({ width } as Style);
+    styleArray.push({
+      width: typeof width === "number" ? `${width}pt` : width,
+    } as CSSProperties);
   }
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <View style={styleArray} />;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    />
+  );
 };

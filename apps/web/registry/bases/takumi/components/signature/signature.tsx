@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 export type SignatureVariant = "single" | "double" | "inline";
@@ -40,96 +36,91 @@ export interface PdfSignatureBlockProps {
   title?: string;
   date?: string;
   signers?: [SignatureSigner, SignatureSigner];
-  style?: Style;
+  style?: CSSProperties;
 }
 
 const createSignatureStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights, typography } = t.primitives;
-  return StyleSheet.create({
-    block: { flex: 1, minWidth: 140 },
+  return {
+    block: { flex: 1, minWidth: "140pt" },
     container: {
-      marginBottom: t.spacing.componentGap,
-      marginTop: t.spacing.sectionGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
+      marginTop: `${t.spacing.sectionGap}pt`,
     },
     dateText: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
-      marginTop: 1,
+      fontSize: `${typography.xs}pt`,
+      marginTop: "1pt",
     },
     doubleRow: {
       flexDirection: "row",
-      gap: spacing[8],
+      gap: `${spacing[8]}pt`,
       justifyContent: "space-between",
     },
     inlineLabel: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
     },
     inlineLine: {
       borderBottomColor: t.colors.foreground,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
-      height: spacing[5],
-      minWidth: 120,
-      paddingHorizontal: spacing[2],
+      borderBottomWidth: "1pt",
+      height: `${spacing[5]}pt`,
+      minWidth: "120pt",
+      paddingLeft: `${spacing[2]}pt`,
+      paddingRight: `${spacing[2]}pt`,
     },
     inlineName: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
     },
     inlineRow: {
       alignItems: "center",
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: spacing[3],
+      gap: `${spacing[3]}pt`,
     },
     label: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
-      marginBottom: spacing[1],
+      fontSize: `${typography.sm}pt`,
+      marginBottom: `${spacing[1]}pt`,
     },
     line: {
       borderBottomColor: t.colors.foreground,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
-      marginBottom: spacing[1],
-      minHeight: spacing[6],
+      borderBottomWidth: "1pt",
+      marginBottom: `${spacing[1]}pt`,
+      minHeight: `${spacing[6]}pt`,
     },
     name: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
     },
     titleText: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 const renderSignerBlock = (
   signer: SignatureSigner,
   styles: ReturnType<typeof createSignatureStyles>
 ) => (
-  <View style={styles.block}>
-    {signer.label ? (
-      <PDFText style={styles.label}>{signer.label}</PDFText>
-    ) : null}
-    <View style={styles.line} />
-    {signer.name ? <PDFText style={styles.name}>{signer.name}</PDFText> : null}
-    {signer.title ? (
-      <PDFText style={styles.titleText}>{signer.title}</PDFText>
-    ) : null}
-    {signer.date ? (
-      <PDFText style={styles.dateText}>{signer.date}</PDFText>
-    ) : null}
-  </View>
+  <div style={{ display: "flex", flexDirection: "column", ...styles.block }}>
+    {signer.label ? <span style={styles.label}>{signer.label}</span> : null}
+    <div style={{ display: "flex", flexDirection: "column", ...styles.line }} />
+    {signer.name ? <span style={styles.name}>{signer.name}</span> : null}
+    {signer.title ? <span style={styles.titleText}>{signer.title}</span> : null}
+    {signer.date ? <span style={styles.dateText}>{signer.date}</span> : null}
+  </div>
 );
 
 export const PdfSignatureBlock = ({
@@ -143,24 +134,35 @@ export const PdfSignatureBlock = ({
 }: PdfSignatureBlockProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createSignatureStyles(theme), [theme]);
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(style);
   }
 
   if (variant === "inline") {
     return (
-      <View
-        style={[{ breakInside: "avoid" as const }, containerStyles]
-          .flat()
-          .filter(Boolean)}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign(
+            {},
+            ...[{ breakInside: "avoid" }, containerStyles].flat()
+          ),
+        }}
       >
-        <View style={styles.inlineRow}>
-          <PDFText style={styles.inlineLabel}>{`${label}:`}</PDFText>
-          <View style={styles.inlineLine} />
-          {name ? <PDFText style={styles.inlineName}>{name}</PDFText> : null}
-        </View>
-      </View>
+        <div style={{ display: "flex", ...styles.inlineRow }}>
+          <span style={styles.inlineLabel}>{`${label}:`}</span>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.inlineLine,
+            }}
+          />
+          {name ? <span style={styles.inlineName}>{name}</span> : null}
+        </div>
+      </div>
     );
   }
 
@@ -170,26 +172,36 @@ export const PdfSignatureBlock = ({
       { date: "", label: "Approved by", name: "", title: "" },
     ];
     return (
-      <View
-        style={[{ breakInside: "avoid" as const }, containerStyles]
-          .flat()
-          .filter(Boolean)}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign(
+            {},
+            ...[{ breakInside: "avoid" }, containerStyles].flat()
+          ),
+        }}
       >
-        <View style={styles.doubleRow}>
+        <div style={{ display: "flex", ...styles.doubleRow }}>
           {renderSignerBlock(first, styles)}
           {renderSignerBlock(second, styles)}
-        </View>
-      </View>
+        </div>
+      </div>
     );
   }
 
   return (
-    <View
-      style={[{ breakInside: "avoid" as const }, containerStyles]
-        .flat()
-        .filter(Boolean)}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign(
+          {},
+          ...[{ breakInside: "avoid" }, containerStyles].flat()
+        ),
+      }}
     >
       {renderSignerBlock({ date, label, name, title }, styles)}
-    </View>
+    </div>
   );
 };

@@ -1,15 +1,11 @@
+import type { CSSProperties } from "react";
+
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Document,
-  Page,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -43,37 +39,38 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
   const accent = resolveColor(data.accentColor ?? "primary", theme.colors);
   const showBorder = data.showBorder ?? true;
 
-  const styles = StyleSheet.create({
+  const styles = {
     bodyFull: {
       alignItems: "center",
-      height: CONTENT_HEIGHT,
+      height: `${CONTENT_HEIGHT}pt`,
       justifyContent: "center",
-      paddingHorizontal: spacing[8],
+      paddingLeft: `${spacing[8]}pt`,
+      paddingRight: `${spacing[8]}pt`,
     },
     courseTitle: {
       color: theme.colors.foreground,
-      fontSize: typography.lg,
+      fontSize: `${typography.lg}pt`,
       fontWeight: "bold",
-      marginTop: spacing[2],
+      marginTop: `${spacing[2]}pt`,
       textAlign: "center",
     },
     dateLine: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      marginTop: spacing[3],
+      fontSize: `${typography.xs}pt`,
+      marginTop: `${spacing[3]}pt`,
       textAlign: "center",
     },
     divider: {
       borderTopColor: accent,
       borderTopStyle: "solid",
-      borderTopWidth: 2,
-      marginTop: spacing[4],
-      width: 80,
+      borderTopWidth: "2pt",
+      marginTop: `${spacing[4]}pt`,
+      width: "80pt",
     },
     eyebrow: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      letterSpacing: 2,
+      fontSize: `${typography.xs}pt`,
+      letterSpacing: "2pt",
       textAlign: "center",
       textTransform: "uppercase",
     },
@@ -81,77 +78,78 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
       alignItems: "center",
       borderColor: theme.colors.border,
       borderStyle: "solid",
-      borderWidth: 0.5,
-      height: INNER_HEIGHT,
+      borderWidth: "0.5pt",
+      height: `${INNER_HEIGHT}pt`,
       justifyContent: "center",
-      paddingHorizontal: spacing[8],
+      paddingLeft: `${spacing[8]}pt`,
+      paddingRight: `${spacing[8]}pt`,
     },
     frameOuter: {
       borderColor: accent,
       borderStyle: "solid",
-      borderWidth: FRAME_BORDER,
-      height: CONTENT_HEIGHT,
-      padding: FRAME_PADDING,
+      borderWidth: `${FRAME_BORDER}pt`,
+      height: `${CONTENT_HEIGHT}pt`,
+      padding: `${FRAME_PADDING}pt`,
     },
     logo: {
       alignSelf: "center",
-      height: 36,
-      marginBottom: spacing[4],
+      height: "36pt",
+      marginBottom: `${spacing[4]}pt`,
     },
     message: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.sm,
-      marginTop: spacing[4],
-      maxWidth: 440,
+      fontSize: `${typography.sm}pt`,
+      marginTop: `${spacing[4]}pt`,
+      maxWidth: "440pt",
       textAlign: "center",
     },
     page: {
       boxSizing: "border-box",
       flexDirection: "column",
-      height: CERTIFICATE_SIZE.height,
-      padding: PAGE_PADDING,
-      width: CERTIFICATE_SIZE.width,
+      height: `${CERTIFICATE_SIZE.height}pt`,
+      padding: `${PAGE_PADDING}pt`,
+      width: `${CERTIFICATE_SIZE.width}pt`,
     },
     recipient: {
       color: theme.colors.foreground,
-      fontSize: 30,
+      fontSize: "30pt",
       fontWeight: "bold",
-      marginTop: spacing[4],
+      marginTop: `${spacing[4]}pt`,
       textAlign: "center",
     },
     signerBlock: {
       alignItems: "center",
-      width: 170,
+      width: "170pt",
     },
     signerLine: {
       borderTopColor: theme.colors.foreground,
       borderTopStyle: "solid",
-      borderTopWidth: 1,
-      marginBottom: spacing[2],
+      borderTopWidth: "1pt",
+      marginBottom: `${spacing[2]}pt`,
       width: "100%",
     },
     signerName: {
       color: theme.colors.foreground,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       fontWeight: "bold",
       textAlign: "center",
     },
     signerRole: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "center",
     },
     signersRow: {
       flexDirection: "row",
       justifyContent: "space-around",
-      marginTop: spacing[8],
+      marginTop: `${spacing[8]}pt`,
       width: "100%",
     },
     subtitle: {
       color: theme.colors.mutedForeground,
-      fontSize: typography.sm,
-      marginTop: spacing[4],
+      fontSize: `${typography.sm}pt`,
+      marginTop: `${spacing[4]}pt`,
       textAlign: "center",
     },
     watermark: {
@@ -163,19 +161,25 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
       right: 0,
       top: 0,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const content = (
     <>
       {data.watermarkImageUrl ? (
-        <View style={styles.watermark}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.watermark,
+          }}
+        >
           <PdfImage
             fit="contain"
             height={240}
             src={data.watermarkImageUrl}
             style={{ opacity: data.watermarkOpacity ?? 0.08 }}
           />
-        </View>
+        </div>
       ) : null}
       {data.logoUrl ? (
         <PdfImage src={data.logoUrl} style={styles.logo} />
@@ -193,7 +197,9 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
         {data.courseTitle}
       </Text>
 
-      <View style={styles.divider} />
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.divider }}
+      />
 
       {data.message ? (
         <Text noMargin style={styles.message}>
@@ -204,34 +210,67 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
         {`Awarded on ${data.date}`}
       </Text>
 
-      <View style={styles.signersRow}>
+      <div style={{ display: "flex", ...styles.signersRow }}>
         {data.signers.map((signer) => (
-          <View key={signer.name} style={styles.signerBlock}>
-            <View style={styles.signerLine} />
+          <div
+            key={signer.name}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.signerBlock,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.signerLine,
+              }}
+            />
             <Text noMargin style={styles.signerName}>
               {signer.name}
             </Text>
             <Text noMargin style={styles.signerRole}>
               {signer.role}
             </Text>
-          </View>
+          </div>
         ))}
-      </View>
+      </div>
     </>
   );
 
   return (
-    <Document title={`Certificate - ${data.recipient}`}>
-      <Page size={CERTIFICATE_SIZE} style={styles.page}>
-        {showBorder ? (
-          <View style={styles.frameOuter}>
-            <View style={styles.frameInner}>{content}</View>
-          </View>
-        ) : (
-          <View style={styles.bodyFull}>{content}</View>
-        )}
-      </Page>
-    </Document>
+    <div style={{ display: "flex", ...styles.page }}>
+      {showBorder ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.frameOuter,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.frameInner,
+            }}
+          >
+            {content}
+          </div>
+        </div>
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.bodyFull,
+          }}
+        >
+          {content}
+        </div>
+      )}
+    </div>
   );
 };
 

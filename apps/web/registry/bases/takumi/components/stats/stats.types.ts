@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 /** Number of tiles rendered per row. */
 export type StatsColumns = 2 | 3 | 4;
@@ -35,5 +35,5 @@ export interface StatsProps {
    * @default false
    */
   noWrap?: boolean;
-  style?: Style;
+  style?: CSSProperties;
 }

@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -38,7 +34,7 @@ const createWatermarkStyles = (t: PdfcnTheme) => {
   const { fontWeights } = t.primitives;
   // Use page margins as corner insets so watermark position adapts to the active theme.
   const { marginTop, marginBottom, marginLeft, marginRight } = t.spacing.page;
-  return StyleSheet.create({
+  return {
     container: {
       alignItems: "center",
       bottom: 0,
@@ -53,35 +49,35 @@ const createWatermarkStyles = (t: PdfcnTheme) => {
     positionBottomLeft: {
       alignItems: "flex-start",
       justifyContent: "flex-end",
-      paddingBottom: marginBottom,
-      paddingLeft: marginLeft,
+      paddingBottom: `${marginBottom}pt`,
+      paddingLeft: `${marginLeft}pt`,
     },
     positionBottomRight: {
       alignItems: "flex-end",
       justifyContent: "flex-end",
-      paddingBottom: marginBottom,
-      paddingRight: marginRight,
+      paddingBottom: `${marginBottom}pt`,
+      paddingRight: `${marginRight}pt`,
     },
     positionCenter: { alignItems: "center", justifyContent: "center" },
     positionTopLeft: {
       alignItems: "flex-start",
       justifyContent: "flex-start",
-      paddingLeft: marginLeft,
-      paddingTop: marginTop,
+      paddingLeft: `${marginLeft}pt`,
+      paddingTop: `${marginTop}pt`,
     },
     positionTopRight: {
       alignItems: "flex-end",
       justifyContent: "flex-start",
-      paddingRight: marginRight,
-      paddingTop: marginTop,
+      paddingRight: `${marginRight}pt`,
+      paddingTop: `${marginTop}pt`,
     },
     text: {
       fontFamily: t.typography.heading.fontFamily,
       fontWeight: fontWeights.bold,
-      letterSpacing: 4,
+      letterSpacing: "4pt",
       textTransform: "uppercase",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PdfWatermark = ({
@@ -95,29 +91,38 @@ export const PdfWatermark = ({
 }: PdfWatermarkProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createWatermarkStyles(theme), [theme]);
-  const positionMap: Record<WatermarkPosition, Style> = {
+  const positionMap: Record<WatermarkPosition, CSSProperties> = {
     "bottom-left": styles.positionBottomLeft,
     "bottom-right": styles.positionBottomRight,
     center: styles.positionCenter,
     "top-left": styles.positionTopLeft,
     "top-right": styles.positionTopRight,
   };
-  const containerStyles: Style[] = [styles.container, positionMap[position]];
+  const containerStyles: CSSProperties[] = [
+    styles.container,
+    positionMap[position],
+  ];
   if (style) {
     containerStyles.push(...[style].flat());
   }
-  const textStyles: Style[] = [
+  const textStyles: CSSProperties[] = [
     styles.text,
     {
       color: resolveColor(color, theme.colors),
-      fontSize,
+      fontSize: `${fontSize}pt`,
       opacity,
       transform: `rotate(${angle}deg)`,
     },
   ];
   return (
-    <View style={containerStyles}>
-      <PDFText style={textStyles}>{text}</PDFText>
-    </View>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      <span style={Object.assign({}, ...textStyles)}>{text}</span>
+    </div>
   );
 };

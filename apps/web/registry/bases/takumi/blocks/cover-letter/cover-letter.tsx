@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { Section } from "@/registry/bases/takumi/components/section/section";
 import { Text } from "@/registry/bases/takumi/components/text/text";
@@ -5,11 +7,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { CoverLetterProps } from "./cover-letter.types";
@@ -35,21 +32,21 @@ const sampleData: CoverLetterProps = {
 const CoverLetterContent = ({ data }: { data: CoverLetterProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     signatureName: {
-      fontSize: 15,
+      fontSize: "15pt",
       fontStyle: "italic",
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const greeting = data.greeting ?? `Dear hiring team at ${data.company},`;
   const closing = data.closing ?? "Warm regards,";
@@ -58,78 +55,72 @@ const CoverLetterContent = ({ data }: { data: CoverLetterProps }) => {
   const restParagraphs = data.highlight ? data.body.slice(2) : [];
 
   return (
-    <Document title={`Cover Letter — ${data.applicantName}`}>
-      <Page size="A4" style={styles.page}>
-        <Section spacing="none">
-          <Text
-            variant="xs"
-            weight="bold"
-            transform="uppercase"
-            color={accent}
-            noMargin
-          >
-            {`Application for ${data.role}`}
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <Section spacing="none">
+        <Text
+          variant="xs"
+          weight="bold"
+          transform="uppercase"
+          color={accent}
+          noMargin
+        >
+          {`Application for ${data.role}`}
+        </Text>
+        <Text variant="2xl" weight="bold" noMargin>
+          {data.applicantName}
+        </Text>
+        {data.contactLine && (
+          <Text variant="sm" color="mutedForeground" noMargin>
+            {data.contactLine}
           </Text>
-          <Text variant="2xl" weight="bold" noMargin>
-            {data.applicantName}
+        )}
+      </Section>
+      <Section spacing="none">
+        <Text variant="sm" noMargin>
+          {greeting}
+        </Text>
+        {firstParagraphs.map((paragraph) => (
+          <Text key={paragraph.slice(0, 24)} variant="sm">
+            {paragraph}
           </Text>
-          {data.contactLine && (
-            <Text variant="sm" color="mutedForeground" noMargin>
-              {data.contactLine}
-            </Text>
-          )}
+        ))}
+      </Section>
+      {data.highlight && (
+        <Section spacing="sm" variant="callout" accentColor={data.accentColor}>
+          <Text variant="base" italic noMargin>
+            {`“${data.highlight.quote}”`}
+          </Text>
+          <Text variant="xs" color="mutedForeground" noMargin>
+            {`— ${data.highlight.cite}`}
+          </Text>
         </Section>
+      )}
+      {restParagraphs.length > 0 && (
         <Section spacing="none">
-          <Text variant="sm" noMargin>
-            {greeting}
-          </Text>
-          {firstParagraphs.map((paragraph) => (
+          {restParagraphs.map((paragraph) => (
             <Text key={paragraph.slice(0, 24)} variant="sm">
               {paragraph}
             </Text>
           ))}
         </Section>
-        {data.highlight && (
-          <Section
-            spacing="sm"
-            variant="callout"
-            accentColor={data.accentColor}
-          >
-            <Text variant="base" italic noMargin>
-              {`“${data.highlight.quote}”`}
-            </Text>
-            <Text variant="xs" color="mutedForeground" noMargin>
-              {`— ${data.highlight.cite}`}
-            </Text>
-          </Section>
-        )}
-        {restParagraphs.length > 0 && (
-          <Section spacing="none">
-            {restParagraphs.map((paragraph) => (
-              <Text key={paragraph.slice(0, 24)} variant="sm">
-                {paragraph}
-              </Text>
-            ))}
-          </Section>
-        )}
-        <Section spacing="none">
-          <Text variant="sm" noMargin>
-            {closing}
-          </Text>
-          <Text style={styles.signatureName} noMargin>
-            {data.applicantName}
-          </Text>
-        </Section>
-        {data.contactLine && (
-          <PageFooter
-            leftText={data.applicantName}
-            rightText={data.contactLine}
-            sticky
-            pagePadding={25}
-          />
-        )}
-      </Page>
-    </Document>
+      )}
+      <Section spacing="none">
+        <Text variant="sm" noMargin>
+          {closing}
+        </Text>
+        <Text style={styles.signatureName} noMargin>
+          {data.applicantName}
+        </Text>
+      </Section>
+      {data.contactLine && (
+        <PageFooter
+          leftText={data.applicantName}
+          rightText={data.contactLine}
+          sticky
+          pagePadding={25}
+        />
+      )}
+    </div>
   );
 };
 

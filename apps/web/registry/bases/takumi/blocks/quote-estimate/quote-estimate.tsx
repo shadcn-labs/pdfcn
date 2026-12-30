@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { KeyValue } from "@/registry/bases/takumi/components/key-value/key-value";
 import { PdfList } from "@/registry/bases/takumi/components/list/list";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
@@ -16,12 +18,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { QuoteEstimateProps } from "./quote-estimate.types";
@@ -77,225 +73,245 @@ export const QuoteEstimateContent = ({
   const subtotal = data.phases.reduce((sum, row) => sum + row.cost, 0);
   const total = adjustments.reduce((sum, row) => sum + row.value, subtotal);
 
-  const styles = StyleSheet.create({
+  const styles = {
     brand: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 10,
+      gap: "10pt",
     },
     callout: {
       backgroundColor: theme.colors.muted,
       borderLeftColor: accent,
       borderLeftStyle: "solid",
-      borderLeftWidth: 3,
-      paddingHorizontal: 12,
-      paddingVertical: 8,
+      borderLeftWidth: "3pt",
+      paddingBottom: "8pt",
+      paddingLeft: "12pt",
+      paddingRight: "12pt",
+      paddingTop: "8pt",
     },
     eyebrow: {
       color: accent,
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      letterSpacing: 1.2,
+      letterSpacing: "1.2pt",
       textTransform: "uppercase",
     },
     headerRow: {
       alignItems: "flex-start",
       borderBottomColor: accent,
       borderBottomStyle: "solid",
-      borderBottomWidth: 2,
+      borderBottomWidth: "2pt",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: 20,
-      paddingBottom: theme.spacing.componentGap,
+      marginBottom: "20pt",
+      paddingBottom: `${theme.spacing.componentGap}pt`,
     },
     logo: {
-      height: 36,
+      height: "36pt",
       margin: 0,
-      width: 36,
+      width: "36pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     quoteInfo: {
       alignItems: "flex-end",
     },
     section: {
-      marginBottom: 16,
+      marginBottom: "16pt",
     },
     sectionLabel: {
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       color: accent,
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      letterSpacing: 0.6,
-      marginBottom: 6,
-      paddingBottom: 4,
+      letterSpacing: "0.6pt",
+      marginBottom: "6pt",
+      paddingBottom: "4pt",
       textTransform: "uppercase",
     },
     signature: {
-      marginTop: 20,
+      marginTop: "20pt",
     },
     titleBlock: {
-      marginBottom: 16,
+      marginBottom: "16pt",
     },
     totalsBox: {
-      width: 240,
+      width: "240pt",
     },
     totalsRow: {
       flexDirection: "row",
       justifyContent: "flex-end",
-      marginTop: 8,
+      marginTop: "8pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`Quote ${data.quoteNumber}`}>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.headerRow}>
-          <View style={styles.brand}>
-            {data.companyLogo && (
-              <PdfImage
-                fit="contain"
-                src={data.companyLogo}
-                style={styles.logo}
-              />
-            )}
-            <View>
-              <Text variant="xl" weight="bold" noMargin>
-                {data.companyName}
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <div style={{ display: "flex", ...styles.headerRow }}>
+        <div style={{ display: "flex", ...styles.brand }}>
+          {data.companyLogo && (
+            <PdfImage
+              fit="contain"
+              src={data.companyLogo}
+              style={styles.logo}
+            />
+          )}
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <Text variant="xl" weight="bold" noMargin>
+              {data.companyName}
+            </Text>
+            {data.companyTagline && (
+              <Text variant="sm" color="mutedForeground" noMargin>
+                {data.companyTagline}
               </Text>
-              {data.companyTagline && (
-                <Text variant="sm" color="mutedForeground" noMargin>
-                  {data.companyTagline}
-                </Text>
-              )}
-              {data.companyContact && (
-                <Text variant="xs" color="mutedForeground" noMargin>
-                  {data.companyContact}
-                </Text>
-              )}
-            </View>
-          </View>
-          <View style={styles.quoteInfo}>
-            <Text style={styles.eyebrow} noMargin>
-              Quote
-            </Text>
-            <Text variant="lg" weight="bold" noMargin>
-              {data.quoteNumber}
-            </Text>
-          </View>
-        </View>
+            )}
+            {data.companyContact && (
+              <Text variant="xs" color="mutedForeground" noMargin>
+                {data.companyContact}
+              </Text>
+            )}
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.quoteInfo,
+          }}
+        >
+          <Text style={styles.eyebrow} noMargin>
+            Quote
+          </Text>
+          <Text variant="lg" weight="bold" noMargin>
+            {data.quoteNumber}
+          </Text>
+        </div>
+      </div>
 
-        <View style={styles.titleBlock}>
-          <Text variant="2xl" weight="bold" noMargin>
-            {data.projectTitle}
-          </Text>
-          <Text variant="sm" color="mutedForeground" noMargin>
-            {`Prepared for ${data.client} on ${data.date}`}
-          </Text>
-        </View>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.titleBlock,
+        }}
+      >
+        <Text variant="2xl" weight="bold" noMargin>
+          {data.projectTitle}
+        </Text>
+        <Text variant="sm" color="mutedForeground" noMargin>
+          {`Prepared for ${data.client} on ${data.date}`}
+        </Text>
+      </div>
 
-        <Section noWrap spacing="none" style={styles.section}>
-          <Text style={styles.sectionLabel} noMargin>
-            Scope of work
-          </Text>
-          <PdfList gap="xs" items={data.scope.map((text) => ({ text }))} />
-        </Section>
+      <Section noWrap spacing="none" style={styles.section}>
+        <Text style={styles.sectionLabel} noMargin>
+          Scope of work
+        </Text>
+        <PdfList gap="xs" items={data.scope.map((text) => ({ text }))} />
+      </Section>
 
-        <Section noWrap spacing="none" style={styles.section}>
-          <Text style={styles.sectionLabel} noMargin>
-            Pricing
-          </Text>
-          <Table variant="compact">
-            <TableHeader>
-              <TableRow header>
-                <TableCell>Phase</TableCell>
-                <TableCell align="center">Duration</TableCell>
-                <TableCell align="right">Cost</TableCell>
+      <Section noWrap spacing="none" style={styles.section}>
+        <Text style={styles.sectionLabel} noMargin>
+          Pricing
+        </Text>
+        <Table variant="compact">
+          <TableHeader>
+            <TableRow header>
+              <TableCell>Phase</TableCell>
+              <TableCell align="center">Duration</TableCell>
+              <TableCell align="right">Cost</TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.phases.map((row) => (
+              <TableRow key={row.phase}>
+                <TableCell>{row.phase}</TableCell>
+                <TableCell align="center">{row.duration}</TableCell>
+                <TableCell align="right">{formatMoney(row.cost)}</TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.phases.map((row) => (
-                <TableRow key={row.phase}>
-                  <TableCell>{row.phase}</TableCell>
-                  <TableCell align="center">{row.duration}</TableCell>
-                  <TableCell align="right">{formatMoney(row.cost)}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <View style={styles.totalsRow}>
-            <View style={styles.totalsBox}>
-              <KeyValue
-                size="sm"
-                dividerThickness={1}
-                items={[
-                  { key: "Subtotal", value: formatMoney(subtotal) },
-                  ...adjustments.map((row) => ({
-                    key: row.label,
-                    value: formatMoney(row.value),
-                  })),
-                  {
-                    key: "Estimated total",
-                    keyStyle: {
-                      color: theme.colors.foreground,
-                      fontSize: 13,
-                      fontWeight: "bold",
-                    },
-                    value: formatMoney(total),
-                    valueStyle: {
-                      color: accent,
-                      fontSize: 14,
-                      fontWeight: "bold",
-                    },
+            ))}
+          </TableBody>
+        </Table>
+        <div style={{ display: "flex", ...styles.totalsRow }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.totalsBox,
+            }}
+          >
+            <KeyValue
+              size="sm"
+              dividerThickness={1}
+              items={[
+                { key: "Subtotal", value: formatMoney(subtotal) },
+                ...adjustments.map((row) => ({
+                  key: row.label,
+                  value: formatMoney(row.value),
+                })),
+                {
+                  key: "Estimated total",
+                  keyStyle: {
+                    color: theme.colors.foreground,
+                    fontSize: "13pt",
+                    fontWeight: "bold",
                   },
-                ]}
-                divided
-              />
-            </View>
-          </View>
-        </Section>
+                  value: formatMoney(total),
+                  valueStyle: {
+                    color: accent,
+                    fontSize: "14pt",
+                    fontWeight: "bold",
+                  },
+                },
+              ]}
+              divided
+            />
+          </div>
+        </div>
+      </Section>
 
-        <View style={styles.callout}>
-          <Text variant="sm" weight="semibold" noMargin>
-            {`Valid until ${data.validUntil}`}
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.callout }}
+      >
+        <Text variant="sm" weight="semibold" noMargin>
+          {`Valid until ${data.validUntil}`}
+        </Text>
+        {data.terms && (
+          <Text variant="xs" color="mutedForeground" noMargin>
+            {data.terms}
           </Text>
-          {data.terms && (
-            <Text variant="xs" color="mutedForeground" noMargin>
-              {data.terms}
-            </Text>
-          )}
-          {data.depositNote && (
-            <Text variant="xs" color="mutedForeground" noMargin>
-              {data.depositNote}
-            </Text>
-          )}
-        </View>
+        )}
+        {data.depositNote && (
+          <Text variant="xs" color="mutedForeground" noMargin>
+            {data.depositNote}
+          </Text>
+        )}
+      </div>
 
-        <PdfSignatureBlock
-          style={styles.signature}
-          variant="double"
-          signers={[
-            { date: "Date:", label: "Contractor", name: data.companyName },
-            { date: "Date:", label: "Client", name: data.client },
-          ]}
-        />
+      <PdfSignatureBlock
+        style={styles.signature}
+        variant="double"
+        signers={[
+          { date: "Date:", label: "Contractor", name: data.companyName },
+          { date: "Date:", label: "Client", name: data.client },
+        ]}
+      />
 
-        <PageFooter
-          leftText={`${data.quoteNumber} · Valid until ${data.validUntil}`}
-          rightText={data.companyContact}
-          sticky
-          pagePadding={25}
-        />
-      </Page>
-    </Document>
+      <PageFooter
+        leftText={`${data.quoteNumber} · Valid until ${data.validUntil}`}
+        rightText={data.companyContact}
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

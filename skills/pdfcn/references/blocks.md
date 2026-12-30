@@ -27,17 +27,13 @@ optional, and only when a section the issue asks for needs them.
 ## Skeleton
 
 ```tsx
+import type { CSSProperties } from "react";
+
 // …component imports from @/registry/bases/takumi/components/<folder>/<file>
 import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { ReceiptProps } from "./receipt.types";
@@ -49,11 +45,11 @@ const sampleData: ReceiptProps = {
 
 const ReceiptContent = ({ data }: { data: ReceiptProps }) => {
   const theme = usePdfcnTheme();
-  const styles = StyleSheet.create({
+  const styles = {
     /* page, label, row, … (sorted keys) */
-  });
+  } satisfies Record<string, CSSProperties>;
 
-  return <Document title={`Receipt ${data.number}`}>{/* pages */}</Document>;
+  return <div style={styles.page}>{/* content */}</div>;
 };
 
 export const ReceiptDocument = ({
@@ -86,7 +82,7 @@ export const ReceiptDocument = ({
   on a small detail (`Section variant="highlight"` or `"callout"` border, a label), everything
   else in `foreground` and `mutedForeground`.
 - **Section labels**: a small helper renders every label the same way:
-  `<Text style={{ fontSize: 9, fontWeight: "bold", marginBottom: 4 }} color="mutedForeground" transform="uppercase" noMargin>`.
+  `<Text style={{ fontSize: "9pt", fontWeight: "bold", marginBottom: "4pt" }} color="mutedForeground" transform="uppercase" noMargin>`.
 - **One type scale**: body text `variant="xs"` (10pt) or `"sm"` (12pt) throughout, `noMargin` on
   `Text` inside tight layouts, and vertical rhythm from one `marginBottom` value between blocks.
 - **Grid**: columns in a row use `flex` ratios so they line up with the rows above and below
@@ -94,7 +90,7 @@ export const ReceiptDocument = ({
   columns on the same vertical lines).
 - **Lists**: `PdfList` takes `items` as `ListItem[]` objects (`{ text }`), and its body font is
   larger than `xs`. When list text must match surrounding `xs` text, render rows yourself: a
-  fixed-width marker `View` (`width: 12`) next to a `flex: 1` `View` holding the text, which also
+  fixed-width marker box (`width: "12pt"`) next to a `flex: 1` box holding the text, which also
   hang-indents wrapped lines.
 - **Tables**: `Table variant="grid" zebraStripe`; give short columns a fixed `TableCell width`
   (in points) on both header and body cells and let the main text column flex.

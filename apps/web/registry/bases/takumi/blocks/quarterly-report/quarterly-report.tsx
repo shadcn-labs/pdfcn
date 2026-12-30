@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PdfGraph } from "@/registry/bases/takumi/components/graph/graph";
 import { KeepTogether } from "@/registry/bases/takumi/components/keep-together/keep-together";
 import { PdfList } from "@/registry/bases/takumi/components/list/list";
@@ -11,12 +13,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { QuarterlyReportProps } from "./quarterly-report.types";
@@ -74,53 +70,53 @@ const clampPriority = (value: number) => Math.min(100, Math.max(0, value));
 const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     column: {
       flex: 1,
     },
     heading: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 6,
+      marginBottom: "6pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     pageBreak: {
       breakBefore: "page",
     },
     priorityFill: {
-      borderRadius: 4,
+      borderRadius: "4pt",
     },
     priorityRow: {
-      marginBottom: 10,
+      marginBottom: "10pt",
     },
     priorityTrack: {
       backgroundColor: theme.colors.border,
-      borderRadius: 4,
-      height: 8,
-      marginTop: 4,
+      borderRadius: "4pt",
+      height: "8pt",
+      marginTop: "4pt",
     },
     statRow: {
       display: "flex",
       flexDirection: "row",
-      gap: 12,
-      marginBottom: 4,
+      gap: "12pt",
+      marginBottom: "4pt",
     },
     statTile: {
       borderColor: theme.colors.border,
-      borderRadius: 8,
+      borderRadius: "8pt",
       borderStyle: "solid",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flex: 1,
-      padding: 12,
+      padding: "12pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const accent = data.accentColor ?? theme.colors.primary;
   const hasStats = (data.stats ?? []).length > 0;
@@ -142,8 +138,8 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
   );
 
   return (
-    <Document title={`${data.quarter} / Quarterly business review`}>
-      <Page size="A4" style={styles.page}>
+    <>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <PageHeader
           variant="simple"
           title={`${data.quarter} / Quarterly business review`}
@@ -153,11 +149,15 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
         />
         {hasStats && (
           <Section spacing="sm">
-            <View style={styles.statRow}>
+            <div style={styles.statRow}>
               {(data.stats ?? []).map((stat) => (
-                <View
+                <div
                   key={`${stat.label}-${stat.value}`}
-                  style={styles.statTile}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    ...styles.statTile,
+                  }}
                 >
                   <Text
                     variant="xs"
@@ -176,9 +176,9 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
                       {stat.note}
                     </Text>
                   )}
-                </View>
+                </div>
               ))}
-            </View>
+            </div>
           </Section>
         )}
         {data.trend && (
@@ -216,7 +216,13 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
           <Section spacing="sm">
             <Stack direction="horizontal" gap="md">
               {hasHighlights && (
-                <View style={styles.column}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    ...styles.column,
+                  }}
+                >
                   <Text
                     style={styles.heading}
                     color={accent}
@@ -231,10 +237,16 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
                       text: highlight,
                     }))}
                   />
-                </View>
+                </div>
               )}
               {hasWatchList && (
-                <View style={styles.column}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    ...styles.column,
+                  }}
+                >
                   <Text
                     style={styles.heading}
                     color={accent}
@@ -249,15 +261,22 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
                       text: item,
                     }))}
                   />
-                </View>
+                </div>
               )}
             </Stack>
           </Section>
         )}
         {footer}
-      </Page>
+      </div>
       {hasSecondPage && (
-        <Page size="A4" style={[styles.page, styles.pageBreak]}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.page,
+            ...styles.pageBreak,
+          }}
+        >
           {data.breakdown && (
             <Section spacing="sm">
               <KeepTogether>
@@ -294,9 +313,13 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
                   Priorities for next quarter
                 </Text>
                 {(data.priorities ?? []).map((priority) => (
-                  <View
+                  <div
                     key={`${priority.label}-${priority.value}`}
-                    style={styles.priorityRow}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      ...styles.priorityRow,
+                    }}
                   >
                     <Stack direction="horizontal" justify="between">
                       <Text variant="sm" weight="semibold" noMargin>
@@ -306,27 +329,33 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
                         {`${clampPriority(priority.value)}%`}
                       </Text>
                     </Stack>
-                    <View style={styles.priorityTrack}>
-                      <View
-                        style={[
-                          styles.priorityFill,
-                          {
-                            backgroundColor: accent,
-                            height: 8,
-                            width: `${clampPriority(priority.value)}%`,
-                          },
-                        ]}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        ...styles.priorityTrack,
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          ...styles.priorityFill,
+                          backgroundColor: accent,
+                          height: "8pt",
+                          width: `${clampPriority(priority.value)}%`,
+                        }}
                       />
-                    </View>
-                  </View>
+                    </div>
+                  </div>
                 ))}
               </KeepTogether>
             </Section>
           )}
           {footer}
-        </Page>
+        </div>
       )}
-    </Document>
+    </>
   );
 };
 

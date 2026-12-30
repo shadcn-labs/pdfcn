@@ -1,9 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import { View, StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -46,16 +46,16 @@ export interface StackProps extends PDFComponentProps {
 
 const createStackStyles = (t: PdfcnTheme) => {
   const { spacing } = t.primitives;
-  return StyleSheet.create({
+  return {
     alignCenter: { alignItems: "center" },
     alignEnd: { alignItems: "flex-end" },
     alignStart: { alignItems: "flex-start" },
     alignStretch: { alignItems: "stretch" },
-    gapLg: { gap: spacing[6] },
-    gapMd: { gap: spacing[4] },
-    gapNone: { gap: spacing[0] },
-    gapSm: { gap: spacing[2] },
-    gapXl: { gap: spacing[8] },
+    gapLg: { gap: `${spacing[6]}pt` },
+    gapMd: { gap: `${spacing[4]}pt` },
+    gapNone: { gap: `${spacing[0]}pt` },
+    gapSm: { gap: `${spacing[2]}pt` },
+    gapXl: { gap: `${spacing[8]}pt` },
     horizontal: { flexDirection: "row" },
     justifyAround: { justifyContent: "space-around" },
     justifyBetween: { justifyContent: "space-between" },
@@ -64,7 +64,7 @@ const createStackStyles = (t: PdfcnTheme) => {
     justifyStart: { justifyContent: "flex-start" },
     vertical: { flexDirection: "column" },
     wrap: { flexWrap: "wrap" },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Stack = ({
@@ -98,7 +98,7 @@ export const Stack = ({
     end: styles.justifyEnd,
     start: styles.justifyStart,
   };
-  const styleArray: Style[] = [
+  const styleArray: CSSProperties[] = [
     direction === "horizontal" ? styles.horizontal : styles.vertical,
     gapMap[gap],
   ];
@@ -114,5 +114,15 @@ export const Stack = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <View style={styleArray}>{children}</View>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {children}
+    </div>
+  );
 };

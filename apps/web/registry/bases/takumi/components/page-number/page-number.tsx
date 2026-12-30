@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   PageNumber as PageNumberPrimitive,
   TotalPages as TotalPagesPrimitive,
@@ -7,13 +8,6 @@ import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-  flatten,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -52,7 +46,7 @@ export interface PageNumberProps extends Omit<PDFComponentProps, "children"> {
 
 const createPageNumberStyles = (t: PdfcnTheme) => {
   const { typography, colors, primitives } = t;
-  return StyleSheet.create({
+  return {
     alignCenter: { textAlign: "center" },
     alignLeft: { textAlign: "left" },
     alignRight: { textAlign: "right" },
@@ -66,11 +60,11 @@ const createPageNumberStyles = (t: PdfcnTheme) => {
     justifyCenter: { justifyContent: "center" },
     justifyLeft: { justifyContent: "flex-start" },
     justifyRight: { justifyContent: "flex-end" },
-    sizeMd: { fontSize: primitives.typography.base },
-    sizeSm: { fontSize: primitives.typography.sm },
-    sizeXs: { fontSize: primitives.typography.xs },
+    sizeMd: { fontSize: `${primitives.typography.base}pt` },
+    sizeSm: { fontSize: `${primitives.typography.sm}pt` },
+    sizeXs: { fontSize: `${primitives.typography.xs}pt` },
     text: { fontFamily: typography.body.fontFamily },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PageNumber = ({
@@ -86,18 +80,18 @@ export const PageNumber = ({
     center: styles.alignCenter,
     left: styles.alignLeft,
     right: styles.alignRight,
-  } as Record<PageNumberAlign, Style>;
+  } as Record<PageNumberAlign, CSSProperties>;
   const sizeMap = {
     md: styles.sizeMd,
     sm: styles.sizeSm,
     xs: styles.sizeXs,
-  } as Record<PageNumberSize, Style>;
+  } as Record<PageNumberSize, CSSProperties>;
   const justifyMap = {
     center: styles.justifyCenter,
     left: styles.justifyLeft,
     right: styles.justifyRight,
-  } as Record<PageNumberAlign, Style>;
-  const textStyles: Style[] = [
+  } as Record<PageNumberAlign, CSSProperties>;
+  const textStyles: CSSProperties[] = [
     styles.text,
     alignMap[align],
     sizeMap[size],
@@ -107,13 +101,13 @@ export const PageNumber = ({
     textStyles.push(...[style].flat());
   }
   return (
-    <View style={[styles.container, justifyMap[align]]}>
+    <div style={{ ...styles.container, ...justifyMap[align] }}>
       {format.split(/({page}|{total})/).map((part, index) => {
         if (part === "{page}") {
           return (
             <PageNumberPrimitive
               key={`page-${index}`}
-              style={flatten(textStyles)}
+              style={Object.assign({}, ...textStyles)}
             />
           );
         }
@@ -121,16 +115,16 @@ export const PageNumber = ({
           return (
             <TotalPagesPrimitive
               key={`total-${index}`}
-              style={flatten(textStyles)}
+              style={Object.assign({}, ...textStyles)}
             />
           );
         }
         return (
-          <PDFText key={`text-${index}`} style={textStyles}>
+          <span key={`text-${index}`} style={Object.assign({}, ...textStyles)}>
             {part}
-          </PDFText>
+          </span>
         );
       })}
-    </View>
+    </div>
   );
 };

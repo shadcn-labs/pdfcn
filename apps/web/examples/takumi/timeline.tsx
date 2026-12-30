@@ -1,6 +1,5 @@
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
 import { Timeline } from "@/registry/bases/takumi/components/timeline/timeline";
-import { Document, Page } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
   <Timeline
@@ -29,13 +28,11 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

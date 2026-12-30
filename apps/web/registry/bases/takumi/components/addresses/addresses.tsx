@@ -1,14 +1,10 @@
 import type React from "react";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 import { createAddressesStyles } from "./addresses.styles";
 import type { AddressesProps } from "./addresses.types";
@@ -23,18 +19,21 @@ const renderAddressColumn = (
   accent: string,
   styles: Styles,
   columnKey: string,
-  columnStyle?: Style
+  columnStyle?: CSSProperties
 ): React.ReactElement => (
-  <View
+  <div
     key={columnKey}
-    style={columnStyle ? [styles.column, columnStyle] : styles.column}
+    style={{
+      ...styles.column,
+      ...columnStyle,
+    }}
   >
-    <PDFText style={[styles.label, { color: accent }]}>
+    <span style={{ ...styles.label, color: accent }}>
       {label.toUpperCase()}
-    </PDFText>
-    <View>
+    </span>
+    <div style={{ display: "flex", flexDirection: "column" }}>
       {splitLines(address).map((line, index) => (
-        <PDFText
+        <span
           key={
             line
               ? `${columnKey}-line-${index}-${line}`
@@ -43,10 +42,10 @@ const renderAddressColumn = (
           style={styles.addressText}
         >
           {line}
-        </PDFText>
+        </span>
       ))}
-    </View>
-  </View>
+    </div>
+  </div>
 );
 
 export const PdfAddresses = ({
@@ -61,16 +60,28 @@ export const PdfAddresses = ({
   const styles = useSafeMemo(() => createAddressesStyles(theme), [theme]);
   const accent = accentColor ?? theme.colors.primary;
 
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(style);
   }
 
   return (
-    <View style={containerStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       {renderAddressColumn(fromLabel, from, accent, styles, "from")}
-      <View style={styles.columnGap} />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.columnGap,
+        }}
+      />
       {renderAddressColumn(toLabel, to, accent, styles, "to")}
-    </View>
+    </div>
   );
 };

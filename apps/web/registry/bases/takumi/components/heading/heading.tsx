@@ -1,9 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import { Text, StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -52,60 +52,60 @@ const createHeadingStyles = (t: PdfcnTheme) => {
     fontWeight: fontWeights.bold,
     lineHeight: heading.lineHeight,
   };
-  return StyleSheet.create({
+  return {
     capitalize: { textTransform: "capitalize" },
     h1: {
       ...base,
-      fontSize: heading.fontSize.h1,
-      marginBottom: paragraphGap,
-      marginTop: spacing[0],
+      fontSize: `${heading.fontSize.h1}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${spacing[0]}pt`,
     },
     h2: {
       ...base,
-      fontSize: heading.fontSize.h2,
-      marginBottom: paragraphGap,
-      marginTop: sectionGap,
+      fontSize: `${heading.fontSize.h2}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${sectionGap}pt`,
     },
     h3: {
       ...base,
-      fontSize: heading.fontSize.h3,
-      marginBottom: paragraphGap,
-      marginTop: componentGap,
+      fontSize: `${heading.fontSize.h3}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${componentGap}pt`,
     },
     h4: {
       ...base,
-      fontSize: heading.fontSize.h4,
-      marginBottom: paragraphGap,
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h4}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     h5: {
       ...base,
-      fontSize: heading.fontSize.h5,
-      marginBottom: spacing[1],
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h5}pt`,
+      marginBottom: `${spacing[1]}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     h6: {
       ...base,
-      fontSize: heading.fontSize.h6,
-      marginBottom: spacing[1],
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h6}pt`,
+      marginBottom: `${spacing[1]}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     lowercase: { textTransform: "lowercase" },
     noMargin: { marginBottom: 0, marginTop: 0 },
-    trackingNormal: { letterSpacing: letterSpacing.normal },
-    trackingTight: { letterSpacing: letterSpacing.tight * 10 },
-    trackingTighter: { letterSpacing: letterSpacing.tight * 15 },
-    trackingWide: { letterSpacing: letterSpacing.wide * 10 },
-    trackingWider: { letterSpacing: letterSpacing.wider * 10 },
+    trackingNormal: { letterSpacing: `${letterSpacing.normal}pt` },
+    trackingTight: { letterSpacing: `${letterSpacing.tight * 10}pt` },
+    trackingTighter: { letterSpacing: `${letterSpacing.tight * 15}pt` },
+    trackingWide: { letterSpacing: `${letterSpacing.wide * 10}pt` },
+    trackingWider: { letterSpacing: `${letterSpacing.wider * 10}pt` },
     uppercase: {
-      letterSpacing: letterSpacing.wider * 10,
+      letterSpacing: `${letterSpacing.wider * 10}pt`,
       textTransform: "uppercase",
     },
     weightBold: { fontWeight: fontWeights.bold },
     weightMedium: { fontWeight: fontWeights.medium },
     weightNormal: { fontWeight: fontWeights.regular },
     weightSemibold: { fontWeight: fontWeights.semibold },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Heading = ({
@@ -146,8 +146,8 @@ export const Heading = ({
     lowercase: styles.lowercase,
     uppercase: styles.uppercase,
   };
-  const styleArray: Style[] = [
-    styles[`h${safeLevel}` as keyof typeof styles] as Style,
+  const styleArray: CSSProperties[] = [
+    styles[`h${safeLevel}` as keyof typeof styles] as CSSProperties,
   ];
   if (weight && weight in weightMap) {
     styleArray.push(weightMap[weight]);
@@ -161,7 +161,7 @@ export const Heading = ({
   if (noMargin) {
     styleArray.push(styles.noMargin);
   }
-  const semantic = {} as Style;
+  const semantic = {} as CSSProperties;
   if (align) {
     semantic.textAlign = align;
   }
@@ -174,5 +174,5 @@ export const Heading = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <Text style={styleArray}>{children}</Text>;
+  return <span style={Object.assign({}, ...styleArray)}>{children}</span>;
 };

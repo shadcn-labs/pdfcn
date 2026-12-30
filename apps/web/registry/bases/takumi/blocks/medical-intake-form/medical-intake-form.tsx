@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PdfForm } from "@/registry/bases/takumi/components/form/form";
 import { PdfList } from "@/registry/bases/takumi/components/list/list";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
@@ -18,12 +20,6 @@ import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -61,50 +57,54 @@ const MEDICATION_ROWS = [
 
 const ALLERGY_ROWS = ["allergy-1", "allergy-2", "allergy-3"];
 
-const BLANK_CELL = <View style={{ minHeight: 14 }} />;
+const BLANK_CELL = (
+  <div
+    style={{ display: "flex", flexDirection: "column", minHeight: "14pt" }}
+  />
+);
 
 const blankChecklist = (labels: string[]) =>
   labels.map((text) => ({ checked: false, text }));
 
 const createIntakeStyles = (t: PdfcnTheme) =>
-  StyleSheet.create({
+  ({
     column: { flex: 1 },
     consentText: {
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       lineHeight: 1.4,
-      marginBottom: 6,
+      marginBottom: "6pt",
     },
-    labelText: { fontSize: 9, fontWeight: "bold", letterSpacing: 0.6 },
+    labelText: { fontSize: "9pt", fontWeight: "bold", letterSpacing: "0.6pt" },
     page: {
       backgroundColor: t.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      paddingBottom: t.spacing.page.marginBottom,
-      paddingLeft: t.spacing.page.marginLeft,
-      paddingRight: t.spacing.page.marginRight,
-      paddingTop: t.spacing.page.marginTop,
+      minHeight: "841pt",
+      paddingBottom: `${t.spacing.page.marginBottom}pt`,
+      paddingLeft: `${t.spacing.page.marginLeft}pt`,
+      paddingRight: `${t.spacing.page.marginRight}pt`,
+      paddingTop: `${t.spacing.page.marginTop}pt`,
       position: "relative",
     },
     pageBreak: { breakAfter: "page" },
-    pageTwo: { paddingBottom: 44, paddingTop: 24 },
+    pageTwo: { paddingBottom: "44pt", paddingTop: "24pt" },
     pageTwoHeader: {
       alignItems: "flex-end",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: 8,
+      marginBottom: "8pt",
     },
     reasonBox: {
       borderColor: t.colors.border,
-      borderRadius: t.primitives.borderRadius.sm,
+      borderRadius: `${t.primitives.borderRadius.sm}pt`,
       borderStyle: "solid",
-      borderWidth: 1,
-      minHeight: 40,
+      borderWidth: "1pt",
+      minHeight: "40pt",
     },
-    row: { flexDirection: "row", gap: 20 },
-    section: { marginBottom: 4 },
-    signature: { marginBottom: 0, marginTop: 8 },
-    title: { fontSize: 13, fontWeight: "bold" },
-  });
+    row: { flexDirection: "row", gap: "20pt" },
+    section: { marginBottom: "4pt" },
+    signature: { marginBottom: 0, marginTop: "8pt" },
+    title: { fontSize: "13pt", fontWeight: "bold" },
+  }) satisfies Record<string, CSSProperties>;
 
 type IntakeStyles = ReturnType<typeof createIntakeStyles>;
 
@@ -118,19 +118,21 @@ const SectionLabel = ({ accent, label }: { accent: string; label: string }) => {
   const { styles } = useIntakeStyles();
 
   return (
-    <View
+    <div
       style={{
         borderBottomColor: accent,
         borderBottomStyle: "solid",
-        borderBottomWidth: 1,
-        marginBottom: 4,
-        paddingBottom: 2,
+        borderBottomWidth: "1pt",
+        display: "flex",
+        flexDirection: "column",
+        marginBottom: "4pt",
+        paddingBottom: "2pt",
       }}
     >
       <Text noMargin style={styles.labelText} transform="uppercase">
         {label}
       </Text>
-    </View>
+    </div>
   );
 };
 
@@ -170,14 +172,14 @@ const SecondPageHeader = ({
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.pageTwoHeader}>
+    <div style={{ display: "flex", ...styles.pageTwoHeader }}>
       <Text noMargin style={styles.title}>
         {`${clinicName} — Patient Intake Form (continued)`}
       </Text>
       <Text color="mutedForeground" noMargin variant="xs">
         {clinicPhone}
       </Text>
-    </View>
+    </div>
   );
 };
 
@@ -276,32 +278,40 @@ const MedicalHistorySection = ({ accent }: { accent: string }) => {
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.section}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.section }}
+    >
       <SectionLabel accent={accent} label="Medical History" />
-      <View style={styles.row}>
-        <View style={styles.column}>
+      <div style={{ display: "flex", ...styles.row }}>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.column }}
+        >
           <PdfList
             gap="xs"
             items={blankChecklist(MEDICAL_CONDITIONS.slice(0, 4))}
             variant="checklist"
           />
-        </View>
-        <View style={styles.column}>
+        </div>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.column }}
+        >
           <PdfList
             gap="xs"
             items={blankChecklist(MEDICAL_CONDITIONS.slice(4, 8))}
             variant="checklist"
           />
-        </View>
-        <View style={styles.column}>
+        </div>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.column }}
+        >
           <PdfList
             gap="xs"
             items={blankChecklist(MEDICAL_CONDITIONS.slice(8))}
             variant="checklist"
           />
-        </View>
-      </View>
-    </View>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -309,7 +319,9 @@ const MedicationsSection = ({ accent }: { accent: string }) => {
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.section}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.section }}
+    >
       <SectionLabel accent={accent} label="Current Medications" />
       <Table variant="grid">
         <TableHeader>
@@ -331,7 +343,7 @@ const MedicationsSection = ({ accent }: { accent: string }) => {
           ))}
         </TableBody>
       </Table>
-    </View>
+    </div>
   );
 };
 
@@ -339,7 +351,9 @@ const AllergiesSection = ({ accent }: { accent: string }) => {
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.section}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.section }}
+    >
       <SectionLabel accent={accent} label="Allergies" />
       <Table variant="grid">
         <TableHeader>
@@ -359,7 +373,7 @@ const AllergiesSection = ({ accent }: { accent: string }) => {
           ))}
         </TableBody>
       </Table>
-    </View>
+    </div>
   );
 };
 
@@ -367,10 +381,18 @@ const ReasonForVisitSection = ({ accent }: { accent: string }) => {
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.section}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.section }}
+    >
       <SectionLabel accent={accent} label="Reason for Visit" />
-      <View style={styles.reasonBox} />
-    </View>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.reasonBox,
+        }}
+      />
+    </div>
   );
 };
 
@@ -384,7 +406,9 @@ const ConsentSection = ({
   const { styles } = useIntakeStyles();
 
   return (
-    <View style={styles.section}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.section }}
+    >
       <SectionLabel accent={accent} label="Consent & Authorization" />
       <Section
         accentColor={accentColor}
@@ -402,7 +426,7 @@ const ConsentSection = ({
         style={styles.signature}
         variant="double"
       />
-    </View>
+    </div>
   );
 };
 
@@ -454,9 +478,13 @@ const FirstPage = ({
   const { styles } = useIntakeStyles();
 
   return (
-    <Page
-      size="A4"
-      style={totalPages > 1 ? [styles.page, styles.pageBreak] : styles.page}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.page,
+        ...(totalPages > 1 && styles.pageBreak),
+      }}
     >
       <IntakeHeader
         clinicAddress={clinicAddress}
@@ -473,7 +501,7 @@ const FirstPage = ({
         page={1}
         totalPages={totalPages}
       />
-    </Page>
+    </div>
   );
 };
 
@@ -496,7 +524,14 @@ const SecondPage = ({
   const { styles } = useIntakeStyles();
 
   return (
-    <Page size="A4" style={[styles.page, styles.pageTwo]}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.page,
+        ...styles.pageTwo,
+      }}
+    >
       <SecondPageHeader clinicName={clinicName} clinicPhone={clinicPhone} />
       {sections.medicalHistory ? (
         <MedicalHistorySection accent={accent} />
@@ -519,7 +554,7 @@ const SecondPage = ({
         page={2}
         totalPages={totalPages}
       />
-    </Page>
+    </div>
   );
 };
 
@@ -532,7 +567,7 @@ const MedicalIntakeFormContent = (props: MedicalIntakeFormProps) => {
   const totalPages = hasSecondPage(sections) ? 2 : 1;
 
   return (
-    <Document title={`${props.clinicName} — Patient Intake Form`}>
+    <>
       <FirstPage
         clinicAddress={props.clinicAddress}
         clinicLogo={props.clinicLogo}
@@ -552,7 +587,7 @@ const MedicalIntakeFormContent = (props: MedicalIntakeFormProps) => {
           totalPages={totalPages}
         />
       ) : null}
-    </Document>
+    </>
   );
 };
 

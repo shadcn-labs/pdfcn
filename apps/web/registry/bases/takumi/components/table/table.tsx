@@ -1,15 +1,10 @@
 import { Children, cloneElement, isValidElement } from "react";
-import type { ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 import { createTableStyles } from "./table.styles";
 import type {
@@ -21,15 +16,21 @@ import type {
 } from "./table.types";
 
 export const TableHeader = ({ children, style }: TableSectionProps) => (
-  <View style={style}>{children}</View>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableBody = ({ children, style }: TableSectionProps) => (
-  <View style={style}>{children}</View>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableFooter = ({ children, style }: TableSectionProps) => (
-  <View style={style}>{children}</View>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableCell = ({
@@ -44,10 +45,15 @@ export const TableCell = ({
 }: TableCellProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const cellStyles: Style[] =
+  const cellStyles: CSSProperties[] =
     width === undefined
       ? [styles.cell]
-      : [styles.cellFixed, { width } as Style];
+      : [
+          styles.cellFixed,
+          {
+            width: typeof width === "number" ? `${width}pt` : width,
+          } as CSSProperties,
+        ];
 
   const cellVariantStyle = (
     {
@@ -56,7 +62,7 @@ export const TableCell = ({
       minimal: styles.cellMinimal,
       "primary-header": styles.cellPrimaryHeader,
       striped: styles.cellStriped,
-    } as Partial<Record<TableVariant, Style>>
+    } as Partial<Record<TableVariant, CSSProperties>>
   )[variant];
   if (cellVariantStyle) {
     cellStyles.push(cellVariantStyle);
@@ -69,12 +75,12 @@ export const TableCell = ({
   }
 
   if (align) {
-    cellStyles.push({ textAlign: align } as Style);
+    cellStyles.push({ textAlign: align } as CSSProperties);
   }
 
   const styleArray = style ? [...cellStyles, style] : cellStyles;
 
-  let textStyle: Style = styles.cellText;
+  let textStyle: CSSProperties = styles.cellText;
   if (header) {
     textStyle = {
       bordered: styles.cellTextHeaderBordered,
@@ -93,20 +99,31 @@ export const TableCell = ({
 
   const content =
     typeof children === "string" ? (
-      <PDFText
-        style={[
-          textStyle,
-          align ? { textAlign: align } : {},
-          { margin: 0, padding: 0 },
-        ]}
+      <span
+        style={{
+          ...textStyle,
+          ...(align ? { textAlign: align } : {}),
+          margin: 0,
+          padding: 0,
+        }}
       >
         {children}
-      </PDFText>
+      </span>
     ) : (
       children
     );
 
-  return <View style={styleArray}>{content}</View>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {content}
+    </div>
+  );
 };
 
 export const TableRow = ({
@@ -119,7 +136,7 @@ export const TableRow = ({
 }: TableRowProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const rowStyles: Style[] = [
+  const rowStyles: CSSProperties[] = [
     styles.row,
     {
       bordered: styles.rowBordered,
@@ -173,13 +190,15 @@ export const TableRow = ({
   });
 
   return (
-    <View
-      style={[{ breakInside: "avoid" as const }, styleArray]
-        .flat()
-        .filter(Boolean)}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...[{ breakInside: "avoid" }, styleArray].flat()),
+      }}
     >
       {processedChildren}
-    </View>
+    </div>
   );
 };
 
@@ -245,7 +264,7 @@ export const Table = ({
 }: TableProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const tableStyles: Style[] = [styles.table];
+  const tableStyles: CSSProperties[] = [styles.table];
   const effectiveZebra = variant === "striped" ? true : zebraStripe;
 
   tableStyles.push(
@@ -267,11 +286,27 @@ export const Table = ({
     effectiveZebra
   );
 
-  const inner = <View style={styleArray}>{processedChildren}</View>;
+  const inner = (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {processedChildren}
+    </div>
+  );
   return noWrap ? (
-    <View style={[{ breakInside: "avoid" as const }].filter(Boolean)}>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       {inner}
-    </View>
+    </div>
   ) : (
     inner
   );

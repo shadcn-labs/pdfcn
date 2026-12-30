@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Badge } from "@/registry/bases/takumi/components/badge/badge";
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import { Section } from "@/registry/bases/takumi/components/section/section";
@@ -6,12 +8,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { ResumeProps } from "./resume.types";
@@ -164,22 +160,22 @@ const ResumeContent = ({ data }: { data: ResumeProps }) => {
   const density = densityFor(estimatedHeight);
   const fit = densityStyles[density === "oversize" ? "dense" : density];
 
-  const styles = StyleSheet.create({
+  const styles = {
     contactLine: {
-      marginTop: 2,
+      marginTop: "2pt",
     },
     educationRow: {
       alignItems: "flex-start",
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: fit.educationMargin,
+      marginBottom: `${fit.educationMargin}pt`,
     },
     experienceRow: {
       alignItems: "flex-start",
       display: "flex",
       flexDirection: "row",
-      marginBottom: fit.experienceMargin,
+      marginBottom: `${fit.experienceMargin}pt`,
     },
     headerRow: {
       alignItems: "flex-start",
@@ -188,42 +184,42 @@ const ResumeContent = ({ data }: { data: ResumeProps }) => {
       justifyContent: "space-between",
     },
     heading: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 4,
+      marginBottom: "4pt",
     },
     notice: {
       borderColor: theme.colors.border,
       borderStyle: "solid",
-      borderWidth: 1,
-      padding: 16,
+      borderWidth: "1pt",
+      padding: "16pt",
     },
     noticeBody: {
-      marginTop: 6,
+      marginTop: "6pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: fit.pagePadding,
+      minHeight: "841pt",
+      padding: `${fit.pagePadding}pt`,
       position: "relative",
     },
     period: {
-      width: 92,
+      width: "92pt",
     },
     photo: {
-      borderRadius: 32,
-      height: 64,
+      borderRadius: "32pt",
+      height: "64pt",
       margin: 0,
-      width: 64,
+      width: "64pt",
     },
     skillsRow: {
       display: "flex",
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 6,
+      gap: "6pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const contactParts = [
     data.contact.email,
@@ -235,153 +231,149 @@ const ResumeContent = ({ data }: { data: ResumeProps }) => {
   );
   const accent = data.accentColor ?? "primary";
   const bodyTextStyle = {
-    fontSize: fit.bodyFontSize,
+    fontSize: `${fit.bodyFontSize}pt`,
     lineHeight: fit.bodyLineHeight,
   };
 
   if (density === "oversize") {
     return (
-      <Document title={`Resume — ${data.name}`}>
-        <Page size="A4" style={styles.page}>
-          <View style={styles.notice}>
-            <Text variant="base" weight="bold" noMargin>
-              This resume does not fit on one page
-            </Text>
-            <Text variant="sm" style={styles.noticeBody} noMargin>
-              {`The Resume block renders a single A4 page, and this content is about ${(((estimatedHeight - DENSE_LIMIT) / DENSE_LIMIT) * 100).toFixed(1)} percent over the one-page budget even at the densest layout. Shorten the summary, trim the experience details, or remove entries, then render again. Nothing was clipped or dropped silently.`}
-            </Text>
-          </View>
-        </Page>
-      </Document>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.notice }}
+        >
+          <Text variant="base" weight="bold" noMargin>
+            This resume does not fit on one page
+          </Text>
+          <Text variant="sm" style={styles.noticeBody} noMargin>
+            {`The Resume block renders a single A4 page, and this content is about ${(((estimatedHeight - DENSE_LIMIT) / DENSE_LIMIT) * 100).toFixed(1)} percent over the one-page budget even at the densest layout. Shorten the summary, trim the experience details, or remove entries, then render again. Nothing was clipped or dropped silently.`}
+          </Text>
+        </div>
+      </div>
     );
   }
 
   return (
-    <Document title={`Resume — ${data.name}`}>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.headerRow}>
-          <View>
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <div style={styles.headerRow}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <Text
+            variant="xs"
+            weight="bold"
+            transform="uppercase"
+            color={accent}
+            noMargin
+          >
+            {data.role}
+          </Text>
+          <Text variant="2xl" weight="bold" noMargin>
+            {data.name}
+          </Text>
+          <Text
+            variant="sm"
+            color="mutedForeground"
+            style={styles.contactLine}
+            noMargin
+          >
+            {contactParts.join(" · ")}
+          </Text>
+        </div>
+        {data.photoUrl && <PdfImage src={data.photoUrl} style={styles.photo} />}
+      </div>
+      <Section spacing="sm">
+        <Text
+          style={styles.heading}
+          color={accent}
+          transform="uppercase"
+          noMargin
+        >
+          Summary
+        </Text>
+        <Text variant="sm" style={bodyTextStyle} noMargin>
+          {data.summary}
+        </Text>
+      </Section>
+      <Section spacing="sm">
+        <Text
+          style={styles.heading}
+          color={accent}
+          transform="uppercase"
+          noMargin
+        >
+          Experience
+        </Text>
+        {data.experience.map((entry) => (
+          <div
+            key={`${entry.company}-${entry.title}-${entry.period}`}
+            style={styles.experienceRow}
+          >
             <Text
               variant="xs"
-              weight="bold"
-              transform="uppercase"
-              color={accent}
-              noMargin
-            >
-              {data.role}
-            </Text>
-            <Text variant="2xl" weight="bold" noMargin>
-              {data.name}
-            </Text>
-            <Text
-              variant="sm"
               color="mutedForeground"
-              style={styles.contactLine}
+              style={styles.period}
               noMargin
             >
-              {contactParts.join(" · ")}
+              {entry.period}
             </Text>
-          </View>
-          {data.photoUrl && (
-            <PdfImage src={data.photoUrl} style={styles.photo} />
-          )}
-        </View>
-        <Section spacing="sm">
-          <Text
-            style={styles.heading}
-            color={accent}
-            transform="uppercase"
-            noMargin
-          >
-            Summary
-          </Text>
-          <Text variant="sm" style={bodyTextStyle} noMargin>
-            {data.summary}
-          </Text>
-        </Section>
-        <Section spacing="sm">
-          <Text
-            style={styles.heading}
-            color={accent}
-            transform="uppercase"
-            noMargin
-          >
-            Experience
-          </Text>
-          {data.experience.map((entry) => (
-            <View
-              key={`${entry.company}-${entry.title}-${entry.period}`}
-              style={styles.experienceRow}
-            >
-              <Text
-                variant="xs"
-                color="mutedForeground"
-                style={styles.period}
-                noMargin
-              >
-                {entry.period}
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <Text variant="sm" weight="semibold" noMargin>
+                {`${entry.title} · ${entry.company}`}
               </Text>
-              <View>
-                <Text variant="sm" weight="semibold" noMargin>
-                  {`${entry.title} · ${entry.company}`}
-                </Text>
-                <Text variant="sm" style={bodyTextStyle} noMargin>
-                  {entry.details}
-                </Text>
-              </View>
-            </View>
-          ))}
-        </Section>
-        <Section spacing="sm">
-          <Text
-            style={styles.heading}
-            color={accent}
-            transform="uppercase"
-            noMargin
-          >
-            Skills
-          </Text>
-          <View style={styles.skillsRow}>
-            {data.skills.map((skill) => (
-              <Badge key={skill} label={skill} size="sm" variant="outline" />
-            ))}
-          </View>
-        </Section>
-        <Section spacing="sm">
-          <Text
-            style={styles.heading}
-            color={accent}
-            transform="uppercase"
-            noMargin
-          >
-            Education
-          </Text>
-          {data.education.map((entry) => (
-            <View
-              key={`${entry.degree}-${entry.school}-${entry.year ?? ""}`}
-              style={styles.educationRow}
-            >
-              <View>
-                <Text variant="sm" weight="semibold" noMargin>
-                  {entry.degree}
-                </Text>
-                <Text variant="sm" color="mutedForeground" noMargin>
-                  {entry.school}
-                </Text>
-              </View>
-              {entry.year && (
-                <Text variant="xs" color="mutedForeground" noMargin>
-                  {entry.year}
-                </Text>
-              )}
-            </View>
-          ))}
-        </Section>
-        <Text align="center" variant="xs" color="mutedForeground" noMargin>
-          References available on request
+              <Text variant="sm" style={bodyTextStyle} noMargin>
+                {entry.details}
+              </Text>
+            </div>
+          </div>
+        ))}
+      </Section>
+      <Section spacing="sm">
+        <Text
+          style={styles.heading}
+          color={accent}
+          transform="uppercase"
+          noMargin
+        >
+          Skills
         </Text>
-      </Page>
-    </Document>
+        <div style={styles.skillsRow}>
+          {data.skills.map((skill) => (
+            <Badge key={skill} label={skill} size="sm" variant="outline" />
+          ))}
+        </div>
+      </Section>
+      <Section spacing="sm">
+        <Text
+          style={styles.heading}
+          color={accent}
+          transform="uppercase"
+          noMargin
+        >
+          Education
+        </Text>
+        {data.education.map((entry) => (
+          <div
+            key={`${entry.degree}-${entry.school}-${entry.year ?? ""}`}
+            style={styles.educationRow}
+          >
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <Text variant="sm" weight="semibold" noMargin>
+                {entry.degree}
+              </Text>
+              <Text variant="sm" color="mutedForeground" noMargin>
+                {entry.school}
+              </Text>
+            </div>
+            {entry.year && (
+              <Text variant="xs" color="mutedForeground" noMargin>
+                {entry.year}
+              </Text>
+            )}
+          </div>
+        ))}
+      </Section>
+      <Text align="center" variant="xs" color="mutedForeground" noMargin>
+        References available on request
+      </Text>
+    </div>
   );
 };
 

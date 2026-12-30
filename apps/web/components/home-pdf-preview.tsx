@@ -209,33 +209,18 @@ export const getHomePdfSource = (recipe: PdfRecipe, base: HomePdfBase) => {
     .map((part) => `${part[0]?.toUpperCase()}${part.slice(1)}`)
     .join("");
 
-  const shell =
-    base === "takumi"
-      ? {
-          import: 'import { Page } from "takumi-pdf";',
-        }
-      : {
-          close: "Document",
-          import:
-            base === "forme"
-              ? 'import { Document, Page } from "@formepdf/react";'
-              : 'import { Document, Page } from "@/lib/pdf-primitives";',
-          open: "Document",
-        };
-
   if (base === "takumi") {
     const components = recipe.componentIds
       .map((id) => `      <${homePdfComponentCatalog[id].codeName} />`)
       .join("\n");
 
-    return `${shell.import}
-${imports}
+    return `${imports}
 
 export function ${functionName}Document() {
   return (
-    <Page>
+    <>
 ${components}
-    </Page>
+    </>
   );
 }`;
   }
@@ -244,16 +229,19 @@ ${components}
     .map((id) => `        <${homePdfComponentCatalog[id].codeName} />`)
     .join("\n");
 
-  return `${shell.import}
+  const primitives =
+    base === "forme" ? "@formepdf/react" : "@/lib/pdf-primitives";
+
+  return `import { Document, Page } from "${primitives}";
 ${imports}
 
 export function ${functionName}Document() {
   return (
-    <${shell.open}>
+    <Document>
       <Page>
 ${components}
       </Page>
-    </${shell.close}>
+    </Document>
   );
 }`;
 };

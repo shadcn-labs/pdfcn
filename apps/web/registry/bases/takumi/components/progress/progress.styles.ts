@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -8,28 +9,28 @@ import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 export const createProgressStyles = (t: PdfcnTheme) => {
   const { borderRadius, spacing, fontWeights, typography } = t.primitives;
 
-  return StyleSheet.create({
+  return {
     container: {
       display: "flex",
       flexDirection: "column",
-      gap: spacing[3],
-      marginBottom: t.spacing.componentGap,
+      gap: `${spacing[3]}pt`,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
     fill: {
-      borderRadius: borderRadius.full,
-      height: spacing[2],
+      borderRadius: `${borderRadius.full}pt`,
+      height: `${spacing[2]}pt`,
     },
     item: {
       display: "flex",
       flexDirection: "column",
-      gap: spacing[1],
+      gap: `${spacing[1]}pt`,
     },
     label: {
       color: t.colors.foreground,
       flex: 1,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       fontWeight: fontWeights.medium,
     },
     labelRow: {
@@ -39,15 +40,15 @@ export const createProgressStyles = (t: PdfcnTheme) => {
     },
     track: {
       backgroundColor: t.colors.muted,
-      borderRadius: borderRadius.full,
-      height: spacing[2],
+      borderRadius: `${borderRadius.full}pt`,
+      height: `${spacing[2]}pt`,
       width: "100%",
     },
     value: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
-      marginLeft: spacing[3],
+      fontSize: `${typography.sm}pt`,
+      marginLeft: `${spacing[3]}pt`,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

@@ -31,27 +31,24 @@ The registry installs the matching renderer dependencies and the shared theme ut
 
 ## Usage
 
-Import the installed component and use it inside your renderer's document primitives:
+Import the installed component and wrap it in the theme provider. Takumi components are plain HTML elements, so they need no document wrapper:
 
 ```tsx
-import { Document, Page } from "@/components/pdf/pdf-primitives";
 import { PdfcnThemeProvider } from "@/components/pdf/theme-provider";
 import { Text } from "@/components/pdf/text";
 
 export function Invoice() {
   return (
-    <Document>
-      <Page size="A4">
-        <PdfcnThemeProvider>
-          <Text variant="xl">Invoice</Text>
-        </PdfcnThemeProvider>
-      </Page>
-    </Document>
+    <PdfcnThemeProvider>
+      <Text variant="xl">Invoice</Text>
+    </PdfcnThemeProvider>
   );
 }
 ```
 
-For Forme, use `Document` and `Page` from `@formepdf/react`; the installed pdfcn component API stays the same.
+Theme sizes are in points. In your own `style` props, write units as strings (`fontSize: "12pt"`), because a bare number is read as CSS pixels.
+
+For Forme, wrap the content in `Document` and `Page` from `@formepdf/react`. For bloodpdf, use the ones installed at `@/lib/pdf-primitives`. The installed pdfcn component API stays the same.
 
 ## Render with bloodpdf
 

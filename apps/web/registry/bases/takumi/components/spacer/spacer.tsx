@@ -1,5 +1,5 @@
-import { View } from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 
 /**
@@ -21,9 +21,17 @@ const clampSize = (size: number) =>
 export const Spacer = ({ size = 24, style }: SpacerProps) => {
   // flexShrink: 0 keeps a flex parent from squeezing the space away.
   // Applied after caller styles so `size` always sets the height.
-  const styleArray: Style[] = [
+  const styleArray: CSSProperties[] = [
     ...(style ? [style].flat() : []),
-    { flexShrink: 0, height: clampSize(size) },
+    { flexShrink: 0, height: `${clampSize(size)}pt` },
   ];
-  return <View style={styleArray} />;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    />
+  );
 };

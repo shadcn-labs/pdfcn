@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  StyleSheet,
-  Link as PDFLink,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -40,11 +37,11 @@ const createLinkStyles = (t: PdfcnTheme) => {
   const { fontWeights } = t.primitives;
   const base = {
     fontFamily: t.typography.body.fontFamily,
-    fontSize: t.typography.body.fontSize,
+    fontSize: `${t.typography.body.fontSize}pt`,
     lineHeight: t.typography.body.lineHeight,
-    marginBottom: t.spacing.paragraphGap,
+    marginBottom: `${t.spacing.paragraphGap}pt`,
   };
-  return StyleSheet.create({
+  return {
     default: {
       ...base,
       color: t.colors.accent,
@@ -65,7 +62,7 @@ const createLinkStyles = (t: PdfcnTheme) => {
     },
     underlineAlways: { textDecoration: "underline" },
     underlineNone: { textDecoration: "none" },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Link = ({
@@ -88,11 +85,11 @@ export const Link = ({
     always: styles.underlineAlways,
     none: styles.underlineNone,
   };
-  const styleArray: Style[] = [variantMap[variant]];
+  const styleArray: CSSProperties[] = [variantMap[variant]];
   if (underline && underline in underlineMap) {
     styleArray.push(underlineMap[underline]);
   }
-  const semantic = {} as Style;
+  const semantic = {} as CSSProperties;
   if (align) {
     semantic.textAlign = align;
   }
@@ -106,8 +103,8 @@ export const Link = ({
     styleArray.push(...[style].flat());
   }
   return (
-    <PDFLink src={href} style={styleArray}>
+    <a href={href} style={Object.assign({}, ...styleArray)}>
       {children}
-    </PDFLink>
+    </a>
   );
 };

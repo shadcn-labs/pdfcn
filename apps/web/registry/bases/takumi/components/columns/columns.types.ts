@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 import type { ColumnsRatio } from "./columns.utils";
 
@@ -25,5 +25,5 @@ export interface ColumnsProps {
    */
   accentColor?: string;
   renderingBase?: "takumi" | "forme";
-  style?: Style;
+  style?: CSSProperties;
 }

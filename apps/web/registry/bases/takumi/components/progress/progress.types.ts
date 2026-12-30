@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 /**
  * A single labeled progress bar.
@@ -27,7 +27,7 @@ export interface PdfProgressProps {
    * @default 'primary'
    */
   accentColor?: string;
-  style?: Style;
+  style?: CSSProperties;
   /**
    * @default false
    */

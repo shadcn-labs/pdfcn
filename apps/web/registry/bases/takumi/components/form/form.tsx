@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 import { createFormStyles } from "./form.styles";
 import type {
@@ -22,17 +19,27 @@ const renderFieldAbove = (
   styles: ReturnType<typeof createFormStyles>
 ) => {
   const areaHeight = field.height ?? 18;
-  const areaStyle: Style[] = [styles.fieldArea, { minHeight: areaHeight }];
+  const areaStyle: CSSProperties[] = [
+    styles.fieldArea,
+    { minHeight: `${areaHeight}pt` },
+  ];
 
   return (
-    <View key={`${field.label}-${idx}`} style={styles.fieldAbove}>
-      <PDFText style={styles.labelAbove}>{field.label}</PDFText>
-      <View style={areaStyle}>
-        {field.hint ? (
-          <PDFText style={styles.hint}>{field.hint}</PDFText>
-        ) : null}
-      </View>
-    </View>
+    <div
+      key={`${field.label}-${idx}`}
+      style={{ display: "flex", flexDirection: "column", ...styles.fieldAbove }}
+    >
+      <span style={styles.labelAbove}>{field.label}</span>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...areaStyle),
+        }}
+      >
+        {field.hint ? <span style={styles.hint}>{field.hint}</span> : null}
+      </div>
+    </div>
   );
 };
 
@@ -42,21 +49,28 @@ const renderFieldLeft = (
   styles: ReturnType<typeof createFormStyles>
 ) => {
   const areaHeight = field.height ?? 18;
-  const areaStyle: Style[] = [
+  const areaStyle: CSSProperties[] = [
     styles.fieldArea,
     styles.fieldLeftArea,
-    { minHeight: areaHeight },
+    { minHeight: `${areaHeight}pt` },
   ];
 
   return (
-    <View key={`${field.label}-${idx}`} style={styles.fieldLeft}>
-      <PDFText style={styles.labelLeft}>{field.label}</PDFText>
-      <View style={areaStyle}>
-        {field.hint ? (
-          <PDFText style={styles.hint}>{field.hint}</PDFText>
-        ) : null}
-      </View>
-    </View>
+    <div
+      key={`${field.label}-${idx}`}
+      style={{ display: "flex", ...styles.fieldLeft }}
+    >
+      <span style={styles.labelLeft}>{field.label}</span>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...areaStyle),
+        }}
+      >
+        {field.hint ? <span style={styles.hint}>{field.hint}</span> : null}
+      </div>
+    </div>
   );
 };
 
@@ -83,12 +97,15 @@ const renderGroup = (
 
   if (cols === 1) {
     return (
-      <View key={`group-${gi}`} style={styles.group}>
+      <div
+        key={`group-${gi}`}
+        style={{ display: "flex", flexDirection: "column", ...styles.group }}
+      >
         {group.title ? (
-          <PDFText style={styles.groupTitle}>{group.title}</PDFText>
+          <span style={styles.groupTitle}>{group.title}</span>
         ) : null}
         {group.fields.map(renderField)}
-      </View>
+      </div>
     );
   }
 
@@ -102,21 +119,28 @@ const renderGroup = (
   }
 
   return (
-    <View key={`group-${gi}`} style={styles.group}>
+    <div
+      key={`group-${gi}`}
+      style={{ display: "flex", flexDirection: "column", ...styles.group }}
+    >
       {group.title ? (
-        <PDFText style={styles.groupTitle}>{group.title}</PDFText>
+        <span style={styles.groupTitle}>{group.title}</span>
       ) : null}
-      <View style={styles.columnsRow}>
+      <div style={{ display: "flex", ...styles.columnsRow }}>
         {chunks.map((chunk, ci) => (
-          <View
+          <div
             key={`col-${gi}-${chunk[0]?.label ?? ci}`}
-            style={styles.column}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.column,
+            }}
           >
             {chunk.map(renderField)}
-          </View>
+          </div>
         ))}
-      </View>
-    </View>
+      </div>
+    </div>
   );
 };
 
@@ -135,26 +159,44 @@ export const PdfForm = ({
     [theme, variant]
   );
 
-  const rootStyles: Style[] = [styles.root];
+  const rootStyles: CSSProperties[] = [styles.root];
   if (style) {
     rootStyles.push(style);
   }
 
   const inner = (
-    <View style={rootStyles}>
-      {title ? <PDFText style={styles.formTitle}>{title}</PDFText> : null}
-      {subtitle ? (
-        <PDFText style={styles.formSubtitle}>{subtitle}</PDFText>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...rootStyles),
+      }}
+    >
+      {title ? <span style={styles.formTitle}>{title}</span> : null}
+      {subtitle ? <span style={styles.formSubtitle}>{subtitle}</span> : null}
+      {title || subtitle ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.formDivider,
+          }}
+        />
       ) : null}
-      {title || subtitle ? <View style={styles.formDivider} /> : null}
       {groups.map((group, gi) => renderGroup(group, gi, styles, labelPosition))}
-    </View>
+    </div>
   );
 
   return noWrap ? (
-    <View style={[{ breakInside: "avoid" as const }].filter(Boolean)}>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       {inner}
-    </View>
+    </div>
   ) : (
     inner
   );

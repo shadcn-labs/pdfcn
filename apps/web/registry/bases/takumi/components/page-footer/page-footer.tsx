@@ -1,15 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -68,29 +62,31 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
   const textBase = {
     color: c.mutedForeground,
     fontFamily: body.fontFamily,
-    fontSize: t.primitives.typography.xs,
+    fontSize: `${t.primitives.typography.xs}pt`,
     lineHeight: body.lineHeight,
   };
 
-  return StyleSheet.create({
+  return {
     brandedContainer: {
       alignItems: "center",
       backgroundColor: c.primary,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingHorizontal: spacing[4],
-      paddingVertical: spacing[3],
+      paddingBottom: `${spacing[3]}pt`,
+      paddingLeft: `${spacing[4]}pt`,
+      paddingRight: `${spacing[4]}pt`,
+      paddingTop: `${spacing[3]}pt`,
     },
 
     centeredContainer: {
       alignItems: "center",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
 
     companyBold: {
@@ -107,17 +103,17 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
 
     contactInfoCenter: {
       ...textBase,
-      fontSize: t.primitives.typography.xs - 1,
-      marginTop: spacing[0.5],
+      fontSize: `${t.primitives.typography.xs - 1}pt`,
+      marginTop: `${spacing[0.5]}pt`,
       textAlign: "center",
     },
     detailedContainer: {
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[1],
+      borderTopWidth: `${spacing[1]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     detailedLeft: {
       display: "flex",
@@ -128,8 +124,8 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       ...textBase,
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
-      paddingTop: spacing[2],
+      borderTopWidth: `${spacing[0.5]}pt`,
+      paddingTop: `${spacing[2]}pt`,
       textAlign: "center",
     },
     detailedRight: {
@@ -142,7 +138,7 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: spacing[2],
+      marginBottom: `${spacing[2]}pt`,
     },
 
     minimalContainer: {
@@ -150,18 +146,18 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[1],
-      paddingTop: spacing[1],
+      paddingBottom: `${spacing[1]}pt`,
+      paddingTop: `${spacing[1]}pt`,
     },
     simpleContainer: {
       alignItems: "center",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     textBranded: {
       ...textBase,
@@ -180,7 +176,7 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
     },
     textCenteredVariant: {
       ...textBase,
-      marginBottom: spacing[1],
+      marginBottom: `${spacing[1]}pt`,
       textAlign: "center",
     },
 
@@ -202,11 +198,11 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       alignItems: "flex-start",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     threeColumnLeft: {
       display: "flex",
@@ -219,15 +215,15 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       flex: 1,
       flexDirection: "column",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 type Styles = ReturnType<typeof createPageFooterStyles>;
 
 const applyTextColor = (
-  styles: Style[],
+  styles: CSSProperties[],
   color: string | undefined
-): Style[] => {
+): CSSProperties[] => {
   if (!color) {
     return styles;
   }
@@ -236,39 +232,61 @@ const applyTextColor = (
 
 const renderBranded = (
   styles: Styles,
-  containerStyles: Style[],
-  leftStyle: Style[],
-  rightStyle: Style[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    {leftText && <PDFText style={leftStyle}>{leftText}</PDFText>}
-    {rightText && <PDFText style={rightStyle}>{rightText}</PDFText>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {leftText && (
+      <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
+    )}
+    {rightText && (
+      <span style={Object.assign({}, ...rightStyle)}>{rightText}</span>
+    )}
+  </div>
 );
 
 const renderCentered = (
   styles: Styles,
-  containerStyles: Style[],
-  textStyle: Style[],
+  containerStyles: CSSProperties[],
+  textStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    {leftText && <PDFText style={textStyle}>{leftText}</PDFText>}
-    {rightText && <PDFText style={textStyle}>{rightText}</PDFText>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {leftText && (
+      <span style={Object.assign({}, ...textStyle)}>{leftText}</span>
+    )}
+    {rightText && (
+      <span style={Object.assign({}, ...textStyle)}>{rightText}</span>
+    )}
+  </div>
 );
 
 const renderThreeColumn = (
   styles: Styles,
-  containerStyles: Style[],
-  leftStyle: Style[],
-  centerStyle: Style[],
-  rightStyle: Style[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  centerStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   address: string | undefined,
@@ -277,29 +295,42 @@ const renderThreeColumn = (
   website: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.threeColumnLeft}>
-      {leftText && <PDFText style={leftStyle}>{leftText}</PDFText>}
-      {address && <PDFText style={styles.textLeft}>{address}</PDFText>}
-    </View>
-    <View style={styles.threeColumnCenter}>
-      {phone && <PDFText style={centerStyle}>{phone}</PDFText>}
-      {email && <PDFText style={centerStyle}>{email}</PDFText>}
-      {website && <PDFText style={centerStyle}>{website}</PDFText>}
-    </View>
-    <View style={styles.threeColumnRight}>
-      {rightText && <PDFText style={rightStyle}>{rightText}</PDFText>}
-    </View>
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div style={styles.threeColumnLeft}>
+      {leftText && (
+        <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
+      )}
+      {address && <span style={styles.textLeft}>{address}</span>}
+    </div>
+    <div style={styles.threeColumnCenter}>
+      {phone && <span style={Object.assign({}, ...centerStyle)}>{phone}</span>}
+      {email && <span style={Object.assign({}, ...centerStyle)}>{email}</span>}
+      {website && (
+        <span style={Object.assign({}, ...centerStyle)}>{website}</span>
+      )}
+    </div>
+    <div style={styles.threeColumnRight}>
+      {rightText && (
+        <span style={Object.assign({}, ...rightStyle)}>{rightText}</span>
+      )}
+    </div>
+  </div>
 );
 
 const renderDetailed = (
   styles: Styles,
-  containerStyles: Style[],
-  companyStyle: Style[],
-  addrStyle: Style[],
-  contactStyle: Style[],
-  pageNumStyle: Style[],
+  containerStyles: CSSProperties[],
+  companyStyle: CSSProperties[],
+  addrStyle: CSSProperties[],
+  contactStyle: CSSProperties[],
+  pageNumStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   address: string | undefined,
@@ -308,53 +339,102 @@ const renderDetailed = (
   website: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.detailedTopRow}>
-      <View style={styles.detailedLeft}>
-        {leftText && <PDFText style={companyStyle}>{leftText}</PDFText>}
-        {address && <PDFText style={addrStyle}>{address}</PDFText>}
-      </View>
-      <View style={styles.detailedRight}>
-        {phone && <PDFText style={contactStyle}>{`Phone: ${phone}`}</PDFText>}
-        {email && <PDFText style={contactStyle}>{`Email: ${email}`}</PDFText>}
-        {website && <PDFText style={contactStyle}>{`Web: ${website}`}</PDFText>}
-      </View>
-    </View>
-    {rightText && <PDFText style={pageNumStyle}>{rightText}</PDFText>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div style={styles.detailedTopRow}>
+      <div style={styles.detailedLeft}>
+        {leftText && (
+          <span style={Object.assign({}, ...companyStyle)}>{leftText}</span>
+        )}
+        {address && (
+          <span style={Object.assign({}, ...addrStyle)}>{address}</span>
+        )}
+      </div>
+      <div style={styles.detailedRight}>
+        {phone && (
+          <span
+            style={Object.assign({}, ...contactStyle)}
+          >{`Phone: ${phone}`}</span>
+        )}
+        {email && (
+          <span
+            style={Object.assign({}, ...contactStyle)}
+          >{`Email: ${email}`}</span>
+        )}
+        {website && (
+          <span
+            style={Object.assign({}, ...contactStyle)}
+          >{`Web: ${website}`}</span>
+        )}
+      </div>
+    </div>
+    {rightText && (
+      <span style={Object.assign({}, ...pageNumStyle)}>{rightText}</span>
+    )}
+  </div>
 );
 
 const renderMinimal = (
   styles: Styles,
-  containerStyles: Style[],
-  leftStyle: Style[],
-  rightStyle: Style[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    {leftText && <PDFText style={leftStyle}>{leftText}</PDFText>}
-    {rightText && <PDFText style={rightStyle}>{rightText}</PDFText>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {leftText && (
+      <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
+    )}
+    {rightText && (
+      <span style={Object.assign({}, ...rightStyle)}>{rightText}</span>
+    )}
+  </div>
 );
 
 const renderSimple = (
   styles: Styles,
-  containerStyles: Style[],
-  leftStyle: Style[],
-  centerStyle: Style[],
-  rightStyle: Style[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  centerStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   centerText: ReactNode,
   rightText: ReactNode,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    {leftText && <PDFText style={leftStyle}>{leftText}</PDFText>}
-    {centerText && <PDFText style={centerStyle}>{centerText}</PDFText>}
-    {rightText && <PDFText style={rightStyle}>{rightText}</PDFText>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {leftText && (
+      <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
+    )}
+    {centerText && (
+      <span style={Object.assign({}, ...centerStyle)}>{centerText}</span>
+    )}
+    {rightText && (
+      <span style={Object.assign({}, ...rightStyle)}>{rightText}</span>
+    )}
+  </div>
 );
 
 export const PageFooter = ({
@@ -384,16 +464,16 @@ export const PageFooter = ({
     : undefined;
   // A footer passed as a render option lays out at full page width, so the
   // page padding has to come from the footer itself to line up with the content.
-  const placement: Style = sticky
+  const placement: CSSProperties = sticky
     ? {
-        bottom: pagePadding,
-        left: pagePadding,
+        bottom: `${pagePadding}pt`,
+        left: `${pagePadding}pt`,
         position: "absolute",
-        right: pagePadding,
+        right: `${pagePadding}pt`,
       }
-    : { paddingLeft: pagePadding, paddingRight: pagePadding };
+    : { paddingLeft: `${pagePadding}pt`, paddingRight: `${pagePadding}pt` };
 
-  const applyOverrides = (base: Style[]): Style[] => {
+  const applyOverrides = (base: CSSProperties[]): CSSProperties[] => {
     if (background) {
       base.push({ backgroundColor: resolveColor(background, theme.colors) });
     }
@@ -408,7 +488,7 @@ export const PageFooter = ({
     branded: () =>
       renderBranded(
         styles,
-        applyOverrides([styles.brandedContainer, { marginTop: mt }]),
+        applyOverrides([styles.brandedContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textBranded], resolvedTextColor),
         applyTextColor([styles.textBrandedRight], resolvedTextColor),
         leftText,
@@ -418,7 +498,7 @@ export const PageFooter = ({
     centered: () =>
       renderCentered(
         styles,
-        applyOverrides([styles.centeredContainer, { marginTop: mt }]),
+        applyOverrides([styles.centeredContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textCenteredVariant], resolvedTextColor),
         leftText,
         rightText,
@@ -427,7 +507,7 @@ export const PageFooter = ({
     detailed: () =>
       renderDetailed(
         styles,
-        applyOverrides([styles.detailedContainer, { marginTop: mt }]),
+        applyOverrides([styles.detailedContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.companyBold], resolvedTextColor),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
@@ -443,7 +523,7 @@ export const PageFooter = ({
     minimal: () =>
       renderMinimal(
         styles,
-        applyOverrides([styles.minimalContainer, { marginTop: mt }]),
+        applyOverrides([styles.minimalContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
         leftText,
@@ -453,7 +533,7 @@ export const PageFooter = ({
     simple: () =>
       renderSimple(
         styles,
-        applyOverrides([styles.simpleContainer, { marginTop: mt }]),
+        applyOverrides([styles.simpleContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textCenter], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
@@ -465,7 +545,7 @@ export const PageFooter = ({
     "three-column": () =>
       renderThreeColumn(
         styles,
-        applyOverrides([styles.threeColumnContainer, { marginTop: mt }]),
+        applyOverrides([styles.threeColumnContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.companyName], resolvedTextColor),
         applyTextColor([styles.contactInfoCenter], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),

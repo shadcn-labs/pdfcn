@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -8,24 +9,24 @@ import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 export const createTimelineStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights, typography } = t.primitives;
 
-  return StyleSheet.create({
+  return {
     body: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       lineHeight: t.typography.body.lineHeight,
-      marginTop: spacing[1],
+      marginTop: `${spacing[1]}pt`,
     },
     container: {
       display: "flex",
       flexDirection: "column",
-      marginBottom: t.spacing.componentGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
     content: {
       flex: 1,
-      paddingBottom: spacing[4],
-      paddingLeft: spacing[3],
+      paddingBottom: `${spacing[4]}pt`,
+      paddingLeft: `${spacing[3]}pt`,
     },
     contentLast: {
       paddingBottom: 0,
@@ -33,20 +34,20 @@ export const createTimelineStyles = (t: PdfcnTheme) => {
     date: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       lineHeight: t.typography.body.lineHeight,
-      width: 80,
+      width: "80pt",
     },
     dot: {
-      borderRadius: 4,
-      height: 8,
-      width: 8,
+      borderRadius: "4pt",
+      height: "8pt",
+      width: "8pt",
     },
     rail: {
       alignItems: "center",
       alignSelf: "stretch",
-      paddingTop: spacing[1],
-      width: spacing[4],
+      paddingTop: `${spacing[1]}pt`,
+      width: `${spacing[4]}pt`,
     },
     row: {
       alignItems: "flex-start",
@@ -54,15 +55,15 @@ export const createTimelineStyles = (t: PdfcnTheme) => {
     },
     spine: {
       flex: 1,
-      marginTop: spacing[1],
-      width: 2,
+      marginTop: `${spacing[1]}pt`,
+      width: "2pt",
     },
     title: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: t.typography.body.lineHeight,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

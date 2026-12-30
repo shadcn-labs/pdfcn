@@ -1,20 +1,15 @@
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View style={{ display: "flex", flexDirection: "column", minHeight: 220 }}>
+  <div style={{ display: "flex", flexDirection: "column", minHeight: "220pt" }}>
     <Text
       style={{
         color: "#555555",
-        fontSize: 10,
+        fontSize: "10pt",
         lineHeight: 1.6,
-        marginBottom: 6,
+        marginBottom: "6pt",
       }}
     >
       Invoice #1042 · Acme Corp · March 2026
@@ -22,31 +17,29 @@ const DemoBody = () => (
     <Text
       style={{
         color: "#555555",
-        fontSize: 10,
+        fontSize: "10pt",
         lineHeight: 1.6,
-        marginBottom: 6,
+        marginBottom: "6pt",
       }}
     >
       The footer remains visually separated from the document body.
     </Text>
-    <View style={{ flex: 1 }} />
+    <div style={{ display: "flex", flex: 1, flexDirection: "column" }} />
     <PageFooter
       leftText="© 2026 Acme Corp"
       centerText="Confidential"
       rightText="Page 1 of 1"
       variant="simple"
     />
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size={{ height: 300, width: 595 }}>
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

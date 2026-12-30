@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -8,18 +9,18 @@ import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 export const createListStyles = (t: PdfcnTheme) => {
   const { borderRadius, spacing, fontWeights, typography } = t.primitives;
 
-  return StyleSheet.create({
+  return {
     checkBox: {
       alignItems: "center",
       backgroundColor: t.colors.background,
       borderColor: t.colors.border,
-      borderRadius: 3,
+      borderRadius: "3pt",
       borderStyle: "solid",
-      borderWidth: 1.5,
-      height: spacing[4],
+      borderWidth: "1.5pt",
+      height: `${spacing[4]}pt`,
       justifyContent: "center",
-      marginRight: spacing[2],
-      width: spacing[4],
+      marginRight: `${spacing[2]}pt`,
+      width: `${spacing[4]}pt`,
     },
     checkBoxChecked: {
       backgroundColor: t.colors.success,
@@ -28,21 +29,21 @@ export const createListStyles = (t: PdfcnTheme) => {
     childrenContainer: {
       display: "flex",
       flexDirection: "column",
-      marginLeft: spacing[5],
-      marginTop: spacing[1],
+      marginLeft: `${spacing[5]}pt`,
+      marginTop: `${spacing[1]}pt`,
     },
     container: {
       display: "flex",
       flexDirection: "column",
-      marginBottom: t.spacing.componentGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
     descriptiveAccent: {
       backgroundColor: t.colors.primary,
-      borderRadius: borderRadius.sm,
-      marginRight: spacing[3],
-      minHeight: spacing[4],
-      width: 3,
+      borderRadius: `${borderRadius.sm}pt`,
+      marginRight: `${spacing[3]}pt`,
+      minHeight: `${spacing[4]}pt`,
+      width: "3pt",
     },
     descriptiveContent: {
       flex: 1,
@@ -50,30 +51,30 @@ export const createListStyles = (t: PdfcnTheme) => {
     descriptiveDesc: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       lineHeight: t.typography.body.lineHeight,
-      marginTop: 1,
+      marginTop: "1pt",
     },
     descriptiveTitle: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: t.typography.body.lineHeight,
     },
     iconBox: {
       alignItems: "center",
       backgroundColor: t.colors.primary,
-      borderRadius: borderRadius.md,
-      height: spacing[5],
+      borderRadius: `${borderRadius.md}pt`,
+      height: `${spacing[5]}pt`,
       justifyContent: "center",
-      marginRight: spacing[2],
-      width: spacing[5],
+      marginRight: `${spacing[2]}pt`,
+      width: `${spacing[5]}pt`,
     },
     iconMark: {
       color: t.colors.primaryForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: fontWeights.bold,
     },
     itemRow: {
@@ -84,16 +85,16 @@ export const createListStyles = (t: PdfcnTheme) => {
       alignItems: "center",
       flexDirection: "row",
     },
-    itemRowGapMd: { marginBottom: spacing[3] },
-    itemRowGapSm: { marginBottom: spacing[2] },
-    itemRowGapXs: { marginBottom: spacing[1] },
+    itemRowGapMd: { marginBottom: `${spacing[3]}pt` },
+    itemRowGapSm: { marginBottom: `${spacing[2]}pt` },
+    itemRowGapXs: { marginBottom: `${spacing[1]}pt` },
     itemText: {
       // No flex here — Text nodes with flex shorthand get flexBasis:0, which causes
       // Yoga to under-measure multi-line text height → overlapping rows.
       // flex:1 must live on the wrapping View, not on the Text itself.
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       lineHeight: t.typography.body.lineHeight,
     },
     itemTextBold: {
@@ -103,7 +104,7 @@ export const createListStyles = (t: PdfcnTheme) => {
       // Same: no flex — see itemText comment.
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize - 0.5,
+      fontSize: `${t.typography.body.fontSize - 0.5}pt`,
       lineHeight: t.typography.body.lineHeight,
     },
     itemTextWrap: {
@@ -113,45 +114,45 @@ export const createListStyles = (t: PdfcnTheme) => {
     },
     markerBulletDot: {
       backgroundColor: t.colors.primary,
-      borderRadius: 3,
-      height: 5,
-      width: 5,
+      borderRadius: "3pt",
+      height: "5pt",
+      width: "5pt",
     },
     markerBulletSubDot: {
       backgroundColor: "transparent",
       borderColor: t.colors.mutedForeground,
-      borderRadius: 2,
+      borderRadius: "2pt",
       borderStyle: "solid",
-      borderWidth: 1,
-      height: 4,
-      width: 4,
+      borderWidth: "1pt",
+      height: "4pt",
+      width: "4pt",
     },
     markerBulletSubWrap: {
       alignItems: "center",
       justifyContent: "flex-start",
-      marginTop: spacing[1],
-      width: spacing[4],
+      marginTop: `${spacing[1]}pt`,
+      width: `${spacing[4]}pt`,
     },
     markerBulletWrap: {
       alignItems: "center",
       justifyContent: "flex-start",
-      marginTop: spacing[1],
-      width: spacing[4],
+      marginTop: `${spacing[1]}pt`,
+      width: `${spacing[4]}pt`,
     },
     markerNumberBadge: {
       alignItems: "center",
       backgroundColor: t.colors.primary,
-      borderRadius: spacing[5],
-      height: spacing[5],
+      borderRadius: `${spacing[5]}pt`,
+      height: `${spacing[5]}pt`,
       justifyContent: "center",
-      marginRight: spacing[2],
-      width: spacing[5],
+      marginRight: `${spacing[2]}pt`,
+      width: `${spacing[5]}pt`,
     },
     markerNumberText: {
       color: t.colors.primaryForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.bold,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

@@ -60,9 +60,10 @@ cheat sheet inside it; reach for `components.md` only when a building block itse
   plain functions backed by a module-level theme that `PdfcnThemeProvider` sets while it renders
   its direct child; they are not React context. Write PDF code as pure render functions, and make
   the component that reads the theme the provider's direct child.
-- **Styles**: build them with `StyleSheet.create` from theme tokens (`theme.colors.*`,
+- **Styles**: build them from theme tokens (`theme.colors.*`,
   `theme.spacing.*`, `theme.primitives.*`); a literal colour appears only as an `accentColor`
-  prop value. Keep object keys sorted alphabetically: the linter enforces `sort-keys`, including
+  prop value. Takumi styles are plain CSS objects with point strings (`"9pt"`); Forme and
+  bloodpdf use `StyleSheet.create`. Keep object keys sorted alphabetically: the linter enforces `sort-keys`, including
   in sample data.
 - **Visual language**: the house style is **monochrome** with one small accent, benchmarked by
   `invoice-classic`; the rules are under "Layout rules" in

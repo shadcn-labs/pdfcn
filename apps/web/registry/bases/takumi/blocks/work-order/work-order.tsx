@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Badge } from "@/registry/bases/takumi/components/badge/badge";
 import type { BadgeVariant } from "@/registry/bases/takumi/components/badge/badge";
 import { KeyValue } from "@/registry/bases/takumi/components/key-value/key-value";
@@ -18,12 +20,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { WorkOrderData, WorkOrderPriority } from "./work-order.types";
@@ -88,52 +84,52 @@ const PRIORITY_BADGE_VARIANT: Record<WorkOrderPriority, BadgeVariant> = {
 const WorkOrderContent = ({ data }: { data: WorkOrderData }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     checkbox: {
       borderColor: theme.colors.foreground,
       borderStyle: "solid",
-      borderWidth: 1,
-      height: 10,
-      width: 10,
+      borderWidth: "1pt",
+      height: "10pt",
+      width: "10pt",
     },
     checkboxRow: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 6,
-      marginTop: theme.spacing.componentGap,
+      gap: "6pt",
+      marginTop: `${theme.spacing.componentGap}pt`,
     },
     col: {
       flex: 1,
-      paddingRight: 15,
+      paddingRight: "15pt",
     },
     label: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     row: {
       flexDirection: "row",
     },
     section: {
-      marginBottom: theme.spacing.componentGap,
+      marginBottom: `${theme.spacing.componentGap}pt`,
     },
     sectionSpaced: {
-      marginBottom: theme.spacing.componentGap,
-      marginTop: theme.spacing.componentGap,
+      marginBottom: `${theme.spacing.componentGap}pt`,
+      marginTop: `${theme.spacing.componentGap}pt`,
     },
     signature: {
       marginBottom: 0,
       marginTop: 0,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const partsTotal = data.parts.reduce(
     (sum, part) => sum + part.qty * part.unitPrice,
@@ -148,288 +144,319 @@ const WorkOrderContent = ({ data }: { data: WorkOrderData }) => {
   const grandTotal = partsTotal + laborTotal + tax;
 
   return (
-    <Document title={`Work Order ${data.workOrderNumber}`}>
-      <Page size="A4" style={styles.page}>
-        <PageHeader
-          variant="logo-left"
-          logo={
-            data.companyLogo ? (
-              <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
-            ) : undefined
-          }
-          title={data.companyName}
-          subtitle="Work Order"
-          rightText={`WO #${data.workOrderNumber}`}
-          rightSubText={`Date: ${data.date}`}
-          style={styles.section}
-        />
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <PageHeader
+        variant="logo-left"
+        logo={
+          data.companyLogo ? (
+            <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
+          ) : undefined
+        }
+        title={data.companyName}
+        subtitle="Work Order"
+        rightText={`WO #${data.workOrderNumber}`}
+        rightSubText={`Date: ${data.date}`}
+        style={styles.section}
+      />
 
-        <Section
-          noWrap
-          spacing="none"
+      <Section
+        noWrap
+        spacing="none"
+        style={{
+          ...styles.row,
+          ...styles.section,
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div
           style={{
-            ...styles.row,
-            ...styles.section,
             alignItems: "center",
-            justifyContent: "space-between",
+            display: "flex",
+            flexDirection: "row",
+            gap: "8pt",
           }}
         >
-          <View style={{ alignItems: "center", flexDirection: "row", gap: 8 }}>
-            <Text
-              style={{ fontSize: 9, fontWeight: "bold" }}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Priority
-            </Text>
-            <Badge
-              label={data.priority}
-              variant={PRIORITY_BADGE_VARIANT[data.priority]}
-              size="sm"
-            />
-          </View>
-          <Badge label={data.jobType} variant="outline" size="sm" />
-        </Section>
+          <Text
+            style={{ fontSize: "9pt", fontWeight: "bold" }}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Priority
+          </Text>
+          <Badge
+            label={data.priority}
+            variant={PRIORITY_BADGE_VARIANT[data.priority]}
+            size="sm"
+          />
+        </div>
+        <Badge label={data.jobType} variant="outline" size="sm" />
+      </Section>
 
-        <Section
-          noWrap
-          spacing="none"
-          style={{ ...styles.row, ...styles.section }}
+      <Section
+        noWrap
+        spacing="none"
+        style={{ ...styles.row, ...styles.section }}
+      >
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.col }}
         >
-          <View style={styles.col}>
-            <Text
-              style={styles.label}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Customer
-            </Text>
-            <Text noMargin variant="xs">
-              {data.customer.name}
-            </Text>
-            <Text noMargin variant="xs">
-              {data.customer.address}
-            </Text>
-            <Text noMargin variant="xs">
-              {data.customer.phone}
-            </Text>
-            {data.customer.email ? (
-              <Text noMargin variant="xs">
-                {data.customer.email}
-              </Text>
-            ) : null}
-            {data.customer.accountNumber ? (
-              <Text noMargin variant="xs">
-                {`Acct #: ${data.customer.accountNumber}`}
-              </Text>
-            ) : null}
-          </View>
-          <View style={styles.col}>
-            <Text
-              style={styles.label}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Job Info
-            </Text>
-            <Text noMargin variant="xs">
-              {`Technician: ${data.technician}`}
-            </Text>
-            <Text noMargin variant="xs">
-              {`Job Type: ${data.jobType}`}
-            </Text>
-          </View>
-          <View style={styles.col}>
-            <Text
-              style={styles.label}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Equipment
-            </Text>
-            <Text noMargin variant="xs">
-              {data.equipment.description}
-            </Text>
-            {data.equipment.makeModel ? (
-              <Text noMargin variant="xs">
-                {data.equipment.makeModel}
-              </Text>
-            ) : null}
-            {data.equipment.serialNumber ? (
-              <Text noMargin variant="xs">
-                {`S/N: ${data.equipment.serialNumber}`}
-              </Text>
-            ) : null}
-            {data.equipment.location ? (
-              <Text noMargin variant="xs">
-                {`Location: ${data.equipment.location}`}
-              </Text>
-            ) : null}
-          </View>
-        </Section>
-
-        <Section spacing="none">
           <Text
             style={styles.label}
             color="mutedForeground"
             transform="uppercase"
             noMargin
           >
-            Parts Used
+            Customer
           </Text>
-          <Table variant="grid" zebraStripe>
-            <TableHeader>
-              <TableRow header>
-                <TableCell>Part #</TableCell>
-                <TableCell>Description</TableCell>
-                <TableCell align="center">Qty</TableCell>
-                <TableCell align="right">Unit Price</TableCell>
-                <TableCell align="right">Total</TableCell>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.parts.map((part, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: parts have no stable id
-                <TableRow key={index}>
-                  <TableCell>{part.partNumber}</TableCell>
-                  <TableCell>{part.description}</TableCell>
-                  <TableCell align="center">{`${part.qty}`}</TableCell>
-                  <TableCell align="right">{`$${part.unitPrice.toFixed(2)}`}</TableCell>
-                  <TableCell align="right">{`$${(part.qty * part.unitPrice).toFixed(2)}`}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Section>
-
-        <Section spacing="none">
+          <Text noMargin variant="xs">
+            {data.customer.name}
+          </Text>
+          <Text noMargin variant="xs">
+            {data.customer.address}
+          </Text>
+          <Text noMargin variant="xs">
+            {data.customer.phone}
+          </Text>
+          {data.customer.email ? (
+            <Text noMargin variant="xs">
+              {data.customer.email}
+            </Text>
+          ) : null}
+          {data.customer.accountNumber ? (
+            <Text noMargin variant="xs">
+              {`Acct #: ${data.customer.accountNumber}`}
+            </Text>
+          ) : null}
+        </div>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.col }}
+        >
           <Text
             style={styles.label}
             color="mutedForeground"
             transform="uppercase"
             noMargin
           >
-            Labor
+            Job Info
           </Text>
-          <Table variant="grid" zebraStripe>
-            <TableHeader>
-              <TableRow header>
-                <TableCell>Description</TableCell>
-                <TableCell>Technician</TableCell>
-                <TableCell align="center">Hours</TableCell>
-                <TableCell align="right">Rate</TableCell>
-                <TableCell align="right">Total</TableCell>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {data.labor.map((item, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: labor entries have no stable id
-                <TableRow key={index}>
-                  <TableCell>{item.description}</TableCell>
-                  <TableCell>{item.technician}</TableCell>
-                  <TableCell align="center">{`${item.hours}`}</TableCell>
-                  <TableCell align="right">{`$${item.rate.toFixed(2)}`}</TableCell>
-                  <TableCell align="right">{`$${(item.hours * item.rate).toFixed(2)}`}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Section>
-
-        <Section
-          noWrap
-          spacing="none"
-          style={{ ...styles.row, ...styles.section }}
+          <Text noMargin variant="xs">
+            {`Technician: ${data.technician}`}
+          </Text>
+          <Text noMargin variant="xs">
+            {`Job Type: ${data.jobType}`}
+          </Text>
+        </div>
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.col }}
         >
-          <View style={{ flex: 1, paddingRight: 15 }}>
-            {data.technicianNotes ? (
-              <View>
-                <Text
-                  style={styles.label}
-                  color="mutedForeground"
-                  transform="uppercase"
-                  noMargin
-                >
-                  Technician Notes
-                </Text>
-                <Text noMargin variant="xs">
-                  {data.technicianNotes}
-                </Text>
-              </View>
-            ) : null}
-          </View>
-          <View style={{ marginLeft: "auto", width: 200 }}>
-            <KeyValue
-              size="sm"
-              dividerThickness={1}
-              items={[
-                { key: "Parts Total", value: `$${partsTotal.toFixed(2)}` },
-                { key: "Labor Total", value: `$${laborTotal.toFixed(2)}` },
-                {
-                  key: `Tax (${(taxRate * 100).toFixed(2)}%)`,
-                  value: `$${tax.toFixed(2)}`,
-                },
-                {
-                  key: "Grand Total",
-                  keyStyle: { fontSize: 12, fontWeight: "bold" },
-                  value: `$${grandTotal.toFixed(2)}`,
-                  valueStyle: { fontSize: 12, fontWeight: "bold" },
-                },
-              ]}
-              divided
-            />
-          </View>
-        </Section>
-
-        {data.customerNotes ? (
-          <Section spacing="none" style={styles.sectionSpaced}>
-            <Text
-              style={styles.label}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Customer Notes
-            </Text>
+          <Text
+            style={styles.label}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Equipment
+          </Text>
+          <Text noMargin variant="xs">
+            {data.equipment.description}
+          </Text>
+          {data.equipment.makeModel ? (
             <Text noMargin variant="xs">
-              {data.customerNotes}
+              {data.equipment.makeModel}
             </Text>
-          </Section>
-        ) : null}
+          ) : null}
+          {data.equipment.serialNumber ? (
+            <Text noMargin variant="xs">
+              {`S/N: ${data.equipment.serialNumber}`}
+            </Text>
+          ) : null}
+          {data.equipment.location ? (
+            <Text noMargin variant="xs">
+              {`Location: ${data.equipment.location}`}
+            </Text>
+          ) : null}
+        </div>
+      </Section>
 
-        <Section spacing="none">
-          <PdfSignatureBlock
-            variant="double"
-            signers={[
-              { date: data.date, label: "Customer Signature" },
+      <Section spacing="none">
+        <Text
+          style={styles.label}
+          color="mutedForeground"
+          transform="uppercase"
+          noMargin
+        >
+          Parts Used
+        </Text>
+        <Table variant="grid" zebraStripe>
+          <TableHeader>
+            <TableRow header>
+              <TableCell>Part #</TableCell>
+              <TableCell>Description</TableCell>
+              <TableCell align="center">Qty</TableCell>
+              <TableCell align="right">Unit Price</TableCell>
+              <TableCell align="right">Total</TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.parts.map((part, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: parts have no stable id
+              <TableRow key={index}>
+                <TableCell>{part.partNumber}</TableCell>
+                <TableCell>{part.description}</TableCell>
+                <TableCell align="center">{`${part.qty}`}</TableCell>
+                <TableCell align="right">{`$${part.unitPrice.toFixed(2)}`}</TableCell>
+                <TableCell align="right">{`$${(part.qty * part.unitPrice).toFixed(2)}`}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Section>
+
+      <Section spacing="none">
+        <Text
+          style={styles.label}
+          color="mutedForeground"
+          transform="uppercase"
+          noMargin
+        >
+          Labor
+        </Text>
+        <Table variant="grid" zebraStripe>
+          <TableHeader>
+            <TableRow header>
+              <TableCell>Description</TableCell>
+              <TableCell>Technician</TableCell>
+              <TableCell align="center">Hours</TableCell>
+              <TableCell align="right">Rate</TableCell>
+              <TableCell align="right">Total</TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.labor.map((item, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: labor entries have no stable id
+              <TableRow key={index}>
+                <TableCell>{item.description}</TableCell>
+                <TableCell>{item.technician}</TableCell>
+                <TableCell align="center">{`${item.hours}`}</TableCell>
+                <TableCell align="right">{`$${item.rate.toFixed(2)}`}</TableCell>
+                <TableCell align="right">{`$${(item.hours * item.rate).toFixed(2)}`}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Section>
+
+      <Section
+        noWrap
+        spacing="none"
+        style={{ ...styles.row, ...styles.section }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            paddingRight: "15pt",
+          }}
+        >
+          {data.technicianNotes ? (
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <Text
+                style={styles.label}
+                color="mutedForeground"
+                transform="uppercase"
+                noMargin
+              >
+                Technician Notes
+              </Text>
+              <Text noMargin variant="xs">
+                {data.technicianNotes}
+              </Text>
+            </div>
+          ) : null}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginLeft: "auto",
+            width: "200pt",
+          }}
+        >
+          <KeyValue
+            size="sm"
+            dividerThickness={1}
+            items={[
+              { key: "Parts Total", value: `$${partsTotal.toFixed(2)}` },
+              { key: "Labor Total", value: `$${laborTotal.toFixed(2)}` },
               {
-                date: data.date,
-                label: "Technician Signature",
-                name: data.technician,
+                key: `Tax (${(taxRate * 100).toFixed(2)}%)`,
+                value: `$${tax.toFixed(2)}`,
+              },
+              {
+                key: "Grand Total",
+                keyStyle: { fontSize: "12pt", fontWeight: "bold" },
+                value: `$${grandTotal.toFixed(2)}`,
+                valueStyle: { fontSize: "12pt", fontWeight: "bold" },
               },
             ]}
-            style={styles.signature}
+            divided
           />
-          <View style={styles.checkboxRow}>
-            <View style={styles.checkbox} />
-            <Text noMargin variant="xs">
-              Customer approves work performed and charges above
-            </Text>
-          </View>
-        </Section>
+        </div>
+      </Section>
 
-        <PageFooter
-          leftText={data.warrantyInfo}
-          rightText="Page 1 of 1"
-          sticky
-          pagePadding={25}
+      {data.customerNotes ? (
+        <Section spacing="none" style={styles.sectionSpaced}>
+          <Text
+            style={styles.label}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Customer Notes
+          </Text>
+          <Text noMargin variant="xs">
+            {data.customerNotes}
+          </Text>
+        </Section>
+      ) : null}
+
+      <Section spacing="none">
+        <PdfSignatureBlock
+          variant="double"
+          signers={[
+            { date: data.date, label: "Customer Signature" },
+            {
+              date: data.date,
+              label: "Technician Signature",
+              name: data.technician,
+            },
+          ]}
+          style={styles.signature}
         />
-      </Page>
-    </Document>
+        <div style={{ display: "flex", ...styles.checkboxRow }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.checkbox,
+            }}
+          />
+          <Text noMargin variant="xs">
+            Customer approves work performed and charges above
+          </Text>
+        </div>
+      </Section>
+
+      <PageFooter
+        leftText={data.warrantyInfo}
+        rightText="Page 1 of 1"
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

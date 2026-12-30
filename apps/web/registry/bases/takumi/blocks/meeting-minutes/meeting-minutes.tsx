@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Badge } from "@/registry/bases/takumi/components/badge/badge";
 import { PdfList } from "@/registry/bases/takumi/components/list/list";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
@@ -15,12 +17,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type {
@@ -122,27 +118,27 @@ const formatAttendee = (a: { name: string; role?: string }) =>
 const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     columnHeading: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
     discussionTopic: {
-      marginBottom: theme.primitives.spacing[2],
+      marginBottom: `${theme.primitives.spacing[2]}pt`,
     },
     listItem: {
-      marginBottom: theme.primitives.spacing[1],
+      marginBottom: `${theme.primitives.spacing[1]}pt`,
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const attendeeColumns = [
     { heading: "Attendees", names: data.attendees.map(formatAttendee) },
@@ -153,8 +149,8 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
   ];
 
   return (
-    <Document title={`Minutes — ${data.meetingTitle}`}>
-      <Page size="A4" style={styles.page}>
+    <>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <PageHeader
           variant="simple"
           title={data.meetingTitle}
@@ -165,7 +161,15 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
         />
         <Section spacing="sm" style={{ flexDirection: "row" }}>
           {attendeeColumns.map((column) => (
-            <View key={column.heading} style={{ flex: 1, paddingRight: 15 }}>
+            <div
+              key={column.heading}
+              style={{
+                display: "flex",
+                flex: 1,
+                flexDirection: "column",
+                paddingRight: "15pt",
+              }}
+            >
               <Text
                 style={styles.columnHeading}
                 color="mutedForeground"
@@ -179,7 +183,7 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
                   {name}
                 </Text>
               ))}
-            </View>
+            </div>
           ))}
         </Section>
         <Section spacing="sm">
@@ -207,7 +211,14 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
             Discussion
           </Text>
           {data.discussions.map((discussion) => (
-            <View key={discussion.topic} style={styles.discussionTopic}>
+            <div
+              key={discussion.topic}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.discussionTopic,
+              }}
+            >
               <Text variant="sm" weight="semibold" noMargin>
                 {discussion.topic}
               </Text>
@@ -221,7 +232,7 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
                 gap="xs"
                 items={discussion.notes.map((text) => ({ text }))}
               />
-            </View>
+            </div>
           ))}
         </Section>
         <PageFooter
@@ -234,8 +245,8 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
           sticky
           pagePadding={25}
         />
-      </Page>
-      <Page size="A4" style={styles.page}>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <Section spacing="sm">
           <Text
             style={styles.columnHeading}
@@ -246,7 +257,14 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
             Decisions
           </Text>
           {data.decisions.map((d) => (
-            <View key={d.number} style={styles.discussionTopic}>
+            <div
+              key={d.number}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.discussionTopic,
+              }}
+            >
               <Text variant="sm" weight="semibold" noMargin>
                 {`${d.number}. ${d.decision}`}
               </Text>
@@ -255,7 +273,7 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
                   {d.rationale}
                 </Text>
               )}
-            </View>
+            </div>
           ))}
         </Section>
         <Section spacing="sm">
@@ -330,8 +348,8 @@ const MeetingMinutesContent = ({ data }: { data: MeetingMinutesProps }) => {
           sticky
           pagePadding={25}
         />
-      </Page>
-    </Document>
+      </div>
+    </>
   );
 };
 

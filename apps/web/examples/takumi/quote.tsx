@@ -1,13 +1,8 @@
 import { Quote } from "@/registry/bases/takumi/components/quote/quote";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Quote
       text="Every household should be able to choose clean power, whether they own a roof or not."
       cite="Rosa Delgado, CEO of Solace Energy"
@@ -22,17 +17,15 @@ const DemoBody = () => (
       cite="A happy customer"
       accentColor="success"
     />
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

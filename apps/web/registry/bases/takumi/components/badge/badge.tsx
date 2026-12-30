@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -57,32 +53,47 @@ const createBadgeStyles = (t: PdfcnTheme) => {
   const textBase = {
     fontFamily: t.typography.body.fontFamily,
     fontWeight: fontWeights.semibold,
-    letterSpacing: 0.3,
+    letterSpacing: "0.3pt",
   };
   const variantBox = (borderColor: string, bgColor: string = c.muted) => ({
     backgroundColor: bgColor,
     borderColor,
     borderStyle: "solid" as const,
-    borderWidth: spacing[0.5],
+    borderWidth: `${spacing[0.5]}pt`,
   });
-  const sheet = StyleSheet.create({
+  const sheet = {
     containerBase: {
       alignItems: "center" as const,
       alignSelf: "flex-start" as const,
-      borderRadius: borderRadius.full,
+      borderRadius: `${borderRadius.full}pt`,
       flexDirection: "row" as const,
     },
-    sizeLg: { paddingHorizontal: spacing[4], paddingVertical: spacing[2] },
-    sizeMd: { paddingHorizontal: spacing[3], paddingVertical: spacing[1] },
-    sizeSm: { paddingHorizontal: spacing[2], paddingVertical: spacing[0.5] },
+    sizeLg: {
+      paddingBottom: `${spacing[2]}pt`,
+      paddingLeft: `${spacing[4]}pt`,
+      paddingRight: `${spacing[4]}pt`,
+      paddingTop: `${spacing[2]}pt`,
+    },
+    sizeMd: {
+      paddingBottom: `${spacing[1]}pt`,
+      paddingLeft: `${spacing[3]}pt`,
+      paddingRight: `${spacing[3]}pt`,
+      paddingTop: `${spacing[1]}pt`,
+    },
+    sizeSm: {
+      paddingBottom: `${spacing[0.5]}pt`,
+      paddingLeft: `${spacing[2]}pt`,
+      paddingRight: `${spacing[2]}pt`,
+      paddingTop: `${spacing[0.5]}pt`,
+    },
     textDefault: { ...textBase, color: c.mutedForeground },
     textDestructive: { ...textBase, color: c.destructive },
     textInfo: { ...textBase, color: c.info },
-    textLg: { fontSize: t.primitives.typography.sm },
-    textMd: { fontSize: t.primitives.typography.xs },
+    textLg: { fontSize: `${t.primitives.typography.sm}pt` },
+    textMd: { fontSize: `${t.primitives.typography.xs}pt` },
     textOutline: { ...textBase, color: c.foreground },
     textPrimary: { ...textBase, color: c.primaryForeground },
-    textSm: { fontSize: t.primitives.typography.xs - 1 },
+    textSm: { fontSize: `${t.primitives.typography.xs - 1}pt` },
     textSuccess: { ...textBase, color: c.success },
     textWarning: { ...textBase, color: c.warning },
     variantDefault: variantBox(c.border),
@@ -92,14 +103,14 @@ const createBadgeStyles = (t: PdfcnTheme) => {
     variantPrimary: variantBox(c.primary, c.primary),
     variantSuccess: variantBox(c.success),
     variantWarning: variantBox(c.warning),
-  });
+  } satisfies Record<string, CSSProperties>;
   return {
     ...sheet,
     containerSizeMap: {
       lg: sheet.sizeLg,
       md: sheet.sizeMd,
       sm: sheet.sizeSm,
-    } as Record<BadgeSize, Style>,
+    } as Record<BadgeSize, CSSProperties>,
     containerVariantMap: {
       default: sheet.variantDefault,
       destructive: sheet.variantDestructive,
@@ -108,12 +119,12 @@ const createBadgeStyles = (t: PdfcnTheme) => {
       primary: sheet.variantPrimary,
       success: sheet.variantSuccess,
       warning: sheet.variantWarning,
-    } as Record<BadgeVariant, Style>,
+    } as Record<BadgeVariant, CSSProperties>,
     textSizeMap: {
       lg: sheet.textLg,
       md: sheet.textMd,
       sm: sheet.textSm,
-    } as Record<BadgeSize, Style>,
+    } as Record<BadgeSize, CSSProperties>,
     textVariantMap: {
       default: sheet.textDefault,
       destructive: sheet.textDestructive,
@@ -122,7 +133,7 @@ const createBadgeStyles = (t: PdfcnTheme) => {
       primary: sheet.textPrimary,
       success: sheet.textSuccess,
       warning: sheet.textWarning,
-    } as Record<BadgeVariant, Style>,
+    } as Record<BadgeVariant, CSSProperties>,
   };
 };
 
@@ -139,7 +150,7 @@ export const Badge = ({
   const styles = useSafeMemo(() => createBadgeStyles(theme), [theme]);
   // `label` takes precedence; fall back to string children for React idiom compatibility
   const text = label ?? children ?? "";
-  const containerStyles: Style[] = [
+  const containerStyles: CSSProperties[] = [
     styles.containerBase,
     styles.containerVariantMap[variant],
     styles.containerSizeMap[size],
@@ -148,14 +159,20 @@ export const Badge = ({
       : []),
     ...(style ? [style].flat() : []),
   ];
-  const textStyles: Style[] = [
+  const textStyles: CSSProperties[] = [
     styles.textVariantMap[variant],
     styles.textSizeMap[size],
     ...(color ? [{ color: resolveColor(color, theme.colors) }] : []),
   ];
   return (
-    <View style={containerStyles}>
-      <PDFText style={textStyles}>{text}</PDFText>
-    </View>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      <span style={Object.assign({}, ...textStyles)}>{text}</span>
+    </div>
   );
 };

@@ -20,16 +20,12 @@ Create the same folder, file names, exports, and props under `takumi`, `forme`, 
 ## Template (Takumi)
 
 ```tsx
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -52,22 +48,26 @@ export interface StatProps extends Omit<PDFComponentProps, "children"> {
 }
 
 const createStatStyles = (t: PdfcnTheme) =>
-  StyleSheet.create({
-    container: { marginBottom: t.spacing.componentGap },
-    emphasis: { fontSize: t.primitives.typography.xl },
+  ({
+    container: {
+      display: "flex",
+      flexDirection: "column",
+      marginBottom: `${t.spacing.componentGap}pt`,
+    },
+    emphasis: { fontSize: `${t.primitives.typography.xl}pt` },
     label: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       textTransform: "uppercase",
     },
     value: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.base,
+      fontSize: `${t.primitives.typography.base}pt`,
       fontWeight: t.primitives.fontWeights.semibold,
     },
-  });
+  }) satisfies Record<string, CSSProperties>;
 
 export const Stat = ({
   label,
@@ -79,7 +79,7 @@ export const Stat = ({
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createStatStyles(theme), [theme]);
 
-  const valueStyles: Style[] = [styles.value];
+  const valueStyles: CSSProperties[] = [styles.value];
   if (variant === "emphasis") {
     valueStyles.push(styles.emphasis);
   }
@@ -87,16 +87,16 @@ export const Stat = ({
     valueStyles.push({ color: resolveColor(color, theme.colors) });
   }
 
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   return (
-    <View style={containerStyles}>
-      <PDFText style={styles.label}>{label}</PDFText>
-      <PDFText style={valueStyles}>{value}</PDFText>
-    </View>
+    <div style={Object.assign({}, ...containerStyles)}>
+      <span style={styles.label}>{label}</span>
+      <span style={Object.assign({}, ...valueStyles)}>{value}</span>
+    </div>
   );
 };
 ```
@@ -116,9 +116,11 @@ What the template encodes:
 
 ## Forme differences
 
-Copy the Takumi file and change only what the engine needs:
+Keep the Takumi file's structure and props, and change what the engine needs:
 
 - Imports: `@/registry/bases/forme/...` instead of `@/registry/bases/takumi/...`.
+- Elements: `View` and `Text` from `@/registry/bases/forme/lib/pdf-primitives` instead of `div`
+  and `span`, with bare point numbers instead of `pt` strings.
 - Style factory: `StyleSheet.create({ ... } as Record<string, Style>)`.
 - Style arrays: pass them as `style={containerStyles as never}` (Forme's prop types reject
   `Style[]`); single objects that come from `StyleSheet.create` need no cast.
@@ -167,27 +169,18 @@ then covers the render.
 ```tsx
 import { Stat } from "@/registry/bases/takumi/components/stat/stat";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Stat label="Revenue" value="$48,200" variant="emphasis" />
     <Stat label="Invoices sent" value="128" />
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <PdfcnThemeProvider>
+    <DemoBody />
+  </PdfcnThemeProvider>
 );
 
 export default Demo;

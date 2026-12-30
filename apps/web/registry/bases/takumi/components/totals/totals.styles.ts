@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 const LABEL_COLUMN_WIDTH = 120;
@@ -13,11 +14,11 @@ export const createTotalsStyles = (t: PdfcnTheme) => {
   const { fontWeights, spacing, typography } = t.primitives;
   const text = {
     fontFamily: t.typography.body.fontFamily,
-    fontSize: typography.xs,
+    fontSize: `${typography.xs}pt`,
     lineHeight: t.typography.body.lineHeight,
   };
 
-  return StyleSheet.create({
+  return {
     // Right alignment uses main-axis justification: Forme ignores alignSelf.
     alignRight: {
       justifyContent: "flex-end",
@@ -31,12 +32,12 @@ export const createTotalsStyles = (t: PdfcnTheme) => {
     },
     blockRight: {
       maxWidth: "100%",
-      width: LABEL_COLUMN_WIDTH + COLUMN_GAP + VALUE_COLUMN_WIDTH,
+      width: `${LABEL_COLUMN_WIDTH + COLUMN_GAP + VALUE_COLUMN_WIDTH}pt`,
     },
     container: {
       display: "flex",
       flexDirection: "row",
-      marginBottom: t.spacing.componentGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
     label: {
@@ -50,29 +51,30 @@ export const createTotalsStyles = (t: PdfcnTheme) => {
     labelWrap: {
       flexShrink: 1,
       minWidth: 0,
-      paddingRight: COLUMN_GAP,
-      width: LABEL_COLUMN_WIDTH + COLUMN_GAP,
+      paddingRight: `${COLUMN_GAP}pt`,
+      width: `${LABEL_COLUMN_WIDTH + COLUMN_GAP}pt`,
     },
     // flex lives on the wrapping View, not the Text: see list.styles.ts
     labelWrapFull: {
       flexGrow: 1,
       flexShrink: 1,
       minWidth: 0,
-      paddingRight: spacing[4],
+      paddingRight: `${spacing[4]}pt`,
     },
     row: {
       alignItems: "flex-start",
       flexDirection: "row",
-      paddingVertical: spacing[1],
+      paddingBottom: `${spacing[1]}pt`,
+      paddingTop: `${spacing[1]}pt`,
     },
     totalRow: {
       borderTopStyle: "solid",
-      borderTopWidth: 1,
-      marginTop: spacing[1],
-      paddingTop: spacing[2],
+      borderTopWidth: "1pt",
+      marginTop: `${spacing[1]}pt`,
+      paddingTop: `${spacing[2]}pt`,
     },
     totalText: {
-      fontSize: typography.base,
+      fontSize: `${typography.base}pt`,
       fontWeight: fontWeights.bold,
     },
     value: {
@@ -80,7 +82,7 @@ export const createTotalsStyles = (t: PdfcnTheme) => {
       color: t.colors.foreground,
       flexShrink: 0,
       textAlign: "right",
-      width: VALUE_COLUMN_WIDTH,
+      width: `${VALUE_COLUMN_WIDTH}pt`,
     },
     valueFull: {
       ...text,
@@ -88,5 +90,5 @@ export const createTotalsStyles = (t: PdfcnTheme) => {
       flexShrink: 0,
       textAlign: "right",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

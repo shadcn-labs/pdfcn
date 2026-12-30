@@ -1,16 +1,10 @@
 import QRCode from "qrcode";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
-import { Rect, Svg } from "@/registry/bases/takumi/lib/pdf-svg";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -35,16 +29,16 @@ export interface PdfQRCodeProps extends Omit<PDFComponentProps, "children"> {
 
 const createQRCodeStyles = (t: PdfcnTheme) => {
   const { spacing } = t.primitives;
-  return StyleSheet.create({
+  return {
     caption: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "center",
     },
     container: { alignItems: "center" },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 const generateQRMatrix = (
@@ -97,16 +91,25 @@ export const PdfQRCode = ({
     backgroundColor === "transparent"
       ? undefined
       : resolveColor(backgroundColor, theme.colors);
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   return (
-    <View style={containerStyles}>
-      <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      <svg
+        style={{ height: `${size}pt`, width: `${size}pt` }}
+        viewBox={`0 0 ${size} ${size}`}
+      >
         {resolvedBgColor !== undefined && (
-          <Rect x={0} y={0} width={size} height={size} fill={resolvedBgColor} />
+          <rect x={0} y={0} width={size} height={size} fill={resolvedBgColor} />
         )}
         {matrix
           .flatMap((row, y) =>
@@ -115,7 +118,7 @@ export const PdfQRCode = ({
               .filter((pos): pos is { x: number; y: number } => pos !== null)
           )
           .map((pos) => (
-            <Rect
+            <rect
               key={`qr-${pos.y}-${pos.x}`}
               x={pos.x * moduleSize}
               y={pos.y * moduleSize}
@@ -124,8 +127,8 @@ export const PdfQRCode = ({
               fill={resolvedColor}
             />
           ))}
-      </Svg>
-      {caption && <PDFText style={styles.caption}>{caption}</PDFText>}
-    </View>
+      </svg>
+      {caption && <span style={styles.caption}>{caption}</span>}
+    </div>
   );
 };

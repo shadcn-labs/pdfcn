@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -8,7 +9,7 @@ import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 export const createColumnsStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights } = t.primitives;
 
-  return StyleSheet.create({
+  return {
     column: {
       flexBasis: 0,
       flexGrow: 1,
@@ -17,11 +18,11 @@ export const createColumnsStyles = (t: PdfcnTheme) => {
     },
     container: {
       flexDirection: "row",
-      marginBottom: spacing[3],
+      marginBottom: `${spacing[3]}pt`,
     },
     divider: {
       flexShrink: 0,
-      width: 0.5,
+      width: "0.5pt",
     },
     emphasis: {
       fontWeight: fontWeights.bold,
@@ -29,12 +30,12 @@ export const createColumnsStyles = (t: PdfcnTheme) => {
     line: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       lineHeight: t.typography.body.lineHeight,
       overflowWrap: "anywhere",
     },
     spacer: {
       flexShrink: 0,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

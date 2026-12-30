@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 /**
  * Sender and recipient address blocks side by side ("From" / "Bill to",
@@ -25,7 +25,7 @@ export interface AddressesProps {
    * Color of the labels. Falls back to the theme primary color.
    */
   accentColor?: string;
-  style?: Style;
+  style?: CSSProperties;
   /**
    * @default 'takumi'
    * Forme rendering ships as a follow-up (shadcn-labs/pdfcn#71).

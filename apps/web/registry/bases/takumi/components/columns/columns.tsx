@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createColumnsStyles } from "./columns.styles";
@@ -21,26 +18,35 @@ const Column = ({
 }: {
   text: string;
   flex: number;
-  lineStyle: Style;
-  emphasisStyle: Style;
+  lineStyle: CSSProperties;
+  emphasisStyle: CSSProperties;
 }) => (
-  <View style={{ flexBasis: 0, flexGrow: flex, flexShrink: 1, minWidth: 0 }}>
+  <div
+    style={{
+      display: "flex",
+      flexBasis: 0,
+      flexDirection: "column",
+      flexGrow: flex,
+      flexShrink: 1,
+      minWidth: 0,
+    }}
+  >
     {text.split("\n").map((line, i) => (
-      <PDFText key={`${i}-${line.length}`} style={lineStyle}>
+      <span key={`${i}-${line.length}`} style={lineStyle}>
         {line.length === 0
           ? " "
           : parseEmphasis(line).map((segment, j) =>
               segment.bold ? (
-                <PDFText key={`${i}-${j}`} style={emphasisStyle}>
+                <span key={`${i}-${j}`} style={emphasisStyle}>
                   {segment.text}
-                </PDFText>
+                </span>
               ) : (
                 segment.text
               )
             )}
-      </PDFText>
+      </span>
     ))}
-  </View>
+  </div>
 );
 
 export const Columns = ({
@@ -59,13 +65,19 @@ export const Columns = ({
   const accent = accentColor
     ? resolveColor(accentColor, theme.colors)
     : undefined;
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(style);
   }
 
   return (
-    <View style={containerStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       <Column
         emphasisStyle={styles.emphasis}
         flex={leftFlex}
@@ -73,18 +85,26 @@ export const Columns = ({
         text={left}
       />
       {accent ? (
-        <View
-          style={[
-            styles.divider,
-            {
-              alignSelf: "stretch",
-              backgroundColor: accent,
-              marginHorizontal: columnGap / 2 - 0.25,
-            },
-          ]}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.divider,
+            alignSelf: "stretch",
+            backgroundColor: accent,
+            marginLeft: `${columnGap / 2 - 0.25}pt`,
+            marginRight: `${columnGap / 2 - 0.25}pt`,
+          }}
         />
       ) : (
-        <View style={[styles.spacer, { width: columnGap }]} />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.spacer,
+            width: `${columnGap}pt`,
+          }}
+        />
       )}
       <Column
         emphasisStyle={styles.emphasis}
@@ -92,6 +112,6 @@ export const Columns = ({
         lineStyle={styles.line}
         text={right}
       />
-    </View>
+    </div>
   );
 };

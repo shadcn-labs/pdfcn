@@ -1,7 +1,6 @@
 import { Link } from "@/registry/bases/takumi/components/link/link";
 import { Section } from "@/registry/bases/takumi/components/section/section";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import { Document, Page } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
   <Section spacing="none">
@@ -13,13 +12,11 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

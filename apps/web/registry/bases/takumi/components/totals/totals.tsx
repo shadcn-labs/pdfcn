@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createTotalsStyles } from "./totals.styles";
@@ -27,48 +24,89 @@ export const Totals = ({
   const emphasis = resolveColor(accentColor ?? "primary", theme.colors);
 
   const isFull = align === "full";
-  const containerStyles: Style[] = isFull
+  const containerStyles: CSSProperties[] = isFull
     ? [styles.container]
     : [styles.container, styles.alignRight];
   if (style) {
     containerStyles.push(...[style].flat());
   }
-  const blockStyles: Style[] = [
+  const blockStyles: CSSProperties[] = [
     styles.block,
     isFull ? styles.blockFull : styles.blockRight,
   ];
   const labelWrapStyle = isFull ? styles.labelWrapFull : styles.labelWrap;
-  const labelStyles: Style[] = isFull
+  const labelStyles: CSSProperties[] = isFull
     ? [styles.label]
     : [styles.label, styles.labelRight];
   const valueStyle = isFull ? styles.valueFull : styles.value;
-  const totalRowStyles: Style[] = [
+  const totalRowStyles: CSSProperties[] = [
     styles.row,
     styles.totalRow,
     { borderTopColor: emphasis },
   ];
-  const totalTextStyle: Style = { ...styles.totalText, color: emphasis };
+  const totalTextStyle: CSSProperties = {
+    ...styles.totalText,
+    color: emphasis,
+  };
 
   return (
-    <View wrap={false} style={containerStyles}>
-      <View style={blockStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+        breakInside: "avoid",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...blockStyles),
+        }}
+      >
         {items.map((item) => (
-          <View key={item.label} style={styles.row}>
-            <View style={labelWrapStyle}>
-              <PDFText style={labelStyles}>{item.label}</PDFText>
-            </View>
-            <PDFText style={valueStyle}>{item.value}</PDFText>
-          </View>
+          <div key={item.label} style={{ display: "flex", ...styles.row }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...labelWrapStyle,
+              }}
+            >
+              <span style={Object.assign({}, ...labelStyles)}>
+                {item.label}
+              </span>
+            </div>
+            <span style={valueStyle}>{item.value}</span>
+          </div>
         ))}
-        <View style={totalRowStyles}>
-          <View style={labelWrapStyle}>
-            <PDFText style={[...labelStyles, totalTextStyle]}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...Object.assign({}, ...totalRowStyles),
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...labelWrapStyle,
+            }}
+          >
+            <span
+              style={{
+                ...Object.assign({}, ...labelStyles),
+                ...totalTextStyle,
+              }}
+            >
               {totalLabel}
-            </PDFText>
-          </View>
-          <PDFText style={[valueStyle, totalTextStyle]}>{total}</PDFText>
-        </View>
-      </View>
-    </View>
+            </span>
+          </div>
+          <span style={{ ...valueStyle, ...totalTextStyle }}>{total}</span>
+        </div>
+      </div>
+    </div>
   );
 };

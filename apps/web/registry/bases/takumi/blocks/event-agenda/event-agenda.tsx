@@ -1,15 +1,11 @@
+import type { CSSProperties } from "react";
+
 import { Section } from "@/registry/bases/takumi/components/section/section";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { EventAgendaProps, Session } from "./event-agenda.types";
@@ -49,148 +45,172 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
     }
   }
 
-  const styles = StyleSheet.create({
+  const styles = {
     breakBadge: {
       backgroundColor: theme.colors.muted,
       borderColor: theme.colors.border,
-      borderRadius: 4,
+      borderRadius: "4pt",
       borderStyle: "solid",
-      borderWidth: 1,
-      paddingHorizontal: 6,
-      paddingVertical: 2,
+      borderWidth: "1pt",
+      paddingBottom: "2pt",
+      paddingLeft: "6pt",
+      paddingRight: "6pt",
+      paddingTop: "2pt",
     },
     breakCard: {
       backgroundColor: theme.colors.muted,
       borderColor: theme.colors.border,
-      borderRadius: 6,
+      borderRadius: "6pt",
       borderStyle: "dashed",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flex: 1,
-      paddingHorizontal: 10,
-      paddingVertical: 7,
+      paddingBottom: "7pt",
+      paddingLeft: "10pt",
+      paddingRight: "10pt",
+      paddingTop: "7pt",
     },
     dayBanner: {
       alignItems: "center",
       backgroundColor: theme.colors.muted,
       borderColor: theme.colors.border,
-      borderRadius: 6,
+      borderRadius: "6pt",
       borderStyle: "solid",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: 10,
-      marginTop: 8,
-      paddingHorizontal: 12,
-      paddingVertical: 6,
+      marginBottom: "10pt",
+      marginTop: "8pt",
+      paddingBottom: "6pt",
+      paddingLeft: "12pt",
+      paddingRight: "12pt",
+      paddingTop: "6pt",
     },
     footerContainer: {
       borderTopColor: theme.colors.border,
       borderTopStyle: "solid",
-      borderTopWidth: 1,
+      borderTopWidth: "1pt",
       flexDirection: "row",
       justifyContent: "space-between",
       marginTop: "auto",
-      paddingTop: 8,
+      paddingTop: "8pt",
     },
     headerContainer: {
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1.5,
+      borderBottomWidth: "1.5pt",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: 10,
+      paddingBottom: "10pt",
     },
     legendContainer: {
       alignItems: "center",
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 6,
-      marginBottom: 8,
+      gap: "6pt",
+      marginBottom: "8pt",
     },
     legendDot: {
-      borderRadius: 3,
-      height: 7,
-      marginRight: 4,
-      width: 7,
+      borderRadius: "3pt",
+      height: "7pt",
+      marginRight: "4pt",
+      width: "7pt",
     },
     legendItem: {
       alignItems: "center",
       backgroundColor: theme.colors.muted,
       borderColor: theme.colors.border,
-      borderRadius: 4,
+      borderRadius: "4pt",
       borderStyle: "solid",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flexDirection: "row",
-      paddingHorizontal: 6,
-      paddingVertical: 2,
+      paddingBottom: "2pt",
+      paddingLeft: "6pt",
+      paddingRight: "6pt",
+      paddingTop: "2pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: 32,
+      minHeight: "841pt",
+      padding: "32pt",
       position: "relative",
     },
     roomBadge: {
       backgroundColor: theme.colors.muted,
       borderColor: theme.colors.border,
-      borderRadius: 3,
+      borderRadius: "3pt",
       borderStyle: "solid",
-      borderWidth: 1,
-      paddingHorizontal: 5,
-      paddingVertical: 1,
+      borderWidth: "1pt",
+      paddingBottom: "1pt",
+      paddingLeft: "5pt",
+      paddingRight: "5pt",
+      paddingTop: "1pt",
     },
     sessionCard: {
       backgroundColor: theme.colors.background,
       borderColor: theme.colors.border,
-      borderRadius: 6,
+      borderRadius: "6pt",
       borderStyle: "solid",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flex: 1,
       flexDirection: "column",
-      paddingHorizontal: 10,
-      paddingVertical: 7,
+      paddingBottom: "7pt",
+      paddingLeft: "10pt",
+      paddingRight: "10pt",
+      paddingTop: "7pt",
       position: "relative",
     },
     sessionsRow: {
       flex: 1,
       flexDirection: "row",
-      gap: 8,
+      gap: "8pt",
     },
     timeBox: {
       alignItems: "flex-start",
       flexDirection: "column",
-      paddingTop: 2,
-      width: 78,
+      paddingTop: "2pt",
+      width: "78pt",
     },
     timeSlotRow: {
       flexDirection: "row",
-      marginBottom: 8,
+      marginBottom: "8pt",
     },
     trackBadge: {
-      borderRadius: 3,
-      paddingHorizontal: 6,
-      paddingVertical: 1,
+      borderRadius: "3pt",
+      paddingBottom: "1pt",
+      paddingLeft: "6pt",
+      paddingRight: "6pt",
+      paddingTop: "1pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`${data.eventName} - Agenda`}>
+    <>
       {data.days.map((day, dayIndex) => {
         const timeSlots = groupSessionsByTime(day.sessions);
 
         return (
-          <Page key={day.label} size="A4" style={styles.page}>
+          <div
+            key={day.label}
+            style={{ display: "flex", flexDirection: "column", ...styles.page }}
+          >
             {/* Header */}
-            <View style={styles.headerContainer}>
-              <View style={{ flex: 1, paddingRight: 16 }}>
+            <div style={{ display: "flex", ...styles.headerContainer }}>
+              <div
+                style={{
+                  display: "flex",
+                  flex: 1,
+                  flexDirection: "column",
+                  paddingRight: "16pt",
+                }}
+              >
                 <Text
                   style={{
                     color: accent,
-                    fontSize: 8.5,
+                    fontSize: "8.5pt",
                     fontWeight: "bold",
-                    letterSpacing: 1.2,
-                    marginBottom: 2,
+                    letterSpacing: "1.2pt",
+                    marginBottom: "2pt",
                     textTransform: "uppercase",
                   }}
                   noMargin
@@ -199,89 +219,109 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                 </Text>
                 <Text
                   style={{
-                    fontSize: 20,
+                    fontSize: "20pt",
                     fontWeight: "bold",
                     lineHeight: 1.2,
-                    marginBottom: 4,
+                    marginBottom: "4pt",
                   }}
                   noMargin
                 >
                   {data.eventName}
                 </Text>
                 <Text
-                  style={{ color: theme.colors.mutedForeground, fontSize: 8.5 }}
+                  style={{
+                    color: theme.colors.mutedForeground,
+                    fontSize: "8.5pt",
+                  }}
                   noMargin
                 >
                   {data.date}
                   {data.endDate ? ` – ${data.endDate}` : ""} • {data.venue}
                 </Text>
-              </View>
+              </div>
 
-              <View
-                style={{ alignItems: "flex-end", justifyContent: "center" }}
+              <div
+                style={{
+                  alignItems: "flex-end",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                }}
               >
-                <View
+                <div
                   style={{
                     backgroundColor: accent,
-                    borderRadius: 4,
-                    paddingHorizontal: 10,
-                    paddingVertical: 4,
+                    borderRadius: "4pt",
+                    display: "flex",
+                    flexDirection: "column",
+                    paddingBottom: "4pt",
+                    paddingLeft: "10pt",
+                    paddingRight: "10pt",
+                    paddingTop: "4pt",
                   }}
                 >
                   <Text
                     style={{
                       color: "#ffffff",
-                      fontSize: 10,
+                      fontSize: "10pt",
                       fontWeight: "bold",
-                      letterSpacing: 0.8,
+                      letterSpacing: "0.8pt",
                       textTransform: "uppercase",
                     }}
                     noMargin
                   >
                     AGENDA
                   </Text>
-                </View>
-              </View>
-            </View>
+                </div>
+              </div>
+            </div>
 
             {/* Day Title Banner */}
-            <View style={styles.dayBanner}>
-              <View
-                style={{ alignItems: "center", flexDirection: "row", gap: 6 }}
+            <div style={{ display: "flex", ...styles.dayBanner }}>
+              <div
+                style={{
+                  alignItems: "center",
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: "6pt",
+                }}
               >
-                <Text style={{ fontSize: 11, fontWeight: "bold" }} noMargin>
+                <Text style={{ fontSize: "11pt", fontWeight: "bold" }} noMargin>
                   {day.label}
                 </Text>
                 <Text
-                  style={{ color: theme.colors.mutedForeground, fontSize: 9 }}
+                  style={{
+                    color: theme.colors.mutedForeground,
+                    fontSize: "9pt",
+                  }}
                   noMargin
                 >
                   — {day.date}
                 </Text>
-              </View>
+              </div>
 
               <Text
                 style={{
                   color: theme.colors.mutedForeground,
-                  fontSize: 8.5,
+                  fontSize: "8.5pt",
                   fontWeight: 600,
                 }}
                 noMargin
               >
                 Day {dayIndex + 1} of {data.days.length}
               </Text>
-            </View>
+            </div>
 
             {/* Track Legend (if available) */}
             {data.tracks && data.tracks.length > 0 && (
-              <View style={styles.legendContainer}>
+              <div style={{ display: "flex", ...styles.legendContainer }}>
                 <Text
                   style={{
                     color: theme.colors.mutedForeground,
-                    fontSize: 7.5,
+                    fontSize: "7.5pt",
                     fontWeight: "bold",
-                    letterSpacing: 0.5,
-                    marginRight: 4,
+                    letterSpacing: "0.5pt",
+                    marginRight: "4pt",
                     textTransform: "uppercase",
                   }}
                   noMargin
@@ -289,35 +329,46 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                   Tracks:
                 </Text>
                 {data.tracks.map((track) => (
-                  <View key={track.name} style={styles.legendItem}>
-                    <View
-                      style={[
-                        styles.legendDot,
-                        { backgroundColor: track.color },
-                      ]}
+                  <div
+                    key={track.name}
+                    style={{ display: "flex", ...styles.legendItem }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        ...styles.legendDot,
+                        backgroundColor: track.color,
+                      }}
                     />
-                    <Text style={{ fontSize: 7.5, fontWeight: 600 }} noMargin>
+                    <Text
+                      style={{ fontSize: "7.5pt", fontWeight: 600 }}
+                      noMargin
+                    >
                       {track.name}
                     </Text>
-                  </View>
+                  </div>
                 ))}
-              </View>
+              </div>
             )}
 
             {/* Sessions Time Grid */}
-            <Section style={{ marginTop: 2 }}>
+            <Section style={{ marginTop: "2pt" }}>
               {timeSlots.map((slot) => {
                 const isSingleBreak =
                   slot.sessions.length === 1 && slot.sessions[0].isBreak;
 
                 return (
-                  <View key={slot.time} style={styles.timeSlotRow}>
+                  <div
+                    key={slot.time}
+                    style={{ display: "flex", ...styles.timeSlotRow }}
+                  >
                     {/* Time Column */}
-                    <View style={styles.timeBox}>
+                    <div style={{ display: "flex", ...styles.timeBox }}>
                       <Text
                         style={{
                           color: theme.colors.foreground,
-                          fontSize: 9,
+                          fontSize: "9pt",
                           fontWeight: "bold",
                         }}
                         noMargin
@@ -328,21 +379,28 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                         <Text
                           style={{
                             color: theme.colors.mutedForeground,
-                            fontSize: 7.5,
+                            fontSize: "7.5pt",
                           }}
                           noMargin
                         >
                           to {slot.sessions[0].endTime}
                         </Text>
                       )}
-                    </View>
+                    </div>
 
                     {/* Content Column */}
                     {isSingleBreak ? (
-                      <View style={styles.breakCard}>
-                        <View
+                      <div
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          ...styles.breakCard,
+                        }}
+                      >
+                        <div
                           style={{
                             alignItems: "center",
+                            display: "flex",
                             flexDirection: "row",
                             justifyContent: "space-between",
                           }}
@@ -350,114 +408,128 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                           <Text
                             style={{
                               color: theme.colors.foreground,
-                              fontSize: 9.5,
+                              fontSize: "9.5pt",
                               fontWeight: "bold",
                             }}
                             noMargin
                           >
                             {slot.sessions[0].title}
                           </Text>
-                          <View style={styles.breakBadge}>
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              ...styles.breakBadge,
+                            }}
+                          >
                             <Text
                               style={{
                                 color: theme.colors.mutedForeground,
-                                fontSize: 7,
+                                fontSize: "7pt",
                                 fontWeight: "bold",
-                                letterSpacing: 0.5,
+                                letterSpacing: "0.5pt",
                                 textTransform: "uppercase",
                               }}
                               noMargin
                             >
                               Break
                             </Text>
-                          </View>
-                        </View>
+                          </div>
+                        </div>
                         {slot.sessions[0].description && (
                           <Text
                             style={{
                               color: theme.colors.mutedForeground,
-                              fontSize: 7.5,
-                              marginTop: 2,
+                              fontSize: "7.5pt",
+                              marginTop: "2pt",
                             }}
                             noMargin
                           >
                             {slot.sessions[0].description}
                           </Text>
                         )}
-                      </View>
+                      </div>
                     ) : (
-                      <View style={styles.sessionsRow}>
+                      <div style={{ display: "flex", ...styles.sessionsRow }}>
                         {slot.sessions.map((session, sIndex) => {
                           const trackColor = session.track
                             ? trackColorMap.get(session.track.toLowerCase())
                             : undefined;
 
                           return (
-                            <View
+                            <div
                               key={`${session.title}-${sIndex}`}
-                              style={[
-                                styles.sessionCard,
-                                trackColor
+                              style={{
+                                display: "flex",
+                                ...styles.sessionCard,
+                                ...(trackColor
                                   ? {
                                       borderLeftColor: trackColor,
-                                      borderLeftWidth: 3,
+                                      borderLeftWidth: "3pt",
                                     }
-                                  : {},
-                              ]}
+                                  : {}),
+                              }}
                             >
                               {/* Track & Room Metadata */}
-                              <View
+                              <div
                                 style={{
                                   alignItems: "center",
+                                  display: "flex",
                                   flexDirection: "row",
-                                  gap: 4,
-                                  marginBottom: 3,
+                                  gap: "4pt",
+                                  marginBottom: "3pt",
                                 }}
                               >
                                 {session.track && (
-                                  <View
-                                    style={[
-                                      styles.trackBadge,
-                                      {
-                                        backgroundColor: trackColor
-                                          ? `${trackColor}1A`
-                                          : theme.colors.muted,
-                                      },
-                                    ]}
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      flexDirection: "column",
+                                      ...styles.trackBadge,
+                                      backgroundColor: trackColor
+                                        ? `${trackColor}1A`
+                                        : theme.colors.muted,
+                                    }}
                                   >
                                     <Text
                                       style={{
                                         color:
                                           trackColor ?? theme.colors.foreground,
-                                        fontSize: 7,
+                                        fontSize: "7pt",
                                         fontWeight: "bold",
                                       }}
                                       noMargin
                                     >
                                       {session.track}
                                     </Text>
-                                  </View>
+                                  </div>
                                 )}
                                 {session.room && (
-                                  <View style={styles.roomBadge}>
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      flexDirection: "column",
+                                      ...styles.roomBadge,
+                                    }}
+                                  >
                                     <Text
                                       style={{
                                         color: theme.colors.mutedForeground,
-                                        fontSize: 7,
+                                        fontSize: "7pt",
                                         fontWeight: 600,
                                       }}
                                       noMargin
                                     >
                                       {session.room}
                                     </Text>
-                                  </View>
+                                  </div>
                                 )}
-                              </View>
+                              </div>
 
                               {/* Title */}
                               <Text
                                 style={{
-                                  fontSize: 9,
+                                  fontSize: "9pt",
                                   fontWeight: "bold",
                                   lineHeight: 1.25,
                                 }}
@@ -471,9 +543,9 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                                 <Text
                                   style={{
                                     color: accent,
-                                    fontSize: 7.8,
+                                    fontSize: "7.8pt",
                                     fontWeight: 600,
-                                    marginTop: 2,
+                                    marginTop: "2pt",
                                   }}
                                   noMargin
                                 >
@@ -486,33 +558,35 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                                 <Text
                                   style={{
                                     color: theme.colors.mutedForeground,
-                                    fontSize: 7.2,
+                                    fontSize: "7.2pt",
                                     lineHeight: 1.2,
-                                    marginTop: 2,
+                                    marginTop: "2pt",
                                   }}
                                   noMargin
                                 >
                                   {session.description}
                                 </Text>
                               )}
-                            </View>
+                            </div>
                           );
                         })}
-                      </View>
+                      </div>
                     )}
-                  </View>
+                  </div>
                 );
               })}
             </Section>
 
             {/* Footer */}
-            <View style={styles.footerContainer}>
-              <View style={{ flexDirection: "column", gap: 1 }}>
+            <div style={{ display: "flex", ...styles.footerContainer }}>
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: "1pt" }}
+              >
                 {data.wifiInfo && (
                   <Text
                     style={{
                       color: theme.colors.mutedForeground,
-                      fontSize: 7.5,
+                      fontSize: "7.5pt",
                       fontWeight: 600,
                     }}
                     noMargin
@@ -524,32 +598,38 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
                   <Text
                     style={{
                       color: theme.colors.mutedForeground,
-                      fontSize: 7.2,
+                      fontSize: "7.2pt",
                     }}
                     noMargin
                   >
                     {data.emergencyContact}
                   </Text>
                 )}
-              </View>
+              </div>
 
-              <View style={{ alignItems: "flex-end" }}>
+              <div
+                style={{
+                  alignItems: "flex-end",
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
                 <Text
                   style={{
                     color: theme.colors.mutedForeground,
-                    fontSize: 7.5,
+                    fontSize: "7.5pt",
                     fontWeight: 600,
                   }}
                   noMargin
                 >
                   Page {dayIndex + 1} of {data.days.length}
                 </Text>
-              </View>
-            </View>
-          </Page>
+              </div>
+            </div>
+          </div>
         );
       })}
-    </Document>
+    </>
   );
 };
 

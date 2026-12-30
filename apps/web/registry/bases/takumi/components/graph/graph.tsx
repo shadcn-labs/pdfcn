@@ -1,23 +1,10 @@
 import type React from "react";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
-import {
-  Circle,
-  G,
-  Line,
-  Path,
-  Rect,
-  Svg,
-  SvgText,
-} from "@/registry/bases/takumi/lib/pdf-svg";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import { createGraphStyles } from "./graph.styles";
@@ -53,9 +40,9 @@ const renderGridAndYAxis = (
     {ticks.map((tick) => {
       const ty = toY(tick);
       return (
-        <G key={`grid-${tick}`}>
+        <g key={`grid-${tick}`}>
           {showGrid && (
-            <Line
+            <line
               x1={chartX}
               y1={ty}
               x2={chartX + chartW}
@@ -65,16 +52,17 @@ const renderGridAndYAxis = (
               strokeDasharray="3 3"
             />
           )}
-          <SvgText
+          <text
             x={chartX - 4}
             y={ty + 3}
             fill={textColor}
             textAnchor="end"
-            style={{ fontSize: 7 }}
+            fontFamily="sans-serif"
+            fontSize={7}
           >
             {fmtNum(tick)}
-          </SvgText>
-        </G>
+          </text>
+        </g>
       );
     })}
   </>
@@ -114,7 +102,7 @@ const renderBarChart = (
         textColor
       )}
 
-      <Line
+      <line
         x1={chartX}
         y1={zeroY}
         x2={chartX + chartW}
@@ -127,7 +115,7 @@ const renderBarChart = (
         const groupLeft = chartX + ci * groupW + groupW * (groupGap / 2);
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-          <G key={`group-${ci}`}>
+          <g key={`group-${ci}`}>
             {series.map((s, si) => {
               const val = s.data[ci]?.value ?? 0;
               const color =
@@ -138,8 +126,8 @@ const renderBarChart = (
               const by = Math.min(zeroY, valueY);
               return (
                 // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-                <G key={`bar-${ci}-${si}`}>
-                  <Rect
+                <g key={`bar-${ci}-${si}`}>
+                  <rect
                     x={bx}
                     y={by}
                     width={barW - 1}
@@ -147,29 +135,31 @@ const renderBarChart = (
                     fill={color}
                   />
                   {showValues && barH > 10 && (
-                    <SvgText
+                    <text
                       x={bx + barW / 2 - 0.5}
                       y={val < 0 ? valueY + 7 : valueY - 2}
                       fill={axisColor}
                       textAnchor="middle"
-                      style={{ fontSize: 6 }}
+                      fontFamily="sans-serif"
+                      fontSize={6}
                     >
                       {fmtNum(val)}
-                    </SvgText>
+                    </text>
                   )}
-                </G>
+                </g>
               );
             })}
-            <SvgText
+            <text
               x={groupLeft + (nSeries * barW) / 2}
               y={chartY + chartH + 10}
               fill={textColor}
               textAnchor="middle"
-              style={{ fontSize: 7 }}
+              fontFamily="sans-serif"
+              fontSize={7}
             >
               {truncate(label, 10)}
-            </SvgText>
-          </G>
+            </text>
+          </g>
         );
       })}
     </>
@@ -205,17 +195,18 @@ const renderHorizontalBarChart = (
         const valueX = toX(val);
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-          <G key={`hbar-${ci}`}>
-            <SvgText
+          <g key={`hbar-${ci}`}>
+            <text
               x={chartX + labelW - 4}
               y={rowY + rowH / 2 + 3}
               fill={textColor}
               textAnchor="end"
-              style={{ fontSize: 7 }}
+              fontFamily="sans-serif"
+              fontSize={7}
             >
               {truncate(label, 14)}
-            </SvgText>
-            <Rect
+            </text>
+            <rect
               x={Math.min(zeroX, valueX)}
               y={rowY + (rowH - barH) / 2}
               width={Math.max(Math.abs(valueX - zeroX), 1)}
@@ -223,20 +214,21 @@ const renderHorizontalBarChart = (
               fill={color}
             />
             {showValues && (
-              <SvgText
+              <text
                 x={Math.max(zeroX, valueX) + 3}
                 y={rowY + rowH / 2 + 3}
                 fill={axisColor}
                 textAnchor="start"
-                style={{ fontSize: 6 }}
+                fontFamily="sans-serif"
+                fontSize={6}
               >
                 {fmtNum(val)}
-              </SvgText>
+              </text>
             )}
-          </G>
+          </g>
         );
       })}
-      <Line
+      <line
         x1={zeroX}
         y1={chartY}
         x2={zeroX}
@@ -283,7 +275,7 @@ const renderLineAreaChart = (
         textColor
       )}
 
-      <Line
+      <line
         x1={chartX}
         y1={baseY}
         x2={chartX + chartW}
@@ -309,15 +301,15 @@ const renderLineAreaChart = (
 
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-          <G key={`series-${si}`}>
+          <g key={`series-${si}`}>
             {isArea && areaPath && (
-              <Path d={areaPath} fill={color} fillOpacity={0.2} stroke="none" />
+              <path d={areaPath} fill={color} fillOpacity={0.2} stroke="none" />
             )}
-            <Path d={lineDStr} stroke={color} strokeWidth={2} fill="none" />
+            <path d={lineDStr} stroke={color} strokeWidth={2} fill="none" />
             {showDots &&
               points.map((p, pi) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-                <Circle
+                <circle
                   key={`dot-${pi}`}
                   cx={p.x}
                   cy={p.y}
@@ -327,33 +319,35 @@ const renderLineAreaChart = (
               ))}
             {showValues &&
               points.map((p, pi) => (
-                <SvgText
+                <text
                   // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
                   key={`val-${pi}`}
                   x={p.x}
                   y={p.y - 5}
                   fill={color}
                   textAnchor="middle"
-                  style={{ fontSize: 6 }}
+                  fontFamily="sans-serif"
+                  fontSize={6}
                 >
                   {fmtNum(s.data[pi].value)}
-                </SvgText>
+                </text>
               ))}
-          </G>
+          </g>
         );
       })}
 
       {xLabels.map((label, i) => (
-        <SvgText
+        <text
           key={`xlabel-${label}`}
           x={xFor(i)}
           y={chartY + chartH + 10}
           fill={textColor}
           textAnchor="middle"
-          style={{ fontSize: 7 }}
+          fontFamily="sans-serif"
+          fontSize={7}
         >
           {truncate(label, 8)}
-        </SvgText>
+        </text>
       ))}
     </>
   );
@@ -401,36 +395,39 @@ const renderPieDonutChart = (
 
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
-          <G key={`slice-${i}`}>
-            <Path d={path} fill={color} stroke="white" strokeWidth={1} />
+          <g key={`slice-${i}`}>
+            <path d={path} fill={color} stroke="white" strokeWidth={1} />
             {/* Show label only if slice is large enough to label */}
             {sweep > 15 && (
-              <SvgText
+              <text
                 x={lp.x}
                 y={lp.y + 3}
                 fill={textColor}
                 textAnchor={anchor}
-                style={{ fontSize: 7 }}
+                fontFamily="sans-serif"
+                fontSize={7}
               >
                 {truncate(d.label, 10)}
-              </SvgText>
+              </text>
             )}
-          </G>
+          </g>
         );
       })}
 
       {isDonut && centerLabel && (
         <>
-          <Circle cx={cx} cy={cy} r={innerR} fill="white" />
-          <SvgText
+          <circle cx={cx} cy={cy} r={innerR} fill="white" />
+          <text
             x={cx}
             y={cy + 4}
             fill={theme.colors.foreground}
             textAnchor="middle"
-            style={{ fontSize: 9, fontWeight: "bold" }}
+            fontFamily="sans-serif"
+            fontSize={9}
+            fontWeight="bold"
           >
             {centerLabel}
-          </SvgText>
+          </text>
         </>
       )}
     </>
@@ -452,22 +449,22 @@ const Legend = ({
     position === "right" ? styles.legendColumn : styles.legendRow;
 
   return (
-    <View style={containerStyle}>
+    <div style={containerStyle}>
       {series.map((s, i) => (
-        <View key={s.name} style={styles.legendItem}>
-          <Svg width={10} height={10}>
-            <Rect
+        <div key={s.name} style={styles.legendItem}>
+          <svg style={{ height: "10pt", width: "10pt" }} viewBox="0 0 10 10">
+            <rect
               x={0}
               y={2}
               width={8}
               height={8}
               fill={s.color ?? palette[i % palette.length]}
             />
-          </Svg>
-          <PDFText style={styles.legendText}>{s.name}</PDFText>
-        </View>
+          </svg>
+          <span style={styles.legendText}>{s.name}</span>
+        </div>
       ))}
-    </View>
+    </div>
   );
 };
 
@@ -554,26 +551,28 @@ const renderAxisLabels = (
 ) => (
   <>
     {!isPieOrDonut && xLabel && (
-      <SvgText
+      <text
         x={chartX + chartW / 2}
         y={height - 2}
         fill={mutedForeground}
         textAnchor="middle"
-        style={{ fontSize: 8 }}
+        fontFamily="sans-serif"
+        fontSize={8}
       >
         {xLabel}
-      </SvgText>
+      </text>
     )}
     {!isPieOrDonut && yLabel && (
-      <SvgText
+      <text
         x={2}
         y={10}
         fill={mutedForeground}
         textAnchor="start"
-        style={{ fontSize: 8 }}
+        fontFamily="sans-serif"
+        fontSize={8}
       >
         {yLabel}
-      </SvgText>
+      </text>
     )}
   </>
 );
@@ -595,13 +594,15 @@ const renderTextFallback = (
     let currentAngle = 0;
 
     return (
-      <View
+      <div
         style={{
-          height: layout.svgH,
+          display: "flex",
+          flexDirection: "column",
+          height: `${layout.svgH}pt`,
           left: 0,
           position: "absolute",
           top: 0,
-          width: layout.svgW,
+          width: `${layout.svgW}pt`,
         }}
       >
         {data.map((point, index) => {
@@ -614,24 +615,24 @@ const renderTextFallback = (
           const labelPoint = polarToCartesian(cx, cy, labelRadius, midAngle);
           const onRight = labelPoint.x > cx;
           return (
-            <PDFText
+            <span
               key={`fallback-pie-${point.label}-${index}`}
               style={{
                 color: textColor,
-                fontSize: 7,
-                left: onRight ? labelPoint.x : labelPoint.x - 60,
+                fontSize: "7pt",
+                left: `${onRight ? labelPoint.x : labelPoint.x - 60}pt`,
                 lineHeight: 1,
                 position: "absolute",
                 textAlign: onRight ? "left" : "right",
-                top: labelPoint.y - 4,
-                width: 60,
+                top: `${labelPoint.y - 4}pt`,
+                width: "60pt",
               }}
             >
               {truncate(point.label, 10)}
-            </PDFText>
+            </span>
           );
         })}
-      </View>
+      </div>
     );
   }
 
@@ -652,7 +653,7 @@ const renderTextFallback = (
     chartY + chartH - ((value - yMin) / range) * chartH;
   const labelStyle = {
     color: textColor,
-    fontSize: 7,
+    fontSize: "7pt",
     lineHeight: 1,
     position: "absolute" as const,
   };
@@ -667,48 +668,53 @@ const renderTextFallback = (
     );
 
     return (
-      <View
+      <div
         style={{
-          height: svgH,
+          display: "flex",
+          flexDirection: "column",
+          height: `${svgH}pt`,
           left: 0,
           position: "absolute",
           top: 0,
-          width: svgW,
+          width: `${svgW}pt`,
         }}
       >
         {xLabels.map((label, index) => {
           const value = series[0]?.data[index]?.value ?? 0;
           return (
-            <View key={`fallback-horizontal-${label}`}>
-              <PDFText
+            <div
+              style={{ display: "flex", flexDirection: "column" }}
+              key={`fallback-horizontal-${label}`}
+            >
+              <span
                 style={{
                   ...labelStyle,
-                  left: chartX,
+                  left: `${chartX}pt`,
                   textAlign: "right",
-                  top: chartY + index * rowHeight + rowHeight / 2 - 4,
-                  width: labelWidth - 4,
+                  top: `${chartY + index * rowHeight + rowHeight / 2 - 4}pt`,
+                  width: `${labelWidth - 4}pt`,
                 }}
               >
                 {truncate(label, 14)}
-              </PDFText>
+              </span>
               {showValues ? (
-                <PDFText
+                <span
                   style={{
                     ...labelStyle,
                     color: textColor,
-                    fontSize: 6,
-                    left: Math.max(toX(0), toX(value)) + 3,
-                    top: chartY + index * rowHeight + rowHeight / 2 - 4,
-                    width: 28,
+                    fontSize: "6pt",
+                    left: `${Math.max(toX(0), toX(value)) + 3}pt`,
+                    top: `${chartY + index * rowHeight + rowHeight / 2 - 4}pt`,
+                    width: "28pt",
                   }}
                 >
                   {fmtNum(value)}
-                </PDFText>
+                </span>
               ) : null}
-            </View>
+            </div>
           );
         })}
-      </View>
+      </div>
     );
   }
 
@@ -722,43 +728,45 @@ const renderTextFallback = (
   );
 
   return (
-    <View
+    <div
       style={{
-        height: svgH,
+        display: "flex",
+        flexDirection: "column",
+        height: `${svgH}pt`,
         left: 0,
         position: "absolute",
         top: 0,
-        width: svgW,
+        width: `${svgW}pt`,
       }}
     >
       {yTicks.map((tick) => (
-        <PDFText
+        <span
           key={`fallback-y-${tick}`}
           style={{
             ...labelStyle,
             left: 0,
             textAlign: "right",
-            top: toY(tick) - 4,
-            width: chartX - 4,
+            top: `${toY(tick) - 4}pt`,
+            width: `${chartX - 4}pt`,
           }}
         >
           {fmtNum(tick)}
-        </PDFText>
+        </span>
       ))}
       {(variant === "line" || variant === "area") &&
         xLabels.map((label, index) => (
-          <PDFText
+          <span
             key={`fallback-x-${label}`}
             style={{
               ...labelStyle,
-              left: pointX(index) - 12,
+              left: `${pointX(index) - 12}pt`,
               textAlign: "center",
-              top: chartY + chartH + 3,
-              width: 24,
+              top: `${chartY + chartH + 3}pt`,
+              width: "24pt",
             }}
           >
             {truncate(label, 8)}
-          </PDFText>
+          </span>
         ))}
       {variant === "bar" &&
         showValues &&
@@ -771,23 +779,23 @@ const renderTextFallback = (
               barGap +
               seriesIndex * (barWidth + barGap);
             return (
-              <PDFText
+              <span
                 key={`fallback-bar-${label}-${item.name}-${seriesIndex}`}
                 style={{
                   ...labelStyle,
-                  fontSize: 6,
-                  left,
+                  fontSize: "6pt",
+                  left: `${left}pt`,
                   textAlign: "center",
-                  top: value < 0 ? toY(value) + 2 : toY(value) - 8,
-                  width: barWidth,
+                  top: `${value < 0 ? toY(value) + 2 : toY(value) - 8}pt`,
+                  width: `${barWidth}pt`,
                 }}
               >
                 {fmtNum(value)}
-              </PDFText>
+              </span>
             );
           })
         )}
-    </View>
+    </div>
   );
 };
 
@@ -808,20 +816,37 @@ const renderGraphContent = (
   styles: ReturnType<typeof createGraphStyles>
 ) => (
   <>
-    {title && <PDFText style={styles.title}>{title}</PDFText>}
-    {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    <View style={legend === "right" ? styles.chartWithRightLegend : undefined}>
-      <View style={{ height, position: "relative", width }}>
-        <Svg width={width} height={height}>
+    {title && <span style={styles.title}>{title}</span>}
+    {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...(legend === "right" ? styles.chartWithRightLegend : undefined),
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          height: `${height}pt`,
+          position: "relative",
+          width: `${width}pt`,
+        }}
+      >
+        <svg
+          style={{ height: `${height}pt`, width: `${width}pt` }}
+          viewBox={`0 0 ${width} ${height}`}
+        >
           {chartContent}
           {axisLabels}
-        </Svg>
+        </svg>
         {textFallback}
-      </View>
+      </div>
       {showLegend &&
         legend === "right" &&
         Legend({ palette, position: "right", series, styles })}
-    </View>
+    </div>
     {chartLabels}
     {showLegend &&
       legend === "bottom" &&
@@ -840,29 +865,37 @@ const renderBarLabels = (
   }
 
   return (
-    <View
+    <div
       style={{
         display: "flex",
         flexDirection: "row",
-        marginLeft: chartX,
-        width: chartW,
+        marginLeft: `${chartX}pt`,
+        width: `${chartW}pt`,
       }}
     >
       {(series[0]?.data ?? []).map((point) => (
-        <View key={point.label} style={{ alignItems: "center", flex: 1 }}>
-          <PDFText style={{ fontSize: 7 }}>{truncate(point.label, 10)}</PDFText>
-        </View>
+        <div
+          key={point.label}
+          style={{
+            alignItems: "center",
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+          }}
+        >
+          <span style={{ fontSize: "7pt" }}>{truncate(point.label, 10)}</span>
+        </div>
       ))}
-    </View>
+    </div>
   );
 };
 
 /**
  * PdfGraph — renders bar, horizontal-bar, line, area, pie, and donut charts
- * natively inside react-pdf documents using SVG primitives.
+ * natively inside Takumi documents.
  *
  * No external chart libraries are required or used — all rendering is done via
- * react-pdf's built-in SVG support (`<Svg>`, `<Rect>`, `<Path>`, `<Line>`, etc.).
+ * native SVG elements (`<svg>`, `<rect>`, `<path>`, `<line>`, etc.).
  *
  * @example Bar chart
  * ```tsx
@@ -893,7 +926,7 @@ const renderBarLabels = (
  * **Limitations (by design):**
  * - No interactivity (PDFs are static)
  * - No animations
- * - SVG Text inside charts uses SVG font attributes (not react-pdf StyleSheet fonts)
+ * - SVG Text inside charts uses SVG font attributes (not theme styles)
  * - For print PDFs use SVG-friendly fonts registered with Font.register()
  */
 export const PdfGraph = ({
@@ -951,13 +984,19 @@ export const PdfGraph = ({
   const showLegend = legend !== "none" && !isPieOrDonut;
   const chartLabels = renderBarLabels(variant, series, chartX, chartW);
 
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(style);
   }
 
   const content = (
-    <View style={containerStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       {renderGraphContent(
         title,
         subtitle,
@@ -988,13 +1027,19 @@ export const PdfGraph = ({
         palette,
         styles
       )}
-    </View>
+    </div>
   );
 
   return noWrap ? (
-    <View style={[{ breakInside: "avoid" as const }].filter(Boolean)}>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       {content}
-    </View>
+    </div>
   ) : (
     content
   );

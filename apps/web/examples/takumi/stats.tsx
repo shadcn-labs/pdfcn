@@ -1,13 +1,8 @@
 import { Stats } from "@/registry/bases/takumi/components/stats/stats";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Stats
       items={[
         { label: "Revenue", note: "+18% vs Q2", value: "$1.2M" },
@@ -37,17 +32,15 @@ const DemoBody = () => (
         { label: "NPS", note: "+6 pts", value: "62" },
       ]}
     />
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

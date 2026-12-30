@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import { PdfQRCode } from "@/registry/bases/takumi/components/qrcode/qrcode";
 import { Text } from "@/registry/bases/takumi/components/text/text";
@@ -5,12 +7,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -108,32 +104,32 @@ const EventTicketContent = ({ data }: { data: EventTicketData }) => {
   );
   const onAccent = inkOnAccent(accent, paper, ink);
 
-  const styles = StyleSheet.create({
+  const styles = {
     admit: {
       color: onAccent,
-      fontSize: 7,
+      fontSize: "7pt",
       fontWeight: "bold",
-      letterSpacing: 2,
+      letterSpacing: "2pt",
       textTransform: "uppercase",
     },
     body: {
       flex: 1,
       justifyContent: "space-between",
-      paddingBottom: 16,
-      paddingLeft: 20,
-      paddingRight: 18,
-      paddingTop: 18,
+      paddingBottom: "16pt",
+      paddingLeft: "20pt",
+      paddingRight: "18pt",
+      paddingTop: "18pt",
     },
     brand: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 8,
-      marginBottom: 14,
+      gap: "8pt",
+      marginBottom: "14pt",
     },
     fact: {
       flexShrink: 1,
       minWidth: 0,
-      paddingRight: 12,
+      paddingRight: "12pt",
     },
     facts: {
       flexDirection: "row",
@@ -141,266 +137,309 @@ const EventTicketContent = ({ data }: { data: EventTicketData }) => {
     footer: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 12,
-      marginTop: 10,
+      gap: "12pt",
+      marginTop: "10pt",
     },
     label: {
       color: quiet,
-      fontSize: 7,
+      fontSize: "7pt",
       fontWeight: "bold",
-      letterSpacing: 1.2,
-      marginBottom: 3,
+      letterSpacing: "1.2pt",
+      marginBottom: "3pt",
       textTransform: "uppercase",
     },
-    logo: { borderRadius: 3, height: 14, width: 14 },
+    logo: { borderRadius: "3pt", height: "14pt", width: "14pt" },
     notch: {
       backgroundColor: paper,
-      borderRadius: NOTCH_RADIUS,
-      height: NOTCH_RADIUS * 2,
-      left: TICKET_SIZE.width - STUB_WIDTH - NOTCH_RADIUS,
+      borderRadius: `${NOTCH_RADIUS}pt`,
+      height: `${NOTCH_RADIUS * 2}pt`,
+      left: `${TICKET_SIZE.width - STUB_WIDTH - NOTCH_RADIUS}pt`,
       position: "absolute",
-      width: NOTCH_RADIUS * 2,
+      width: `${NOTCH_RADIUS * 2}pt`,
     },
     organizer: {
       color: quiet,
-      fontSize: 8,
+      fontSize: "8pt",
       fontWeight: "bold",
-      letterSpacing: 1.1,
+      letterSpacing: "1.1pt",
       textTransform: "uppercase",
     },
     page: {
       backgroundColor: paper,
       boxSizing: "border-box",
       flexDirection: "row",
-      height: TICKET_SIZE.height,
+      height: `${TICKET_SIZE.height}pt`,
       overflow: "hidden",
       position: "relative",
-      width: TICKET_SIZE.width,
+      width: `${TICKET_SIZE.width}pt`,
     },
     pill: {
       backgroundColor: accent,
-      borderRadius: 9,
+      borderRadius: "9pt",
       marginLeft: "auto",
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      paddingBottom: "3pt",
+      paddingLeft: "8pt",
+      paddingRight: "8pt",
+      paddingTop: "3pt",
     },
     pillText: {
       color: onAccent,
-      fontSize: 7,
+      fontSize: "7pt",
       fontWeight: "bold",
-      letterSpacing: 1.2,
+      letterSpacing: "1.2pt",
       textTransform: "uppercase",
     },
     qr: {
       backgroundColor: "#ffffff",
-      borderRadius: 6,
-      padding: 5,
+      borderRadius: "6pt",
+      padding: "5pt",
     },
     serial: {
       color: onAccent,
-      fontSize: 7,
+      fontSize: "7pt",
       fontWeight: "bold",
-      letterSpacing: 1.1,
+      letterSpacing: "1.1pt",
       textTransform: "uppercase",
     },
     socialItem: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 4,
+      gap: "4pt",
     },
     socialLabel: {
       color: quiet,
-      fontSize: 6.5,
+      fontSize: "6.5pt",
       fontWeight: "bold",
-      letterSpacing: 0.4,
+      letterSpacing: "0.4pt",
       textTransform: "uppercase",
     },
     socialList: {
       alignItems: "center",
       flexDirection: "row",
-      gap: 8,
+      gap: "8pt",
     },
     socialValue: {
       color: quiet,
-      fontSize: 6.5,
+      fontSize: "6.5pt",
     },
     stripe: {
       backgroundColor: accent,
-      width: STRIPE_WIDTH,
+      width: `${STRIPE_WIDTH}pt`,
     },
     stub: {
       alignItems: "center",
       backgroundColor: accent,
       borderLeftColor: paper,
       borderLeftStyle: "dashed",
-      borderLeftWidth: 1.5,
+      borderLeftWidth: "1.5pt",
       justifyContent: "space-between",
-      paddingBottom: 14,
-      paddingHorizontal: 12,
-      paddingTop: 16,
-      width: STUB_WIDTH,
+      paddingBottom: "14pt",
+      paddingLeft: "12pt",
+      paddingRight: "12pt",
+      paddingTop: "16pt",
+      width: `${STUB_WIDTH}pt`,
     },
     terms: {
       color: quiet,
       flex: 1,
-      fontSize: 6.5,
+      fontSize: "6.5pt",
       lineHeight: 1.4,
-      paddingRight: 8,
+      paddingRight: "8pt",
     },
     title: {
       color: ink,
-      fontSize: 26,
+      fontSize: "26pt",
       fontWeight: "bold",
-      letterSpacing: -0.6,
+      letterSpacing: "-0.6pt",
       lineHeight: 1.08,
-      marginBottom: 8,
+      marginBottom: "8pt",
     },
     value: {
       color: ink,
-      fontSize: 12,
+      fontSize: "12pt",
       fontWeight: "bold",
     },
     venue: {
       color: quiet,
-      fontSize: 10,
+      fontSize: "10pt",
       lineHeight: 1.4,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`${data.eventName} ${data.ticketNumber}`}>
-      <Page size={TICKET_SIZE} style={styles.page}>
-        <View style={styles.stripe} />
+    <div style={{ display: "flex", ...styles.page }}>
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.stripe }}
+      />
 
-        <View style={styles.body}>
-          <View>
-            <View style={styles.brand}>
-              {data.logoUrl && (
-                <PdfImage
-                  fit="contain"
-                  src={data.logoUrl}
-                  style={styles.logo}
-                />
-              )}
-              <Text noMargin style={styles.organizer}>
-                {data.organizer ?? "Event ticket"}
+      <div style={{ display: "flex", flexDirection: "column", ...styles.body }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", ...styles.brand }}>
+            {data.logoUrl && (
+              <PdfImage fit="contain" src={data.logoUrl} style={styles.logo} />
+            )}
+            <Text noMargin style={styles.organizer}>
+              {data.organizer ?? "Event ticket"}
+            </Text>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.pill,
+              }}
+            >
+              <Text noMargin style={styles.pillText}>
+                {data.ticketType}
               </Text>
-              <View style={styles.pill}>
-                <Text noMargin style={styles.pillText}>
-                  {data.ticketType}
-                </Text>
-              </View>
-            </View>
-            <Text noMargin style={styles.title}>
-              {data.eventName}
-            </Text>
-            <Text noMargin style={styles.venue}>
-              {data.venue}
-            </Text>
-            <Text noMargin style={styles.venue}>
-              {data.address}
-            </Text>
-          </View>
+            </div>
+          </div>
+          <Text noMargin style={styles.title}>
+            {data.eventName}
+          </Text>
+          <Text noMargin style={styles.venue}>
+            {data.venue}
+          </Text>
+          <Text noMargin style={styles.venue}>
+            {data.address}
+          </Text>
+        </div>
 
-          <View>
-            <View style={styles.facts}>
-              <View style={styles.fact}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", ...styles.facts }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.fact,
+              }}
+            >
+              <Text noMargin style={styles.label}>
+                Date
+              </Text>
+              <Text noMargin style={styles.value}>
+                {data.eventDate}
+              </Text>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.fact,
+              }}
+            >
+              <Text noMargin style={styles.label}>
+                Time
+              </Text>
+              <Text noMargin style={styles.value}>
+                {data.eventTime}
+              </Text>
+            </div>
+            {data.doorsOpen && (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  ...styles.fact,
+                }}
+              >
                 <Text noMargin style={styles.label}>
-                  Date
+                  Doors
                 </Text>
                 <Text noMargin style={styles.value}>
-                  {data.eventDate}
+                  {data.doorsOpen}
                 </Text>
-              </View>
-              <View style={styles.fact}>
+              </div>
+            )}
+            {data.seat && (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  ...styles.fact,
+                }}
+              >
                 <Text noMargin style={styles.label}>
-                  Time
+                  Seat
                 </Text>
                 <Text noMargin style={styles.value}>
-                  {data.eventTime}
+                  {`${data.seat.section}–${data.seat.row}–${data.seat.number}`}
                 </Text>
-              </View>
-              {data.doorsOpen && (
-                <View style={styles.fact}>
-                  <Text noMargin style={styles.label}>
-                    Doors
-                  </Text>
-                  <Text noMargin style={styles.value}>
-                    {data.doorsOpen}
-                  </Text>
-                </View>
-              )}
-              {data.seat && (
-                <View style={styles.fact}>
-                  <Text noMargin style={styles.label}>
-                    Seat
-                  </Text>
-                  <Text noMargin style={styles.value}>
-                    {`${data.seat.section}–${data.seat.row}–${data.seat.number}`}
-                  </Text>
-                </View>
-              )}
-            </View>
-            {(data.terms ||
-              (data.socialLinks && data.socialLinks.length > 0)) && (
-              <View style={styles.footer}>
-                {data.terms && (
-                  <Text noMargin style={styles.terms}>
-                    {data.terms}
-                  </Text>
-                )}
-                {data.socialLinks && data.socialLinks.length > 0 && (
-                  <View style={styles.socialList}>
-                    {data.socialLinks.map((link) => (
-                      <View
-                        key={`${link.platform}-${link.url}`}
-                        style={styles.socialItem}
-                      >
-                        <Text noMargin style={styles.socialLabel}>
-                          {link.platform}
-                        </Text>
-                        <Text noMargin style={styles.socialValue}>
-                          {socialHandle(link.url)}
-                        </Text>
-                      </View>
-                    ))}
-                  </View>
-                )}
-              </View>
+              </div>
             )}
-          </View>
-        </View>
+          </div>
+          {(data.terms ||
+            (data.socialLinks && data.socialLinks.length > 0)) && (
+            <div style={{ display: "flex", ...styles.footer }}>
+              {data.terms && (
+                <Text noMargin style={styles.terms}>
+                  {data.terms}
+                </Text>
+              )}
+              {data.socialLinks && data.socialLinks.length > 0 && (
+                <div style={{ display: "flex", ...styles.socialList }}>
+                  {data.socialLinks.map((link) => (
+                    <div
+                      key={`${link.platform}-${link.url}`}
+                      style={{ display: "flex", ...styles.socialItem }}
+                    >
+                      <Text noMargin style={styles.socialLabel}>
+                        {link.platform}
+                      </Text>
+                      <Text noMargin style={styles.socialValue}>
+                        {socialHandle(link.url)}
+                      </Text>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
 
-        <View style={styles.stub}>
-          <Text noMargin style={styles.admit}>
-            Admit one
-          </Text>
-          <View style={styles.qr}>
-            {data.qrCodeUrl ? (
-              <PdfImage
-                fit="contain"
-                height={68}
-                src={data.qrCodeUrl}
-                width={68}
-              />
-            ) : (
-              <PdfQRCode
-                backgroundColor="#ffffff"
-                color="#000000"
-                size={68}
-                value={data.ticketNumber}
-              />
-            )}
-          </View>
-          <Text noMargin style={styles.serial}>
-            {data.ticketNumber}
-          </Text>
-        </View>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.stub }}>
+        <Text noMargin style={styles.admit}>
+          Admit one
+        </Text>
+        <div style={{ display: "flex", flexDirection: "column", ...styles.qr }}>
+          {data.qrCodeUrl ? (
+            <PdfImage
+              fit="contain"
+              height={68}
+              src={data.qrCodeUrl}
+              width={68}
+            />
+          ) : (
+            <PdfQRCode
+              backgroundColor="#ffffff"
+              color="#000000"
+              size={68}
+              value={data.ticketNumber}
+            />
+          )}
+        </div>
+        <Text noMargin style={styles.serial}>
+          {data.ticketNumber}
+        </Text>
+      </div>
 
-        <View style={[styles.notch, { top: -NOTCH_RADIUS }]} />
-        <View style={[styles.notch, { bottom: -NOTCH_RADIUS }]} />
-      </Page>
-    </Document>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.notch,
+          top: `${-NOTCH_RADIUS}pt`,
+        }}
+      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.notch,
+          bottom: `${-NOTCH_RADIUS}pt`,
+        }}
+      />
+    </div>
   );
 };
 

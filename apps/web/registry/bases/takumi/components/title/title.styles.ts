@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -11,7 +12,7 @@ export const createTitleStyles = (t: PdfcnTheme) => {
     t.primitives;
   const c = t.colors;
 
-  return StyleSheet.create({
+  return {
     container: {
       display: "flex",
       flexDirection: "column",
@@ -19,28 +20,28 @@ export const createTitleStyles = (t: PdfcnTheme) => {
     eyebrow: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.semibold,
-      letterSpacing: letterSpacing.wider * 20,
+      letterSpacing: `${letterSpacing.wider * 20}pt`,
       lineHeight: lineHeights.normal,
-      marginBottom: spacing[2],
+      marginBottom: `${spacing[2]}pt`,
       textTransform: "uppercase",
     },
     subtitle: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: typography.base,
+      fontSize: `${typography.base}pt`,
       lineHeight: lineHeights.normal,
-      marginTop: spacing[3],
+      marginTop: `${spacing[3]}pt`,
     },
     title: {
       color: c.foreground,
       fontFamily: heading.fontFamily,
       // Hero scale: one step above the theme's h1.
-      fontSize: Math.round(heading.fontSize.h1 * 1.25),
+      fontSize: `${Math.round(heading.fontSize.h1 * 1.25)}pt`,
       fontWeight: fontWeights.bold,
-      letterSpacing: letterSpacing.tight * 20,
+      letterSpacing: `${letterSpacing.tight * 20}pt`,
       lineHeight: lineHeights.tight,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

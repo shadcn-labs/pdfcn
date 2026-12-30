@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import { PdfQRCode } from "@/registry/bases/takumi/components/qrcode/qrcode";
 import { Text } from "@/registry/bases/takumi/components/text/text";
@@ -5,12 +7,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -99,29 +95,31 @@ const ShippingLabelContent = ({ data }: { data: ShippingLabelData }) => {
     { key: "Postage", value: data.postage ?? "PAID" },
   ];
 
-  const styles = StyleSheet.create({
+  const styles = {
     addresses: { flex: 1, flexDirection: "row" },
     badgesRow: {
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 6,
-      marginTop: 8,
+      gap: "6pt",
+      marginTop: "8pt",
     },
-    barcodeArea: { alignItems: "center", marginTop: 10 },
-    carrierName: { fontSize: 16, fontWeight: "bold" },
-    fromColumn: { flex: 1, paddingLeft: 12 },
+    barcodeArea: { alignItems: "center", marginTop: "10pt" },
+    carrierName: { fontSize: "16pt", fontWeight: "bold" },
+    fromColumn: { flex: 1, paddingLeft: "12pt" },
     handlingTag: {
       alignItems: "center",
       backgroundColor: theme.colors.foreground,
       justifyContent: "center",
-      paddingHorizontal: 8,
-      paddingVertical: 4,
+      paddingBottom: "4pt",
+      paddingLeft: "8pt",
+      paddingRight: "8pt",
+      paddingTop: "4pt",
     },
     handlingTagText: {
       color: theme.colors.background,
-      fontSize: 8,
+      fontSize: "8pt",
       fontWeight: "bold",
-      letterSpacing: 1,
+      letterSpacing: "1pt",
       textTransform: "uppercase",
     },
     headerRow: {
@@ -132,171 +130,209 @@ const ShippingLabelContent = ({ data }: { data: ShippingLabelData }) => {
     label: {
       borderColor: theme.colors.foreground,
       borderStyle: "solid",
-      borderWidth: 2,
+      borderWidth: "2pt",
       flex: 1,
-      padding: 10,
+      padding: "10pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
       flexDirection: "column",
-      height: LABEL_SIZE.height,
+      height: `${LABEL_SIZE.height}pt`,
       overflow: "hidden",
-      padding: 8,
-      width: LABEL_SIZE.width,
+      padding: "8pt",
+      width: `${LABEL_SIZE.width}pt`,
     },
     rule: {
       backgroundColor: theme.colors.foreground,
-      height: 2,
-      marginVertical: 6,
+      height: "2pt",
+      marginBottom: "6pt",
+      marginTop: "6pt",
     },
     sectionLabel: {
       color: accent,
-      fontSize: 8,
+      fontSize: "8pt",
       fontWeight: "bold",
-      letterSpacing: 1,
-      marginBottom: 4,
+      letterSpacing: "1pt",
+      marginBottom: "4pt",
       textTransform: "uppercase",
     },
     serviceRight: { alignItems: "flex-end" },
     shipToColumn: {
       borderRightColor: theme.colors.foreground,
       borderRightStyle: "solid",
-      borderRightWidth: 2,
+      borderRightWidth: "2pt",
       flex: 1.4,
-      paddingRight: 12,
+      paddingRight: "12pt",
     },
     table: {
       borderColor: theme.colors.foreground,
       borderStyle: "solid",
-      borderWidth: 2,
+      borderWidth: "2pt",
     },
     tableKey: {
       color: theme.colors.mutedForeground,
-      fontSize: 8,
+      fontSize: "8pt",
       fontWeight: "bold",
-      letterSpacing: 0.5,
+      letterSpacing: "0.5pt",
       textTransform: "uppercase",
-      width: 84,
+      width: "84pt",
     },
     tableRow: {
       alignItems: "center",
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       flexDirection: "row",
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      paddingBottom: "3pt",
+      paddingLeft: "8pt",
+      paddingRight: "8pt",
+      paddingTop: "3pt",
     },
     tableRowLast: {
       alignItems: "center",
       flexDirection: "row",
-      paddingHorizontal: 8,
-      paddingVertical: 3,
+      paddingBottom: "3pt",
+      paddingLeft: "8pt",
+      paddingRight: "8pt",
+      paddingTop: "3pt",
     },
     tableValue: { flex: 1 },
     trackingText: {
       fontWeight: "bold",
-      letterSpacing: 2,
-      marginTop: 6,
+      letterSpacing: "2pt",
+      marginTop: "6pt",
       textTransform: "uppercase",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`Shipping Label ${data.trackingNumber}`}>
-      <Page size={LABEL_SIZE} style={styles.page}>
-        <View style={styles.label}>
-          <View style={styles.headerRow}>
-            <Text noMargin style={styles.carrierName}>
-              {data.carrier}
+    <div style={{ display: "flex", ...styles.page }}>
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.label }}
+      >
+        <div style={{ display: "flex", ...styles.headerRow }}>
+          <Text noMargin style={styles.carrierName}>
+            {data.carrier}
+          </Text>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.serviceRight,
+            }}
+          >
+            <Text noMargin style={styles.sectionLabel}>
+              {data.serviceLevel}
             </Text>
-            <View style={styles.serviceRight}>
-              <Text noMargin style={styles.sectionLabel}>
-                {data.serviceLevel}
-              </Text>
-            </View>
-          </View>
+          </div>
+        </div>
 
-          <View style={styles.rule} />
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.rule }}
+        />
 
-          <View style={styles.addresses}>
-            <View style={styles.shipToColumn}>
-              <Text noMargin style={styles.sectionLabel}>
-                Ship To
-              </Text>
-              <AddressLines party={data.to} />
-            </View>
-            <View style={styles.fromColumn}>
-              <Text noMargin style={styles.sectionLabel}>
-                From
-              </Text>
-              <AddressLines party={data.from} />
-            </View>
-          </View>
+        <div style={{ display: "flex", ...styles.addresses }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.shipToColumn,
+            }}
+          >
+            <Text noMargin style={styles.sectionLabel}>
+              Ship To
+            </Text>
+            <AddressLines party={data.to} />
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.fromColumn,
+            }}
+          >
+            <Text noMargin style={styles.sectionLabel}>
+              From
+            </Text>
+            <AddressLines party={data.from} />
+          </div>
+        </div>
 
-          <View style={styles.rule} />
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.rule }}
+        />
 
-          <View style={styles.table}>
-            {detailRows.map((row, index) => (
-              <View
-                key={row.key}
-                style={
-                  index === detailRows.length - 1
-                    ? styles.tableRowLast
-                    : styles.tableRow
-                }
-              >
-                <Text noMargin style={styles.tableKey}>
-                  {row.key}
-                </Text>
-                <Text noMargin style={styles.tableValue} variant="xs">
-                  {row.value}
-                </Text>
-              </View>
-            ))}
-          </View>
-
-          {data.handlingLabels && data.handlingLabels.length > 0 && (
-            <View style={styles.badgesRow}>
-              {data.handlingLabels.map((label, index) => (
-                <View key={`${label}-${index}`} style={styles.handlingTag}>
-                  <Text noMargin style={styles.handlingTagText}>
-                    {label}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          )}
-
-          <View style={styles.barcodeArea}>
-            {data.barcodeUrl ? (
-              <PdfImage
-                fit="contain"
-                height={72}
-                src={data.barcodeUrl}
-                width="100%"
-              />
-            ) : (
-              <PdfQRCode
-                backgroundColor="#ffffff"
-                color="#000000"
-                size={80}
-                value={data.trackingNumber}
-              />
-            )}
-            <Text
-              noMargin
-              style={styles.trackingText}
-              variant="xs"
-              weight="bold"
+        <div
+          style={{ display: "flex", flexDirection: "column", ...styles.table }}
+        >
+          {detailRows.map((row, index) => (
+            <div
+              key={row.key}
+              style={{
+                display: "flex",
+                ...(index === detailRows.length - 1
+                  ? styles.tableRowLast
+                  : styles.tableRow),
+              }}
             >
-              {data.trackingNumber}
-            </Text>
-          </View>
-        </View>
-      </Page>
-    </Document>
+              <Text noMargin style={styles.tableKey}>
+                {row.key}
+              </Text>
+              <Text noMargin style={styles.tableValue} variant="xs">
+                {row.value}
+              </Text>
+            </div>
+          ))}
+        </div>
+
+        {data.handlingLabels && data.handlingLabels.length > 0 && (
+          <div style={{ display: "flex", ...styles.badgesRow }}>
+            {data.handlingLabels.map((label, index) => (
+              <div
+                key={`${label}-${index}`}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  ...styles.handlingTag,
+                }}
+              >
+                <Text noMargin style={styles.handlingTagText}>
+                  {label}
+                </Text>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.barcodeArea,
+          }}
+        >
+          {data.barcodeUrl ? (
+            <PdfImage
+              fit="contain"
+              height={72}
+              src={data.barcodeUrl}
+              width="100%"
+            />
+          ) : (
+            <PdfQRCode
+              backgroundColor="#ffffff"
+              color="#000000"
+              size={80}
+              value={data.trackingNumber}
+            />
+          )}
+          <Text noMargin style={styles.trackingText} variant="xs" weight="bold">
+            {data.trackingNumber}
+          </Text>
+        </div>
+      </div>
+    </div>
   );
 };
 

@@ -1,4 +1,5 @@
-import { StyleSheet } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -23,108 +24,122 @@ export const createTableStyles = (t: PdfcnTheme) => {
   const rowDivider = {
     borderBottomColor: borderColor,
     borderBottomStyle: "solid" as const,
-    borderBottomWidth: hairline,
+    borderBottomWidth: `${hairline}pt`,
   };
 
-  return StyleSheet.create({
+  return {
     cell: {
       flex: 1,
       justifyContent: "center",
-      paddingHorizontal: cellPadH,
-      paddingVertical: cellPadV,
+      paddingBottom: `${cellPadV}pt`,
+      paddingLeft: `${cellPadH}pt`,
+      paddingRight: `${cellPadH}pt`,
+      paddingTop: `${cellPadV}pt`,
     },
 
     cellBordered: {
-      paddingHorizontal: cellPadH,
-      paddingVertical: cellPadV,
+      paddingBottom: `${cellPadV}pt`,
+      paddingLeft: `${cellPadH}pt`,
+      paddingRight: `${cellPadH}pt`,
+      paddingTop: `${cellPadV}pt`,
     },
 
     cellBorderedBorder: {
       borderRightColor: borderColor,
       borderRightStyle: "solid",
-      borderRightWidth: hairline,
+      borderRightWidth: `${hairline}pt`,
     },
 
     cellCompact: {
-      paddingHorizontal: cellPadHCompact,
-      paddingVertical: cellPadVCompact,
+      paddingBottom: `${cellPadVCompact}pt`,
+      paddingLeft: `${cellPadHCompact}pt`,
+      paddingRight: `${cellPadHCompact}pt`,
+      paddingTop: `${cellPadVCompact}pt`,
     },
 
     cellFixed: {
       flexGrow: 0,
       flexShrink: 0,
       justifyContent: "center",
-      paddingHorizontal: cellPadH,
-      paddingVertical: cellPadV,
+      paddingBottom: `${cellPadV}pt`,
+      paddingLeft: `${cellPadH}pt`,
+      paddingRight: `${cellPadH}pt`,
+      paddingTop: `${cellPadV}pt`,
     },
 
     cellGridBorder: {
       borderRightColor: borderColor,
       borderRightStyle: "solid",
-      borderRightWidth: hairline,
+      borderRightWidth: `${hairline}pt`,
     },
 
     cellMinimal: {
-      paddingHorizontal: spacing[2] - 2,
-      paddingVertical: spacing[1] + 1,
+      paddingBottom: `${spacing[1] + 1}pt`,
+      paddingLeft: `${spacing[2] - 2}pt`,
+      paddingRight: `${spacing[2] - 2}pt`,
+      paddingTop: `${spacing[1] + 1}pt`,
     },
 
     cellPrimaryHeader: {
-      paddingHorizontal: cellPadH,
-      paddingVertical: cellPadV,
+      paddingBottom: `${cellPadV}pt`,
+      paddingLeft: `${cellPadH}pt`,
+      paddingRight: `${cellPadH}pt`,
+      paddingTop: `${cellPadV}pt`,
     },
 
     cellStriped: {
-      paddingHorizontal: cellPadH,
-      paddingVertical: cellPadV,
+      paddingBottom: `${cellPadV}pt`,
+      paddingLeft: `${cellPadH}pt`,
+      paddingRight: `${cellPadH}pt`,
+      paddingTop: `${cellPadV}pt`,
     },
 
     cellText: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       lineHeight: 1.2,
     },
     cellTextCompact: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       lineHeight: 1.2,
     },
     cellTextFooter: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: 1.2,
     },
     cellTextHeaderBordered: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.bold,
       lineHeight: 1.2,
     },
     cellTextHeaderCompact: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.semibold,
-      letterSpacing: 0.6,
+      letterSpacing: "0.6pt",
       lineHeight: 1.2,
       textTransform: "uppercase",
     },
     cellTextHeaderGrid: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: 1.2,
     },
     cellTextHeaderLine: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: 1.2,
     },
@@ -132,23 +147,23 @@ export const createTableStyles = (t: PdfcnTheme) => {
     cellTextHeaderMinimal: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.medium,
       lineHeight: 1.2,
     },
     cellTextHeaderPrimaryHeader: {
       color: t.colors.primaryForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.semibold,
-      letterSpacing: 0.6,
+      letterSpacing: "0.6pt",
       lineHeight: 1.2,
       textTransform: "uppercase",
     },
     cellTextHeaderStriped: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: 1.2,
     },
@@ -161,14 +176,14 @@ export const createTableStyles = (t: PdfcnTheme) => {
     rowFooter: {
       borderTopColor: borderColor,
       borderTopStyle: "solid",
-      borderTopWidth: rule,
+      borderTopWidth: `${rule}pt`,
     },
 
     rowFooterStriped: {
       backgroundColor: t.colors.muted,
       borderTopColor: borderColor,
       borderTopStyle: "solid",
-      borderTopWidth: rule,
+      borderTopWidth: `${rule}pt`,
     },
     rowGrid: rowDivider,
 
@@ -176,31 +191,31 @@ export const createTableStyles = (t: PdfcnTheme) => {
       backgroundColor: t.colors.muted,
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: hairline,
+      borderBottomWidth: `${hairline}pt`,
     },
 
     rowHeaderCompact: {
       backgroundColor: t.colors.muted,
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
+      borderBottomWidth: `${rule}pt`,
     },
     rowHeaderGrid: {
       backgroundColor: t.colors.muted,
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
+      borderBottomWidth: `${rule}pt`,
     },
 
     rowHeaderLine: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
+      borderBottomWidth: `${rule}pt`,
     },
     rowHeaderMinimal: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
+      borderBottomWidth: `${rule}pt`,
     },
     rowHeaderPrimaryHeader: {
       backgroundColor: t.colors.primary,
@@ -209,7 +224,7 @@ export const createTableStyles = (t: PdfcnTheme) => {
       backgroundColor: t.colors.muted,
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
+      borderBottomWidth: `${rule}pt`,
     },
     rowLine: rowDivider,
 
@@ -224,56 +239,57 @@ export const createTableStyles = (t: PdfcnTheme) => {
     table: {
       display: "flex",
       flexDirection: "column",
-      marginBottom: t.spacing.componentGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
     tableBordered: {
-      borderBottomLeftRadius: borderRadius.sm,
-      borderBottomRightRadius: borderRadius.sm,
+      borderBottomLeftRadius: `${borderRadius.sm}pt`,
+      borderBottomRightRadius: `${borderRadius.sm}pt`,
       borderColor,
       borderStyle: "solid",
-      borderTopLeftRadius: borderRadius.sm,
-      borderTopRightRadius: borderRadius.sm,
-      borderWidth: rule,
+      borderTopLeftRadius: `${borderRadius.sm}pt`,
+      borderTopRightRadius: `${borderRadius.sm}pt`,
+      borderWidth: `${rule}pt`,
       overflow: "hidden" as const,
     },
     tableCompact: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: hairline,
+      borderBottomWidth: `${hairline}pt`,
     },
     tableGrid: {
-      borderBottomLeftRadius: borderRadius.md,
-      borderBottomRightRadius: borderRadius.md,
+      borderBottomLeftRadius: `${borderRadius.md}pt`,
+      borderBottomRightRadius: `${borderRadius.md}pt`,
       borderColor,
       borderStyle: "solid",
-      borderTopLeftRadius: borderRadius.md,
-      borderTopRightRadius: borderRadius.md,
-      borderWidth: thick,
+      borderTopLeftRadius: `${borderRadius.md}pt`,
+      borderTopRightRadius: `${borderRadius.md}pt`,
+      borderWidth: `${thick}pt`,
       overflow: "hidden" as const,
     },
     tableLine: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: hairline,
+      borderBottomWidth: `${hairline}pt`,
     },
     tableMinimal: {
-      paddingVertical: spacing[2],
+      paddingBottom: `${spacing[2]}pt`,
+      paddingTop: `${spacing[2]}pt`,
     },
 
     tablePrimaryHeader: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: hairline,
+      borderBottomWidth: `${hairline}pt`,
     },
 
     tableStriped: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: hairline,
+      borderBottomWidth: `${hairline}pt`,
       borderTopColor: borderColor,
       borderTopStyle: "solid",
-      borderTopWidth: hairline,
+      borderTopWidth: `${hairline}pt`,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };

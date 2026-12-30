@@ -2,7 +2,8 @@ import type { RenderOptions as BloodpdfRenderOptions } from "bloodpdf";
 import type { RenderOptions } from "takumi-pdf";
 
 import { getPreviewFontUrls } from "@/lib/theme-builder/preview-fonts";
-import { pointToCssPixel } from "@/registry/bases/takumi/lib/pdf-primitives";
+
+const pointToCssPixel = (points: number) => (points * 96) / 72;
 
 const DEFAULT_MARGIN = 40;
 

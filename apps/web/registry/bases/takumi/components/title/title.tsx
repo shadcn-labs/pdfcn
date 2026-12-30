@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createTitleStyles } from "./title.styles";
@@ -26,33 +23,41 @@ export const Title = ({
 }: TitleProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTitleStyles(theme), [theme]);
-  const alignment: Style = { textAlign: align };
+  const alignment: CSSProperties = { textAlign: align };
 
-  const containerStyles: Style[] = [
+  const containerStyles: CSSProperties[] = [
     styles.container,
-    { marginBottom: marginBottom ?? theme.spacing.sectionGap },
+    { marginBottom: `${marginBottom ?? theme.spacing.sectionGap}pt` },
   ];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
-  const eyebrowStyles: Style[] = [styles.eyebrow, alignment];
+  const eyebrowStyles: CSSProperties[] = [styles.eyebrow, alignment];
   if (accentColor) {
     eyebrowStyles.push({ color: resolveColor(accentColor, theme.colors) });
   }
 
-  const titleStyles: Style[] = [styles.title, alignment];
+  const titleStyles: CSSProperties[] = [styles.title, alignment];
   if (color) {
     titleStyles.push({ color: resolveColor(color, theme.colors) });
   }
 
   return (
-    <View style={containerStyles}>
-      {eyebrow && <PDFText style={eyebrowStyles}>{eyebrow}</PDFText>}
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && (
-        <PDFText style={[styles.subtitle, alignment]}>{subtitle}</PDFText>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      {eyebrow && (
+        <span style={Object.assign({}, ...eyebrowStyles)}>{eyebrow}</span>
       )}
-    </View>
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && (
+        <span style={{ ...styles.subtitle, ...alignment }}>{subtitle}</span>
+      )}
+    </div>
   );
 };

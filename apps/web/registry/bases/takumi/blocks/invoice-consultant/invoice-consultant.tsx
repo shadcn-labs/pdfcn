@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { KeyValue } from "@/registry/bases/takumi/components/key-value/key-value";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { Section } from "@/registry/bases/takumi/components/section/section";
@@ -13,12 +15,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceConsultantData } from "./invoice-consultant.types";
@@ -69,15 +65,16 @@ const InvoiceConsultantContent = ({
 }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     calloutNote: {
       backgroundColor: theme.colors.muted,
       borderLeftColor: theme.colors.info,
       borderLeftStyle: "solid",
-      borderLeftWidth: 3,
-      marginTop: 16,
-      paddingLeft: 12,
-      paddingVertical: 8,
+      borderLeftWidth: "3pt",
+      marginTop: "16pt",
+      paddingBottom: "8pt",
+      paddingLeft: "12pt",
+      paddingTop: "8pt",
     },
     companyInfo: {
       flex: 1,
@@ -86,23 +83,25 @@ const InvoiceConsultantContent = ({
       alignItems: "flex-start",
       borderBottomColor: theme.colors.primary,
       borderBottomStyle: "solid",
-      borderBottomWidth: 2,
+      borderBottomWidth: "2pt",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: theme.spacing.sectionGap,
-      paddingBottom: theme.spacing.componentGap,
+      marginBottom: `${theme.spacing.sectionGap}pt`,
+      paddingBottom: `${theme.spacing.componentGap}pt`,
     },
     hoursBadge: {
       alignSelf: "flex-start",
       backgroundColor: theme.colors.primary,
-      borderRadius: theme.primitives.borderRadius.sm,
+      borderRadius: `${theme.primitives.borderRadius.sm}pt`,
       color: theme.colors.primaryForeground,
-      paddingHorizontal: 12,
-      paddingVertical: 8,
+      paddingBottom: "8pt",
+      paddingLeft: "12pt",
+      paddingRight: "12pt",
+      paddingTop: "8pt",
     },
     hoursBox: {
       flex: 1,
-      paddingRight: 24,
+      paddingRight: "24pt",
     },
     invoiceInfo: {
       alignItems: "flex-end",
@@ -110,15 +109,15 @@ const InvoiceConsultantContent = ({
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     partiesRow: {
       flexDirection: "row",
-      gap: 40,
-      marginBottom: theme.spacing.sectionGap,
+      gap: "40pt",
+      marginBottom: `${theme.spacing.sectionGap}pt`,
     },
     partyColumn: {
       flex: 1,
@@ -126,196 +125,243 @@ const InvoiceConsultantContent = ({
     partyLabel: {
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       color: theme.colors.primary,
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      letterSpacing: 0.6,
-      marginBottom: 6,
-      paddingBottom: 4,
+      letterSpacing: "0.6pt",
+      marginBottom: "6pt",
+      paddingBottom: "4pt",
       textTransform: "uppercase",
     },
     projectRef: {
       alignItems: "center",
       backgroundColor: theme.colors.muted,
-      borderRadius: theme.primitives.borderRadius.sm,
+      borderRadius: `${theme.primitives.borderRadius.sm}pt`,
       flexDirection: "row",
-      gap: 8,
-      marginBottom: theme.spacing.sectionGap,
-      paddingHorizontal: 10,
-      paddingVertical: 6,
+      gap: "8pt",
+      marginBottom: `${theme.spacing.sectionGap}pt`,
+      paddingBottom: "6pt",
+      paddingLeft: "10pt",
+      paddingRight: "10pt",
+      paddingTop: "6pt",
     },
     summaryRow: {
       flexDirection: "row",
-      marginTop: 20,
+      marginTop: "20pt",
     },
     totalsBox: {
-      width: 250,
+      width: "250pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`Invoice ${data.invoiceNumber}`}>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.headerRow}>
-          <View style={styles.companyInfo}>
-            <Text variant="xl" weight="bold" noMargin>
-              {data.companyName}
-            </Text>
-            <Text variant="sm" color="mutedForeground" noMargin>
-              {data.subtitle}
-            </Text>
-            <Text variant="xs" color="mutedForeground" noMargin>
-              {data.companyAddress}
-            </Text>
-          </View>
-          <View style={styles.invoiceInfo}>
-            <Text
-              variant="xs"
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Invoice
-            </Text>
-            <Text variant="lg" weight="bold" noMargin>
-              {data.invoiceNumber}
-            </Text>
-            <Text variant="xs" color="mutedForeground" noMargin>
-              {data.invoiceDate}
-            </Text>
-            <Text variant="xs" color="mutedForeground" noMargin>
-              Due: {data.dueDate}
-            </Text>
-          </View>
-        </View>
-        {data.projectRef && (
-          <View style={styles.projectRef}>
-            <Text
-              variant="xs"
-              weight="semibold"
-              color="mutedForeground"
-              noMargin
-            >
-              Project Reference:
-            </Text>
-            <Text variant="xs" weight="bold" noMargin>
-              {data.projectRef}
-            </Text>
-          </View>
-        )}
-        <View style={styles.partiesRow}>
-          <View style={styles.partyColumn}>
-            <Text style={styles.partyLabel} noMargin>
-              From (Consultant)
-            </Text>
-            <Text variant="sm" weight="semibold" noMargin>
-              {data.consultant.name}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.consultant.title}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.consultant.email}
-            </Text>
-          </View>
-          <View style={styles.partyColumn}>
-            <Text style={styles.partyLabel} noMargin>
-              Bill To (Client)
-            </Text>
-            <Text variant="sm" weight="semibold" noMargin>
-              {data.client.name}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.client.company}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.client.address}
-            </Text>
-            <Text variant="xs" noMargin color="mutedForeground">
-              {data.client.email}
-            </Text>
-          </View>
-        </View>
-        <Table variant="line">
-          <TableHeader>
-            <TableRow header>
-              <TableCell>Service Description</TableCell>
-              <TableCell align="center">Hours</TableCell>
-              <TableCell align="right">Rate ($/hr)</TableCell>
-              <TableCell align="right">Amount</TableCell>
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <div style={{ display: "flex", ...styles.headerRow }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.companyInfo,
+          }}
+        >
+          <Text variant="xl" weight="bold" noMargin>
+            {data.companyName}
+          </Text>
+          <Text variant="sm" color="mutedForeground" noMargin>
+            {data.subtitle}
+          </Text>
+          <Text variant="xs" color="mutedForeground" noMargin>
+            {data.companyAddress}
+          </Text>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.invoiceInfo,
+          }}
+        >
+          <Text
+            variant="xs"
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Invoice
+          </Text>
+          <Text variant="lg" weight="bold" noMargin>
+            {data.invoiceNumber}
+          </Text>
+          <Text variant="xs" color="mutedForeground" noMargin>
+            {data.invoiceDate}
+          </Text>
+          <Text variant="xs" color="mutedForeground" noMargin>
+            Due: {data.dueDate}
+          </Text>
+        </div>
+      </div>
+      {data.projectRef && (
+        <div style={{ display: "flex", ...styles.projectRef }}>
+          <Text variant="xs" weight="semibold" color="mutedForeground" noMargin>
+            Project Reference:
+          </Text>
+          <Text variant="xs" weight="bold" noMargin>
+            {data.projectRef}
+          </Text>
+        </div>
+      )}
+      <div style={{ display: "flex", ...styles.partiesRow }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.partyColumn,
+          }}
+        >
+          <Text style={styles.partyLabel} noMargin>
+            From (Consultant)
+          </Text>
+          <Text variant="sm" weight="semibold" noMargin>
+            {data.consultant.name}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.consultant.title}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.consultant.email}
+          </Text>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.partyColumn,
+          }}
+        >
+          <Text style={styles.partyLabel} noMargin>
+            Bill To (Client)
+          </Text>
+          <Text variant="sm" weight="semibold" noMargin>
+            {data.client.name}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.client.company}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.client.address}
+          </Text>
+          <Text variant="xs" noMargin color="mutedForeground">
+            {data.client.email}
+          </Text>
+        </div>
+      </div>
+      <Table variant="line">
+        <TableHeader>
+          <TableRow header>
+            <TableCell>Service Description</TableCell>
+            <TableCell align="center">Hours</TableCell>
+            <TableCell align="right">Rate ($/hr)</TableCell>
+            <TableCell align="right">Amount</TableCell>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.services.map((service, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static PDF list, no reordering
+            <TableRow key={index}>
+              <TableCell>{service.description}</TableCell>
+              <TableCell align="center">{`${service.hours}`}</TableCell>
+              <TableCell align="right">{`$${service.rate}`}</TableCell>
+              <TableCell align="right">{`$${(service.hours * service.rate).toLocaleString()}`}</TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data.services.map((service, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: static PDF list, no reordering
-              <TableRow key={index}>
-                <TableCell>{service.description}</TableCell>
-                <TableCell align="center">{`${service.hours}`}</TableCell>
-                <TableCell align="right">{`$${service.rate}`}</TableCell>
-                <TableCell align="right">{`$${(service.hours * service.rate).toLocaleString()}`}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <Section noWrap style={styles.summaryRow}>
-          <View style={styles.hoursBox}>
-            <View style={styles.hoursBadge}>
-              <Text
-                style={{
-                  color: theme.colors.primaryForeground,
-                  fontSize: 9,
+          ))}
+        </TableBody>
+      </Table>
+      <Section noWrap style={styles.summaryRow}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.hoursBox,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.hoursBadge,
+            }}
+          >
+            <Text
+              style={{
+                color: theme.colors.primaryForeground,
+                fontSize: "9pt",
+                fontWeight: "bold",
+              }}
+              noMargin
+            >
+              Total Hours: {data.summary.totalHours}
+            </Text>
+          </div>
+          <Text
+            variant="xs"
+            color="mutedForeground"
+            style={{ marginTop: "8pt" }}
+          >
+            Payment: {data.paymentTerms.method}
+          </Text>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.totalsBox,
+          }}
+        >
+          <KeyValue
+            size="sm"
+            dividerThickness={1}
+            items={[
+              {
+                key: "Subtotal",
+                value: `$${data.summary.subtotal.toLocaleString()}`,
+              },
+              { key: "Tax (5%)", value: `$${data.summary.tax.toFixed(2)}` },
+              {
+                key: "Amount Due",
+                keyStyle: { fontSize: "13pt", fontWeight: "bold" },
+                value: `$${data.summary.total.toFixed(2)}`,
+                valueStyle: {
+                  color: theme.colors.primary,
+                  fontSize: "14pt",
                   fontWeight: "bold",
-                }}
-                noMargin
-              >
-                Total Hours: {data.summary.totalHours}
-              </Text>
-            </View>
-            <Text variant="xs" color="mutedForeground" style={{ marginTop: 8 }}>
-              Payment: {data.paymentTerms.method}
-            </Text>
-          </View>
-          <View style={styles.totalsBox}>
-            <KeyValue
-              size="sm"
-              dividerThickness={1}
-              items={[
-                {
-                  key: "Subtotal",
-                  value: `$${data.summary.subtotal.toLocaleString()}`,
                 },
-                { key: "Tax (5%)", value: `$${data.summary.tax.toFixed(2)}` },
-                {
-                  key: "Amount Due",
-                  keyStyle: { fontSize: 13, fontWeight: "bold" },
-                  value: `$${data.summary.total.toFixed(2)}`,
-                  valueStyle: {
-                    color: theme.colors.primary,
-                    fontSize: 14,
-                    fontWeight: "bold",
-                  },
-                },
-              ]}
-              divided
-            />
-          </View>
-        </Section>
-        {data.notes && (
-          <View style={styles.calloutNote}>
-            <Text variant="xs" color="mutedForeground">
-              {data.notes}
-            </Text>
-          </View>
-        )}
-        <PageFooter
-          leftText="Professional services invoice – Please retain for records"
-          rightText="Page 1 of 1"
-          sticky
-          pagePadding={25}
-        />
-      </Page>
-    </Document>
+              },
+            ]}
+            divided
+          />
+        </div>
+      </Section>
+      {data.notes && (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.calloutNote,
+          }}
+        >
+          <Text variant="xs" color="mutedForeground">
+            {data.notes}
+          </Text>
+        </div>
+      )}
+      <PageFooter
+        leftText="Professional services invoice – Please retain for records"
+        rightText="Page 1 of 1"
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

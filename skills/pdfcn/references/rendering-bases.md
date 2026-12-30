@@ -7,38 +7,39 @@ namespace (`@pdfcn/takumi/...`, `@pdfcn/forme/...`, or `@pdfcn/bloodpdf/...`). T
 
 ## At a glance
 
-|                               | Takumi                                                                                                            | Forme                                                                                                                                                                                                                |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm dependencies              | `takumi-pdf`, `@takumi-rs/helpers`                                                                                | `@formepdf/react`, `@formepdf/core`                                                                                                                                                                                  |
-| Engine                        | JSX laid out as paged HTML/CSS in Takumi's WASM renderer, selectable text                                         | React PDF primitives laid out by Forme's WASM engine, browser and server                                                                                                                                             |
-| Primitives in components      | `@/registry/bases/takumi/lib/pdf-primitives` (div-based `View`, `Text`, …)                                        | `@/registry/bases/forme/lib/pdf-primitives` (wraps `@formepdf/react`)                                                                                                                                                |
-| `Document` / `Page` in blocks | `@/registry/bases/takumi/lib/pdf-primitives`                                                                      | `@formepdf/react`                                                                                                                                                                                                    |
-| Page size and margins         | Set by render options; `Page size` is ignored, so blocks pad the page themselves                                  | `<Page size="A4" margin={{ top, right, bottom, left }}>`                                                                                                                                                             |
-| Keep a group on one page      | `KeepTogether` or `View wrap={false}` → CSS `breakInside: "avoid"`; `Section noWrap` is declared but does nothing | `KeepTogether`, `View wrap={false}`, or `Section noWrap`                                                                                                                                                             |
-| Style typing                  | `Style = Record<string, unknown>`; no casts needed                                                                | Strict types: components cast `StyleSheet.create({...} as Record<string, Style>)`; style arrays and a block's page `View` style take `as never`; blocks using `StyleSheet` from `@formepdf/react` need no other cast |
-| Units                         | Points; primitives convert lengths to CSS px (`pointToCssPixel`, 96/72)                                           | Points                                                                                                                                                                                                               |
+|                               | Takumi                                                                                      | Forme                                                                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm dependencies              | `takumi-pdf`, `@takumi-rs/helpers`                                                          | `@formepdf/react`, `@formepdf/core`                                                                                                                                                                                  |
+| Engine                        | JSX laid out as paged HTML/CSS in Takumi's WASM renderer, selectable text                   | React PDF primitives laid out by Forme's WASM engine, browser and server                                                                                                                                             |
+| Primitives in components      | None: plain `div`, `span`, `img`, `a` and `svg`                                             | `@/registry/bases/forme/lib/pdf-primitives` (wraps `@formepdf/react`)                                                                                                                                                |
+| `Document` / `Page` in blocks | None: a block is one flex-column `div` per page                                             | `@formepdf/react`                                                                                                                                                                                                    |
+| Page size and margins         | Set by render options; blocks pad the page themselves                                       | `<Page size="A4" margin={{ top, right, bottom, left }}>`                                                                                                                                                             |
+| Keep a group on one page      | `KeepTogether` or CSS `breakInside: "avoid"`; `Section noWrap` is declared but does nothing | `KeepTogether`, `View wrap={false}`, or `Section noWrap`                                                                                                                                                             |
+| Style typing                  | React `CSSProperties`; end style factories with `satisfies Record<string, CSSProperties>`   | Strict types: components cast `StyleSheet.create({...} as Record<string, Style>)`; style arrays and a block's page `View` style take `as never`; blocks using `StyleSheet` from `@formepdf/react` need no other cast |
+| Units                         | Strings with units (`"9pt"`); a bare number means CSS px                                    | Points                                                                                                                                                                                                               |
 
 ## Takumi
 
-**Page scaffold for blocks.** Because the Takumi `Page` is a styled `div`, a block gives it the
-A4 height and page padding, and pins the footer inside it:
+**Page scaffold for blocks.** A page is a styled `div`. The block gives it the A4 height and page padding, and pins the footer inside it:
 
 ```tsx
-const styles = StyleSheet.create({
+const styles = {
   page: {
     backgroundColor: theme.colors.background,
     boxSizing: "border-box",
-    minHeight: 841,
-    padding: theme.spacing.page.marginTop,
-    paddingBottom: theme.spacing.page.marginBottom,
+    display: "flex",
+    flexDirection: "column",
+    minHeight: "841pt",
+    padding: `${theme.spacing.page.marginTop}pt`,
+    paddingBottom: `${theme.spacing.page.marginBottom}pt`,
     position: "relative",
   },
-});
+} satisfies Record<string, CSSProperties>;
 
-<Page size="A4" style={styles.page}>
+<div style={styles.page}>
   {/* content */}
   <PageFooter leftText="…" rightText="Page 1 of 1" sticky pagePadding={25} />
-</Page>;
+</div>;
 ```
 
 `sticky` positions the footer absolutely at the page bottom, which is why the page needs
@@ -48,7 +49,7 @@ everything else gets a component preview margin. Non-A4 items (tickets, labels) 
 `COMPONENT_SIZES` entry in the same file.
 
 **Pagination.** Content taller than a page flows onto extra pages, and an overfull explicit
-`<Page>` can leave a blank or footer-only page after it. Keep each explicit page's content under
+page `div` can leave a blank or footer-only page after it. Keep each explicit page's content under
 the page height and check the page count after rendering.
 
 **Rendering to bytes** (as in `apps/web/app/api/pdf/takumi/route.tsx`):
@@ -103,8 +104,8 @@ Serialize in the same module that builds the tree so Forme sees one copy of its 
 ## bloodpdf
 
 `bloodpdf` turns HTML and CSS into a PDF with a WASM engine, in Node and the browser. Components
-follow the Takumi ones and use `@/registry/bases/bloodpdf/lib/pdf-primitives`, so page scaffolds
-and point-to-pixel conversion work the same way. The differences:
+use `View`, `Text`, `Document` and `Page` from `@/registry/bases/bloodpdf/lib/pdf-primitives`,
+which take bare point numbers and convert them to CSS px. Differences from Takumi:
 
 - **Tables** render as real `<table>` elements, so headers repeat on every page.
 - **Page numbers**: `PageNumber` works in the body, and `fixed` repeats it on every page.

@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 /** Linear barcode symbology. */
 export type BarcodeFormat = "Code128" | "Code39" | "EAN13";
@@ -25,5 +25,5 @@ export interface BarcodeProps {
    */
   accentColor?: string;
   renderingBase?: "takumi" | "forme";
-  style?: Style;
+  style?: CSSProperties;
 }

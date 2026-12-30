@@ -2,14 +2,9 @@ import { Divider } from "@/registry/bases/takumi/components/divider/divider";
 import { Heading } from "@/registry/bases/takumi/components/heading/heading";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Heading level={2}>Section 1</Heading>
     <Text>Content here.</Text>
     <Divider />
@@ -24,17 +19,15 @@ const DemoBody = () => (
     <Divider label="Section Divider" />
     <Heading level={2}>Section 5</Heading>
     <Text>More content.</Text>
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

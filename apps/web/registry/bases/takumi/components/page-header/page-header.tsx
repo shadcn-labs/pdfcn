@@ -1,15 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -59,36 +53,36 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
   const c = t.colors;
   const { heading, body } = t.typography;
 
-  return StyleSheet.create({
+  return {
     brandedContainer: {
       alignItems: "center",
       backgroundColor: c.primary,
-      borderRadius: borderRadius.sm,
+      borderRadius: `${borderRadius.sm}pt`,
       display: "flex",
       flexDirection: "column",
-      padding: spacing[6],
+      padding: `${spacing[6]}pt`,
     },
     centeredContainer: {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     contactInfo: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[0.5],
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[0.5]}pt`,
       textAlign: "right",
     },
 
     logoContainer: {
-      height: 48,
-      marginRight: spacing[4],
-      width: 48,
+      height: "48pt",
+      marginRight: `${spacing[4]}pt`,
+      width: "48pt",
     },
 
     logoContent: {
@@ -100,20 +94,20 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     logoRightContainer: {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
 
     logoRightContent: {
@@ -123,19 +117,19 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     },
 
     logoRightLogoContainer: {
-      height: 48,
-      marginLeft: spacing[4],
-      width: 48,
+      height: "48pt",
+      marginLeft: `${spacing[4]}pt`,
+      width: "48pt",
     },
     minimalContainer: {
       alignItems: "center",
       borderBottomColor: c.primary,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[1],
+      borderBottomWidth: `${spacing[1]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[3],
+      paddingBottom: `${spacing[3]}pt`,
     },
     minimalLeft: {
       flex: 1,
@@ -147,14 +141,14 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     rightSubText: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "right",
     },
     rightText: {
       color: c.foreground,
       fontFamily: body.fontFamily,
-      fontSize: body.fontSize,
+      fontSize: `${body.fontSize}pt`,
       fontWeight: fontWeights.medium,
       textAlign: "right",
     },
@@ -162,11 +156,11 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       alignItems: "flex-start",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
 
     simpleLeft: {
@@ -183,13 +177,13 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     subtitle: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: body.fontSize,
+      fontSize: `${body.fontSize}pt`,
       lineHeight: body.lineHeight,
-      marginTop: spacing[1],
+      marginTop: `${spacing[1]}pt`,
     },
     subtitleBranded: {
       color: c.primaryForeground,
-      marginTop: spacing[1],
+      marginTop: `${spacing[1]}pt`,
     },
     subtitleCentered: {
       textAlign: "center",
@@ -198,7 +192,7 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     title: {
       color: c.foreground,
       fontFamily: heading.fontFamily,
-      fontSize: heading.fontSize.h3,
+      fontSize: `${heading.fontSize.h3}pt`,
       fontWeight: fontWeights.bold,
       lineHeight: heading.lineHeight,
       marginBottom: 0,
@@ -211,18 +205,18 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     },
 
     titleMinimal: {
-      fontSize: heading.fontSize.h3,
+      fontSize: `${heading.fontSize.h3}pt`,
       fontWeight: fontWeights.bold,
     },
     twoColumnContainer: {
       alignItems: "flex-start",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     twoColumnLeft: {
       display: "flex",
@@ -234,20 +228,24 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "column",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 type Styles = ReturnType<typeof createPageHeaderStyles>;
 
 const buildContainerStyles = (
-  base: Style,
+  base: CSSProperties,
   mb: number,
   background: string | undefined,
   theme: PdfcnTheme,
-  style: Style | undefined,
-  ...extras: Style[]
-): Style[] => {
-  const result: Style[] = [base, { marginBottom: mb }, ...extras];
+  style: CSSProperties | undefined,
+  ...extras: CSSProperties[]
+): CSSProperties[] => {
+  const result: CSSProperties[] = [
+    base,
+    { marginBottom: `${mb}pt` },
+    ...extras,
+  ];
   if (background) {
     result.push({ backgroundColor: resolveColor(background, theme.colors) });
   }
@@ -258,10 +256,10 @@ const buildContainerStyles = (
 };
 
 const buildTitleStyles = (
-  base: Style[],
+  base: CSSProperties[],
   titleColor: string | undefined,
   theme: PdfcnTheme
-): Style[] => {
+): CSSProperties[] => {
   if (!titleColor) {
     return base;
   }
@@ -270,62 +268,93 @@ const buildTitleStyles = (
 
 const renderBranded = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <PDFText style={titleStyles}>{title}</PDFText>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <span style={Object.assign({}, ...titleStyles)}>{title}</span>
     {subtitle && (
-      <PDFText style={[styles.subtitle, styles.subtitleBranded]}>
+      <span style={{ ...styles.subtitle, ...styles.subtitleBranded }}>
         {subtitle}
-      </PDFText>
+      </span>
     )}
-  </View>
+  </div>
 );
 
 const renderCentered = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <PDFText style={titleStyles}>{title}</PDFText>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <span style={Object.assign({}, ...titleStyles)}>{title}</span>
     {subtitle && (
-      <PDFText style={[styles.subtitle, styles.subtitleCentered]}>
+      <span style={{ ...styles.subtitle, ...styles.subtitleCentered }}>
         {subtitle}
-      </PDFText>
+      </span>
     )}
-  </View>
+  </div>
 );
 
 const renderLogoRight = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   logo: ReactNode | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.logoRightContent}>
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    </View>
-    {logo && <View style={styles.logoRightLogoContainer}>{logo}</View>}
-  </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div style={styles.logoRightContent}>
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    </div>
+    {logo && (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.logoRightLogoContainer,
+        }}
+      >
+        {logo}
+      </div>
+    )}
+  </div>
 );
 
 const renderLogoLeft = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   logo: ReactNode | undefined,
@@ -333,27 +362,44 @@ const renderLogoLeft = (
   rightSubText: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    {logo && <View style={styles.logoContainer}>{logo}</View>}
-    <View style={styles.logoContent}>
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    </View>
-    {(rightText || rightSubText) && (
-      <View style={styles.simpleRight}>
-        {rightText && <PDFText style={styles.rightText}>{rightText}</PDFText>}
-        {rightSubText && (
-          <PDFText style={styles.rightSubText}>{rightSubText}</PDFText>
-        )}
-      </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {logo && (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.logoContainer,
+        }}
+      >
+        {logo}
+      </div>
     )}
-  </View>
+    <div style={styles.logoContent}>
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    </div>
+    {(rightText || rightSubText) && (
+      <div style={styles.simpleRight}>
+        {rightText && <span style={styles.rightText}>{rightText}</span>}
+        {rightSubText && (
+          <span style={styles.rightSubText}>{rightSubText}</span>
+        )}
+      </div>
+    )}
+  </div>
 );
 
 const renderTwoColumn = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   address: string | undefined,
@@ -361,71 +407,104 @@ const renderTwoColumn = (
   email: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.twoColumnLeft}>
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div style={styles.twoColumnLeft}>
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    </div>
     {(address || phone || email) && (
-      <View style={styles.twoColumnRight}>
-        {address && <PDFText style={styles.contactInfo}>{address}</PDFText>}
-        {phone && <PDFText style={styles.contactInfo}>{phone}</PDFText>}
-        {email && <PDFText style={styles.contactInfo}>{email}</PDFText>}
-      </View>
+      <div style={styles.twoColumnRight}>
+        {address && <span style={styles.contactInfo}>{address}</span>}
+        {phone && <span style={styles.contactInfo}>{phone}</span>}
+        {email && <span style={styles.contactInfo}>{email}</span>}
+      </div>
     )}
-  </View>
+  </div>
 );
 
 const renderMinimal = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   rightText: string | undefined,
   rightSubText: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.minimalLeft}>
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.minimalLeft,
+      }}
+    >
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    </div>
     {(rightText || rightSubText) && (
-      <View style={styles.minimalRight}>
-        {rightText && <PDFText style={styles.rightText}>{rightText}</PDFText>}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.minimalRight,
+        }}
+      >
+        {rightText && <span style={styles.rightText}>{rightText}</span>}
         {rightSubText && (
-          <PDFText style={styles.rightSubText}>{rightSubText}</PDFText>
+          <span style={styles.rightSubText}>{rightSubText}</span>
         )}
-      </View>
+      </div>
     )}
-  </View>
+  </div>
 );
 
 const renderSimple = (
   styles: Styles,
-  containerStyles: Style[],
-  titleStyles: Style[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   rightText: string | undefined,
   rightSubText: string | undefined,
   noWrap: boolean
 ) => (
-  <View wrap={!noWrap} style={containerStyles}>
-    <View style={styles.simpleLeft}>
-      <PDFText style={titleStyles}>{title}</PDFText>
-      {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
-    </View>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div style={styles.simpleLeft}>
+      <span style={Object.assign({}, ...titleStyles)}>{title}</span>
+      {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
+    </div>
     {(rightText || rightSubText) && (
-      <View style={styles.simpleRight}>
-        {rightText && <PDFText style={styles.rightText}>{rightText}</PDFText>}
+      <div style={styles.simpleRight}>
+        {rightText && <span style={styles.rightText}>{rightText}</span>}
         {rightSubText && (
-          <PDFText style={styles.rightSubText}>{rightSubText}</PDFText>
+          <span style={styles.rightSubText}>{rightSubText}</span>
         )}
-      </View>
+      </div>
     )}
-  </View>
+  </div>
 );
 
 export const PageHeader = ({

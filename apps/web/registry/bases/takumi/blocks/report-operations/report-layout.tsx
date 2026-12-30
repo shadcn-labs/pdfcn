@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Badge } from "@/registry/bases/takumi/components/badge/badge";
 import { DataTable } from "@/registry/bases/takumi/components/data-table/data-table";
 import { PdfGraph } from "@/registry/bases/takumi/components/graph/graph";
@@ -12,12 +14,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { BaseReportData } from "./report.types";
@@ -104,57 +100,57 @@ export const ReportLayout = ({
     line: 0,
     pie: 0,
   };
-  const styles = StyleSheet.create({
+  const styles = {
     col: {
       flex: 1,
     },
     graphShell: {
       backgroundColor: theme.colors.background,
       borderColor: theme.colors.border,
-      borderRadius: theme.primitives.borderRadius.md,
+      borderRadius: `${theme.primitives.borderRadius.md}pt`,
       borderStyle: "solid",
-      borderWidth: 1,
-      padding: 12,
+      borderWidth: "1pt",
+      padding: "12pt",
     },
     metricCard: {
       backgroundColor: theme.colors.background,
       borderColor: theme.colors.border,
-      borderRadius: theme.primitives.borderRadius.md,
+      borderRadius: `${theme.primitives.borderRadius.md}pt`,
       borderStyle: "solid",
-      borderWidth: 1,
-      padding: 8,
+      borderWidth: "1pt",
+      padding: "8pt",
       width: "48.6%",
     },
     metricLabel: {
       color: theme.colors.mutedForeground,
-      fontSize: 8,
-      letterSpacing: 0.5,
-      marginBottom: 2,
+      fontSize: "8pt",
+      letterSpacing: "0.5pt",
+      marginBottom: "2pt",
       textTransform: "uppercase",
     },
     metricTrend: {
       color: theme.colors.mutedForeground,
-      fontSize: 9,
+      fontSize: "9pt",
     },
     metricValue: {
       color: theme.colors.foreground,
-      fontSize: 14,
+      fontSize: "14pt",
       fontWeight: theme.primitives.fontWeights.bold,
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
     metricsGrid: {
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 8,
+      gap: "8pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      paddingBottom: theme.spacing.page.marginBottom,
-      paddingLeft: theme.spacing.page.marginLeft,
-      paddingRight: theme.spacing.page.marginRight,
-      paddingTop: theme.spacing.page.marginTop,
+      minHeight: "841pt",
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
+      paddingLeft: `${theme.spacing.page.marginLeft}pt`,
+      paddingRight: `${theme.spacing.page.marginRight}pt`,
+      paddingTop: `${theme.spacing.page.marginTop}pt`,
       position: "relative",
     },
     pageBreak: {
@@ -164,18 +160,25 @@ export const ReportLayout = ({
       alignItems: "center",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: 8,
+      marginBottom: "8pt",
     },
     twoColumn: {
       alignItems: "flex-start",
       flexDirection: "row",
-      gap: 10,
+      gap: "10pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <Document title={`${titlePrefix} ${data.period}`}>
-      <Page size="A4" style={[styles.page, styles.pageBreak]}>
+    <>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.page,
+          ...styles.pageBreak,
+        }}
+      >
         <PageHeader
           variant="two-column"
           title={data.title}
@@ -185,30 +188,30 @@ export const ReportLayout = ({
           marginBottom={14}
         />
 
-        <View style={styles.toolbar}>
+        <div style={{ display: "flex", ...styles.toolbar }}>
           <Badge label={statusLabel} variant={statusTone} size="sm" />
           <Text variant="xs" color="mutedForeground" noMargin>
             Author: {data.author}
           </Text>
-        </View>
+        </div>
 
         <Section variant="card" padding="md" noWrap>
           <Text variant="sm" transform="uppercase" color="mutedForeground">
             Executive Summary
           </Text>
-          <View style={styles.metricsGrid}>
+          <div style={{ display: "flex", ...styles.metricsGrid }}>
             {data.summary.map((metric) => (
-              <View
+              <div
                 key={metric.label}
-                style={[
-                  styles.metricCard,
-                  {
-                    borderLeftColor: metric.tone
-                      ? toneColor(theme, metric.tone)
-                      : accent,
-                    borderLeftWidth: 3,
-                  },
-                ]}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  ...styles.metricCard,
+                  borderLeftColor: metric.tone
+                    ? toneColor(theme, metric.tone)
+                    : accent,
+                  borderLeftWidth: "3pt",
+                }}
               >
                 <Text style={styles.metricLabel} noMargin>
                   {metric.label}
@@ -223,9 +226,9 @@ export const ReportLayout = ({
                     variant={metric.tone ?? "info"}
                   />
                 ) : null}
-              </View>
+              </div>
             ))}
-          </View>
+          </div>
         </Section>
 
         <PageFooter
@@ -236,28 +239,37 @@ export const ReportLayout = ({
           sticky
           pagePadding={theme.spacing.page.marginLeft}
         />
-      </Page>
+      </div>
 
-      <Page size="A4" style={[styles.page, styles.pageBreak]}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.page,
+          ...styles.pageBreak,
+        }}
+      >
         <Section
           padding="md"
           noWrap
           style={
-            graphVariant === "horizontal-bar" ? { marginTop: -6 } : undefined
+            graphVariant === "horizontal-bar"
+              ? { marginTop: "-6pt" }
+              : undefined
           }
         >
           <Text variant="sm" transform="uppercase" color="mutedForeground">
             Performance Trend
           </Text>
-          <View
-            style={[
-              styles.graphShell,
-              {
-                marginTop: graphVariant === "horizontal-bar" ? 34 : 0,
-                position: "relative",
-                top: graphOffset[graphVariant],
-              },
-            ]}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.graphShell,
+              marginTop: `${graphVariant === "horizontal-bar" ? 34 : 0}pt`,
+              position: "relative",
+              top: `${graphOffset[graphVariant]}pt`,
+            }}
           >
             <PdfGraph
               variant={graphVariant}
@@ -277,14 +289,14 @@ export const ReportLayout = ({
               wrapperPadding={12}
               style={{ marginBottom: 0 }}
             />
-          </View>
+          </div>
         </Section>
 
         <Section
           padding="md"
           style={{
             position: "relative",
-            top: deliveryOffset[graphVariant],
+            top: `${deliveryOffset[graphVariant]}pt`,
           }}
         >
           <Text variant="sm" transform="uppercase" color="mutedForeground">
@@ -328,15 +340,21 @@ export const ReportLayout = ({
           sticky
           pagePadding={theme.spacing.page.marginLeft}
         />
-      </Page>
+      </div>
 
-      <Page size="A4" style={styles.page}>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <Section padding="md" variant="card" noWrap>
           <Text variant="sm" transform="uppercase" color="mutedForeground">
             Highlights & Risks
           </Text>
-          <View style={styles.twoColumn}>
-            <View style={styles.col}>
+          <div style={{ display: "flex", ...styles.twoColumn }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.col,
+              }}
+            >
               <PdfList
                 variant="checklist"
                 items={data.highlights.map((item) => ({
@@ -345,8 +363,14 @@ export const ReportLayout = ({
                 }))}
                 gap="sm"
               />
-            </View>
-            <View style={styles.col}>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.col,
+              }}
+            >
               <KeyValue
                 size="sm"
                 divided
@@ -368,8 +392,8 @@ export const ReportLayout = ({
                   },
                 ]}
               />
-            </View>
-          </View>
+            </div>
+          </div>
         </Section>
 
         <PageFooter
@@ -380,8 +404,8 @@ export const ReportLayout = ({
           sticky
           pagePadding={theme.spacing.page.marginLeft}
         />
-      </Page>
-    </Document>
+      </div>
+    </>
   );
 };
 

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { KeyValue } from "@/registry/bases/takumi/components/key-value/key-value";
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { PageHeader } from "@/registry/bases/takumi/components/page-header/page-header";
@@ -15,12 +17,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  StyleSheet,
-  Document,
-  Page,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { PackingSlipProps, PackingSlipSender } from "./packing-slip.types";
@@ -89,21 +85,21 @@ const formatAddress = (a: PackingSlipSender & { country?: string }) =>
 const PackingSlipContent = ({ data }: { data: PackingSlipProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     columnHeading: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const totalPacked = data.items.reduce((sum, item) => sum + item.qtyPacked, 0);
   const totalOrdered = data.items.reduce(
@@ -122,159 +118,192 @@ const PackingSlipContent = ({ data }: { data: PackingSlipProps }) => {
   ];
 
   return (
-    <Document title={`Packing Slip ${data.orderNumber}`}>
-      <Page size="A4" style={styles.page}>
-        <PageHeader
-          variant="logo-left"
-          logo={
-            data.companyLogo ? (
-              <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
-            ) : undefined
-          }
-          title="PACKING SLIP"
-          subtitle={data.companyName}
-          rightText={data.orderNumber}
-          rightSubText={`Order Date: ${data.orderDate}`}
-          style={{ marginBottom: 0 }}
-        />
-        <Section noWrap style={{ flexDirection: "row" }}>
-          <View style={{ flex: 1, paddingRight: 15 }}>
-            <Text
-              style={styles.columnHeading}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Ship To
-            </Text>
-            <Text noMargin variant="xs">
-              {data.shipTo.name}
-            </Text>
-            <Text noMargin variant="xs">
-              {formatAddress(data.shipTo)}
-            </Text>
-            {data.shipTo.phone && (
-              <Text noMargin variant="xs">
-                {data.shipTo.phone}
-              </Text>
-            )}
-          </View>
-          <View style={{ flex: 1, paddingRight: 15 }}>
-            <Text
-              style={styles.columnHeading}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              From
-            </Text>
-            <Text noMargin variant="xs">
-              {data.shipFrom.name}
-            </Text>
-            <Text noMargin variant="xs">
-              {formatAddress(data.shipFrom)}
-            </Text>
-          </View>
-          <View style={{ flex: 1, paddingRight: 15 }}>
-            <Text
-              style={styles.columnHeading}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Order
-            </Text>
-            <Text noMargin variant="xs">
-              {data.orderNumber}
-            </Text>
-            {data.poNumber && (
-              <Text noMargin variant="xs">
-                {`PO: ${data.poNumber}`}
-              </Text>
-            )}
-          </View>
-        </Section>
-        <Table variant="grid" zebraStripe>
-          <TableHeader>
-            <TableRow header>
-              <TableCell>Item</TableCell>
-              <TableCell align="center">SKU</TableCell>
-              <TableCell align="center">Packed</TableCell>
-              <TableCell align="center">Ordered</TableCell>
-              <TableCell align="right">Unit Price</TableCell>
-              <TableCell align="right">Total</TableCell>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data.items.map((item) => (
-              <TableRow key={item.sku}>
-                <TableCell>{item.name}</TableCell>
-                <TableCell align="center">{item.sku}</TableCell>
-                <TableCell align="center">{`${item.qtyPacked}`}</TableCell>
-                <TableCell align="center">{`${item.qtyOrdered}`}</TableCell>
-                <TableCell align="right">{`$${item.unitPrice.toFixed(2)}`}</TableCell>
-                <TableCell align="right">{`$${(item.qtyPacked * item.unitPrice).toFixed(2)}`}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <Section noWrap style={{ flexDirection: "row", marginTop: 16 }}>
-          <View style={{ flex: 1, paddingRight: 15 }}>
-            <Text
-              style={styles.columnHeading}
-              color="mutedForeground"
-              transform="uppercase"
-              noMargin
-            >
-              Shipping
-            </Text>
-            <Text noMargin variant="xs">
-              {`${data.shipping.carrier} — ${data.shipping.method}`}
-            </Text>
-            <Text noMargin variant="xs">
-              {`Tracking: ${data.shipping.trackingNumber}`}
-            </Text>
-            {data.shipping.estimatedDelivery && (
-              <Text noMargin variant="xs">
-                {`Est. Delivery: ${data.shipping.estimatedDelivery}`}
-              </Text>
-            )}
-          </View>
-          <View style={{ marginLeft: "auto", width: 220 }}>
-            <KeyValue
-              size="sm"
-              dividerThickness={1}
-              items={summaryItems}
-              divided
-            />
-          </View>
-        </Section>
-        {(data.thankYouMessage || data.returnsPolicy) && (
-          <Section
-            spacing="sm"
-            variant="highlight"
-            accentColor={data.accentColor}
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <PageHeader
+        variant="logo-left"
+        logo={
+          data.companyLogo ? (
+            <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
+          ) : undefined
+        }
+        title="PACKING SLIP"
+        subtitle={data.companyName}
+        rightText={data.orderNumber}
+        rightSubText={`Order Date: ${data.orderDate}`}
+        style={{ marginBottom: 0 }}
+      />
+      <Section noWrap style={{ flexDirection: "row" }}>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            paddingRight: "15pt",
+          }}
+        >
+          <Text
+            style={styles.columnHeading}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
           >
-            {data.thankYouMessage && (
-              <Text variant="sm" weight="medium" noMargin>
-                {data.thankYouMessage}
-              </Text>
-            )}
-            {data.returnsPolicy && (
-              <Text variant="xs" color="mutedForeground" noMargin>
-                {data.returnsPolicy}
-              </Text>
-            )}
-          </Section>
-        )}
-        <PageFooter
-          leftText={data.customerService ?? data.companyName}
-          rightText="Page 1 of 1"
-          sticky
-          pagePadding={25}
-        />
-      </Page>
-    </Document>
+            Ship To
+          </Text>
+          <Text noMargin variant="xs">
+            {data.shipTo.name}
+          </Text>
+          <Text noMargin variant="xs">
+            {formatAddress(data.shipTo)}
+          </Text>
+          {data.shipTo.phone && (
+            <Text noMargin variant="xs">
+              {data.shipTo.phone}
+            </Text>
+          )}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            paddingRight: "15pt",
+          }}
+        >
+          <Text
+            style={styles.columnHeading}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            From
+          </Text>
+          <Text noMargin variant="xs">
+            {data.shipFrom.name}
+          </Text>
+          <Text noMargin variant="xs">
+            {formatAddress(data.shipFrom)}
+          </Text>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            paddingRight: "15pt",
+          }}
+        >
+          <Text
+            style={styles.columnHeading}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Order
+          </Text>
+          <Text noMargin variant="xs">
+            {data.orderNumber}
+          </Text>
+          {data.poNumber && (
+            <Text noMargin variant="xs">
+              {`PO: ${data.poNumber}`}
+            </Text>
+          )}
+        </div>
+      </Section>
+      <Table variant="grid" zebraStripe>
+        <TableHeader>
+          <TableRow header>
+            <TableCell>Item</TableCell>
+            <TableCell align="center">SKU</TableCell>
+            <TableCell align="center">Packed</TableCell>
+            <TableCell align="center">Ordered</TableCell>
+            <TableCell align="right">Unit Price</TableCell>
+            <TableCell align="right">Total</TableCell>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.items.map((item) => (
+            <TableRow key={item.sku}>
+              <TableCell>{item.name}</TableCell>
+              <TableCell align="center">{item.sku}</TableCell>
+              <TableCell align="center">{`${item.qtyPacked}`}</TableCell>
+              <TableCell align="center">{`${item.qtyOrdered}`}</TableCell>
+              <TableCell align="right">{`$${item.unitPrice.toFixed(2)}`}</TableCell>
+              <TableCell align="right">{`$${(item.qtyPacked * item.unitPrice).toFixed(2)}`}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <Section noWrap style={{ flexDirection: "row", marginTop: "16pt" }}>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            paddingRight: "15pt",
+          }}
+        >
+          <Text
+            style={styles.columnHeading}
+            color="mutedForeground"
+            transform="uppercase"
+            noMargin
+          >
+            Shipping
+          </Text>
+          <Text noMargin variant="xs">
+            {`${data.shipping.carrier} — ${data.shipping.method}`}
+          </Text>
+          <Text noMargin variant="xs">
+            {`Tracking: ${data.shipping.trackingNumber}`}
+          </Text>
+          {data.shipping.estimatedDelivery && (
+            <Text noMargin variant="xs">
+              {`Est. Delivery: ${data.shipping.estimatedDelivery}`}
+            </Text>
+          )}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginLeft: "auto",
+            width: "220pt",
+          }}
+        >
+          <KeyValue
+            size="sm"
+            dividerThickness={1}
+            items={summaryItems}
+            divided
+          />
+        </div>
+      </Section>
+      {(data.thankYouMessage || data.returnsPolicy) && (
+        <Section
+          spacing="sm"
+          variant="highlight"
+          accentColor={data.accentColor}
+        >
+          {data.thankYouMessage && (
+            <Text variant="sm" weight="medium" noMargin>
+              {data.thankYouMessage}
+            </Text>
+          )}
+          {data.returnsPolicy && (
+            <Text variant="xs" color="mutedForeground" noMargin>
+              {data.returnsPolicy}
+            </Text>
+          )}
+        </Section>
+      )}
+      <PageFooter
+        leftText={data.customerService ?? data.companyName}
+        rightText="Page 1 of 1"
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

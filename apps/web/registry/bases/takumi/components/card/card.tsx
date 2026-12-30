@@ -1,15 +1,9 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -40,39 +34,39 @@ export interface PdfCardProps extends Omit<PDFComponentProps, "children"> {
 
 const createCardStyles = (t: PdfcnTheme) => {
   const { spacing, borderRadius, fontWeights } = t.primitives;
-  return StyleSheet.create({
+  return {
     body: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       lineHeight: t.typography.body.lineHeight,
     },
     card: {
       backgroundColor: t.colors.background,
       borderColor: t.colors.border,
-      borderRadius: borderRadius.sm,
+      borderRadius: `${borderRadius.sm}pt`,
       borderStyle: "solid",
-      borderWidth: 1,
-      marginBottom: t.spacing.componentGap,
+      borderWidth: "1pt",
+      marginBottom: `${t.spacing.componentGap}pt`,
     },
-    cardBordered: { borderWidth: 2 },
+    cardBordered: { borderWidth: "2pt" },
     cardMuted: { backgroundColor: t.colors.muted },
-    paddingLg: { padding: spacing[4] },
-    paddingMd: { padding: spacing[3] },
-    paddingSm: { padding: spacing[2] },
+    paddingLg: { padding: `${spacing[4]}pt` },
+    paddingMd: { padding: `${spacing[3]}pt` },
+    paddingSm: { padding: `${spacing[2]}pt` },
     title: {
       borderBottomColor: t.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       color: t.colors.foreground,
       fontFamily: t.typography.heading.fontFamily,
-      fontSize: t.primitives.typography.base,
+      fontSize: `${t.primitives.typography.base}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: t.typography.heading.lineHeight,
-      marginBottom: spacing[2],
-      paddingBottom: spacing[1] + 2,
+      marginBottom: `${spacing[2]}pt`,
+      paddingBottom: `${spacing[1] + 2}pt`,
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PdfCard = ({
@@ -90,7 +84,7 @@ export const PdfCard = ({
     md: styles.paddingMd,
     sm: styles.paddingSm,
   };
-  const cardStyles: Style[] = [styles.card];
+  const cardStyles: CSSProperties[] = [styles.card];
   if (variant === "bordered") {
     cardStyles.push(styles.cardBordered);
   }
@@ -102,13 +96,20 @@ export const PdfCard = ({
     cardStyles.push(style);
   }
   return (
-    <View wrap={wrap} style={cardStyles}>
-      {title ? <PDFText style={styles.title}>{title}</PDFText> : null}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...cardStyles),
+        ...(!wrap && { breakInside: "avoid" }),
+      }}
+    >
+      {title ? <span style={styles.title}>{title}</span> : null}
       {typeof children === "string" ? (
-        <PDFText style={styles.body}>{children}</PDFText>
+        <span style={styles.body}>{children}</span>
       ) : (
         children
       )}
-    </View>
+    </div>
   );
 };

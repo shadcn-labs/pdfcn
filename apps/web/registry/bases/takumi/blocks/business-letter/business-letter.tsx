@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { PdfImage } from "@/registry/bases/takumi/components/pdf-image/pdf-image";
 import { Section } from "@/registry/bases/takumi/components/section/section";
@@ -6,12 +8,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { BusinessLetterProps } from "./business-letter.types";
@@ -39,116 +35,112 @@ const sampleData: BusinessLetterProps = {
 const BusinessLetterContent = ({ data }: { data: BusinessLetterProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     letterhead: {
       alignItems: "center",
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       display: "flex",
       flexDirection: "column",
-      paddingBottom: 12,
+      paddingBottom: "12pt",
     },
     logo: {
-      height: 48,
+      height: "48pt",
       margin: 0,
-      marginBottom: 6,
-      width: 48,
+      marginBottom: "6pt",
+      width: "48pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     signatureName: {
-      fontSize: 15,
+      fontSize: "15pt",
       fontStyle: "italic",
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const salutation = data.salutation ?? `Dear ${data.recipient.name},`;
   const closing = data.closing ?? "Yours sincerely,";
 
   return (
-    <Document title={`Business Letter — ${data.companyName}`}>
-      <Page size="A4" style={styles.page}>
-        <View style={styles.letterhead}>
-          {data.companyLogo && (
-            <PdfImage src={data.companyLogo} style={styles.logo} />
-          )}
-          <Text
-            variant="2xl"
-            weight="bold"
-            align="center"
-            color={data.accentColor}
-            noMargin
-          >
-            {data.companyName}
+    <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
+      <div style={styles.letterhead}>
+        {data.companyLogo && (
+          <PdfImage src={data.companyLogo} style={styles.logo} />
+        )}
+        <Text
+          variant="2xl"
+          weight="bold"
+          align="center"
+          color={data.accentColor}
+          noMargin
+        >
+          {data.companyName}
+        </Text>
+        {data.companyTagline && (
+          <Text variant="sm" align="center" color="mutedForeground" noMargin>
+            {data.companyTagline}
           </Text>
-          {data.companyTagline && (
-            <Text variant="sm" align="center" color="mutedForeground" noMargin>
-              {data.companyTagline}
-            </Text>
-          )}
-          {data.companyAddress && (
-            <Text variant="xs" align="center" color="mutedForeground" noMargin>
-              {data.companyAddress}
-            </Text>
-          )}
-        </View>
-        <Section spacing="sm">
-          <Text variant="sm" color="mutedForeground" noMargin>
-            {data.date}
+        )}
+        {data.companyAddress && (
+          <Text variant="xs" align="center" color="mutedForeground" noMargin>
+            {data.companyAddress}
           </Text>
-        </Section>
-        <Section spacing="sm">
-          <Text variant="sm" weight="semibold" noMargin>
-            {data.recipient.name}
-          </Text>
-          {data.recipient.company && (
-            <Text variant="sm" noMargin>
-              {data.recipient.company}
-            </Text>
-          )}
-          <Text variant="sm" color="mutedForeground" noMargin>
-            {data.recipient.address}
-          </Text>
-        </Section>
-        <Section spacing="sm">
+        )}
+      </div>
+      <Section spacing="sm">
+        <Text variant="sm" color="mutedForeground" noMargin>
+          {data.date}
+        </Text>
+      </Section>
+      <Section spacing="sm">
+        <Text variant="sm" weight="semibold" noMargin>
+          {data.recipient.name}
+        </Text>
+        {data.recipient.company && (
           <Text variant="sm" noMargin>
-            {salutation}
+            {data.recipient.company}
           </Text>
-          {data.body.map((paragraph) => (
-            <Text key={paragraph.slice(0, 24)} variant="sm">
-              {paragraph}
-            </Text>
-          ))}
-        </Section>
-        <Section spacing="sm">
-          <Text variant="sm" noMargin>
-            {closing}
+        )}
+        <Text variant="sm" color="mutedForeground" noMargin>
+          {data.recipient.address}
+        </Text>
+      </Section>
+      <Section spacing="sm">
+        <Text variant="sm" noMargin>
+          {salutation}
+        </Text>
+        {data.body.map((paragraph) => (
+          <Text key={paragraph.slice(0, 24)} variant="sm">
+            {paragraph}
           </Text>
-          <Text style={styles.signatureName} noMargin>
-            {data.sender.name}
-          </Text>
-          <Text variant="sm" color="mutedForeground" noMargin>
-            {data.sender.role}
-          </Text>
-        </Section>
-        <PageFooter
-          leftText={
-            data.reference ? `Ref: ${data.reference}` : data.companyName
-          }
-          rightText={data.companyAddress}
-          sticky
-          pagePadding={25}
-        />
-      </Page>
-    </Document>
+        ))}
+      </Section>
+      <Section spacing="sm">
+        <Text variant="sm" noMargin>
+          {closing}
+        </Text>
+        <Text style={styles.signatureName} noMargin>
+          {data.sender.name}
+        </Text>
+        <Text variant="sm" color="mutedForeground" noMargin>
+          {data.sender.role}
+        </Text>
+      </Section>
+      <PageFooter
+        leftText={data.reference ? `Ref: ${data.reference}` : data.companyName}
+        rightText={data.companyAddress}
+        sticky
+        pagePadding={25}
+      />
+    </div>
   );
 };
 

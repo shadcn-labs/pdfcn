@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -24,8 +20,8 @@ export interface KeyValueEntry {
   key: string;
   value: string;
   valueColor?: string;
-  valueStyle?: Style;
-  keyStyle?: Style;
+  valueStyle?: CSSProperties;
+  keyStyle?: CSSProperties;
 }
 
 /**
@@ -80,30 +76,31 @@ const createKeyValueStyles = (t: PdfcnTheme) => {
     fontFamily: body.fontFamily,
     fontWeight: fontWeights.regular,
   };
-  return StyleSheet.create({
+  return {
     container: { flexDirection: "column" },
     divider: {
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
     },
-    keyLg: { ...keyBase, fontSize: t.primitives.typography.base },
-    keyMd: { ...keyBase, fontSize: body.fontSize },
-    keySm: { ...keyBase, fontSize: t.primitives.typography.xs },
+    keyLg: { ...keyBase, fontSize: `${t.primitives.typography.base}pt` },
+    keyMd: { ...keyBase, fontSize: `${body.fontSize}pt` },
+    keySm: { ...keyBase, fontSize: `${t.primitives.typography.xs}pt` },
     rowHorizontal: {
       alignItems: "flex-start",
       flexDirection: "row",
-      paddingVertical: spacing[1],
+      paddingBottom: `${spacing[1]}pt`,
+      paddingTop: `${spacing[1]}pt`,
     },
     rowVertical: {
       flexDirection: "column",
-      marginBottom: t.spacing.paragraphGap,
+      marginBottom: `${t.spacing.paragraphGap}pt`,
     },
     valueBold: { fontWeight: fontWeights.bold },
-    valueLg: { ...valueBase, fontSize: t.primitives.typography.base },
-    valueMd: { ...valueBase, fontSize: body.fontSize },
-    valueSm: { ...valueBase, fontSize: t.primitives.typography.xs },
-  });
+    valueLg: { ...valueBase, fontSize: `${t.primitives.typography.base}pt` },
+    valueMd: { ...valueBase, fontSize: `${body.fontSize}pt` },
+    valueSm: { ...valueBase, fontSize: `${t.primitives.typography.xs}pt` },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const KeyValue = ({
@@ -127,29 +124,36 @@ export const KeyValue = ({
     lg: styles.keyLg,
     md: styles.keyMd,
     sm: styles.keySm,
-  } as Record<KeyValueSize, Style>;
+  } as Record<KeyValueSize, CSSProperties>;
   const valueStyleMap = {
     lg: styles.valueLg,
     md: styles.valueMd,
     sm: styles.valueSm,
-  } as Record<KeyValueSize, Style>;
-  const containerStyles: Style[] = [styles.container];
+  } as Record<KeyValueSize, CSSProperties>;
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   return (
-    <View wrap={!noWrap} style={containerStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+        ...(noWrap && { breakInside: "avoid" }),
+      }}
+    >
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
-        const keyStyles: Style[] = [keyStyleMap[size]];
+        const keyStyles: CSSProperties[] = [keyStyleMap[size]];
         if (labelColor) {
           keyStyles.push({ color: resolveColor(labelColor, theme.colors) });
         }
         if (item.keyStyle) {
           keyStyles.push(item.keyStyle);
         }
-        const valStyles: Style[] = [valueStyleMap[size]];
+        const valStyles: CSSProperties[] = [valueStyleMap[size]];
         if (boldValue) {
           valStyles.push(styles.valueBold);
         }
@@ -164,9 +168,9 @@ export const KeyValue = ({
         }
 
         if (direction === "horizontal") {
-          const rowStyles: Style[] = [styles.rowHorizontal];
+          const rowStyles: CSSProperties[] = [styles.rowHorizontal];
           if (divided && !isLast) {
-            const dividerStyle: Style = {};
+            const dividerStyle: CSSProperties = {};
             if (dividerColor) {
               dividerStyle.borderBottomColor = resolveColor(
                 dividerColor,
@@ -174,36 +178,58 @@ export const KeyValue = ({
               );
             }
             if (dividerThickness) {
-              dividerStyle.borderBottomWidth = dividerThickness;
+              dividerStyle.borderBottomWidth = `${dividerThickness}pt`;
             }
             if (dividerMargin) {
-              dividerStyle.marginBottom = dividerMargin;
+              dividerStyle.marginBottom = `${dividerMargin}pt`;
             }
             rowStyles.push({ ...styles.divider, ...dividerStyle });
           }
           return (
-            <View key={item.key} style={rowStyles}>
-              <PDFText style={[...keyStyles, { flex: labelFlex }]}>
+            <div
+              key={item.key}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...Object.assign({}, ...rowStyles),
+              }}
+            >
+              <span
+                style={{ ...Object.assign({}, ...keyStyles), flex: labelFlex }}
+              >
                 {item.key}
-              </PDFText>
-              <PDFText style={[...valStyles, { flex: 1, textAlign: "right" }]}>
+              </span>
+              <span
+                style={{
+                  ...Object.assign({}, ...valStyles),
+                  flex: 1,
+                  textAlign: "right",
+                }}
+              >
                 {item.value}
-              </PDFText>
-            </View>
+              </span>
+            </div>
           );
         }
 
-        const rowStyles: Style[] = [styles.rowVertical];
+        const rowStyles: CSSProperties[] = [styles.rowVertical];
         if (divided && !isLast) {
           rowStyles.push(styles.divider);
         }
         return (
-          <View key={item.key} style={rowStyles}>
-            <PDFText style={keyStyles}>{item.key}</PDFText>
-            <PDFText style={valStyles}>{item.value}</PDFText>
-          </View>
+          <div
+            key={item.key}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...Object.assign({}, ...rowStyles),
+            }}
+          >
+            <span style={Object.assign({}, ...keyStyles)}>{item.key}</span>
+            <span style={Object.assign({}, ...valStyles)}>{item.value}</span>
+          </div>
         );
       })}
-    </View>
+    </div>
   );
 };

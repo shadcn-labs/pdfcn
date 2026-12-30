@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createCodeStyles } from "./code.styles";
@@ -30,12 +27,12 @@ export const Code = ({
   const truncated = limit !== undefined && allLines.length > limit;
   const lines = truncated ? allLines.slice(0, limit) : allLines;
 
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (accentColor) {
     containerStyles.push({
       borderLeftColor: resolveColor(accentColor, theme.colors),
       borderLeftStyle: "solid",
-      borderLeftWidth: 2,
+      borderLeftWidth: "2pt",
     });
   }
   if (style) {
@@ -43,7 +40,7 @@ export const Code = ({
   }
 
   const lang = language ?? detectLanguage(title);
-  const tokenStyle: Record<CodeTokenType, Style | undefined> = {
+  const tokenStyle: Record<CodeTokenType, CSSProperties | undefined> = {
     comment: styles.tokenComment,
     keyword: styles.tokenKeyword,
     number: styles.tokenNumber,
@@ -52,26 +49,32 @@ export const Code = ({
   };
 
   return (
-    <View style={containerStyles}>
-      {title ? <PDFText style={styles.title}>{title}</PDFText> : null}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      {title ? <span style={styles.title}>{title}</span> : null}
       {lines.map((line, i) => (
-        <PDFText key={`${i}-${line.length}`} style={styles.code}>
+        <span key={`${i}-${line.length}`} style={styles.code}>
           {line.length === 0
             ? " "
             : tokenizeLine(line, lang).map((token, j) =>
                 token.type === "plain" ? (
                   token.text
                 ) : (
-                  <PDFText key={`${i}-${j}`} style={tokenStyle[token.type]}>
+                  <span key={`${i}-${j}`} style={tokenStyle[token.type]}>
                     {token.text}
-                  </PDFText>
+                  </span>
                 )
               )}
-        </PDFText>
+        </span>
       ))}
       {truncated ? (
-        <PDFText style={[styles.code, styles.ellipsis]}>…</PDFText>
+        <span style={{ ...styles.code, ...styles.ellipsis }}>…</span>
       ) : null}
-    </View>
+    </div>
   );
 };

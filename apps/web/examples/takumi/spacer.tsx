@@ -3,14 +3,9 @@ import { PdfSignatureBlock } from "@/registry/bases/takumi/components/signature/
 import { Spacer } from "@/registry/bases/takumi/components/spacer/spacer";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Spacer size={48} />
     <Text align="center" color="mutedForeground" transform="uppercase" noMargin>
       Certificate of completion
@@ -30,17 +25,15 @@ const DemoBody = () => (
       name="Daniel Reyes"
       date="9 October 2026"
     />
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

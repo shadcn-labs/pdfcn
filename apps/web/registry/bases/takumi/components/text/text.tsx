@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  StyleSheet,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 import type { PDFComponentProps } from "@/registry/types/pdf-components";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -55,34 +52,34 @@ const createTextStyles = (t: PdfcnTheme) => {
     color: t.colors.foreground,
     fontFamily: t.typography.body.fontFamily,
     lineHeight: t.typography.body.lineHeight,
-    marginBottom: t.spacing.paragraphGap,
+    marginBottom: `${t.spacing.paragraphGap}pt`,
     marginTop: 0,
   };
-  return StyleSheet.create({
-    "2xl": { ...base, fontSize: t.primitives.typography["2xl"] },
-    "3xl": { ...base, fontSize: t.primitives.typography["3xl"] },
-    base: { ...base, fontSize: t.primitives.typography.base },
+  return {
+    "2xl": { ...base, fontSize: `${t.primitives.typography["2xl"]}pt` },
+    "3xl": { ...base, fontSize: `${t.primitives.typography["3xl"]}pt` },
+    base: { ...base, fontSize: `${t.primitives.typography.base}pt` },
     capitalize: { textTransform: "capitalize" },
     decorationNone: { textDecoration: "none" },
     italic: { fontStyle: "italic" },
-    lg: { ...base, fontSize: t.primitives.typography.lg },
+    lg: { ...base, fontSize: `${t.primitives.typography.lg}pt` },
     lineThrough: { textDecoration: "line-through" },
     lowercase: { textTransform: "lowercase" },
     noMargin: { marginBottom: 0, marginTop: 0 },
-    sm: { ...base, fontSize: t.primitives.typography.sm },
-    text: { ...base, fontSize: t.typography.body.fontSize },
+    sm: { ...base, fontSize: `${t.primitives.typography.sm}pt` },
+    text: { ...base, fontSize: `${t.typography.body.fontSize}pt` },
     underline: { textDecoration: "underline" },
     uppercase: {
-      letterSpacing: letterSpacing.wider * 10,
+      letterSpacing: `${letterSpacing.wider * 10}pt`,
       textTransform: "uppercase",
     },
     weightBold: { fontWeight: fontWeights.bold },
     weightMedium: { fontWeight: fontWeights.medium },
     weightNormal: { fontWeight: fontWeights.regular },
     weightSemibold: { fontWeight: fontWeights.semibold },
-    xl: { ...base, fontSize: t.primitives.typography.xl },
-    xs: { ...base, fontSize: t.primitives.typography.xs },
-  });
+    xl: { ...base, fontSize: `${t.primitives.typography.xl}pt` },
+    xs: { ...base, fontSize: `${t.primitives.typography.xs}pt` },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Text = ({
@@ -115,7 +112,7 @@ export const Text = ({
     lowercase: styles.lowercase,
     uppercase: styles.uppercase,
   };
-  const styleArray: Style[] = [variant ? styles[variant] : styles.text];
+  const styleArray: CSSProperties[] = [variant ? styles[variant] : styles.text];
   if (weight && weight in weightMap) {
     styleArray.push(weightMap[weight]);
   }
@@ -131,7 +128,7 @@ export const Text = ({
   if (noMargin) {
     styleArray.push(styles.noMargin);
   }
-  const semantic = {} as Style;
+  const semantic = {} as CSSProperties;
   if (align) {
     semantic.textAlign = align;
   }
@@ -144,5 +141,5 @@ export const Text = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <PDFText style={styleArray}>{children}</PDFText>;
+  return <span style={Object.assign({}, ...styleArray)}>{children}</span>;
 };

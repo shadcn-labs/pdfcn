@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PageFooter } from "@/registry/bases/takumi/components/page-footer/page-footer";
 import { PageHeader } from "@/registry/bases/takumi/components/page-header/page-header";
 import { Section } from "@/registry/bases/takumi/components/section/section";
@@ -13,12 +15,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { LessonPlanProps } from "./lesson-plan.types";
@@ -98,41 +94,41 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
   const rule = {
     borderBottomColor: theme.colors.border,
     borderBottomStyle: "solid",
-    borderBottomWidth: 1,
-  };
+    borderBottomWidth: "1pt",
+  } satisfies CSSProperties;
 
-  const styles = StyleSheet.create({
+  const styles = {
     block: {
-      marginBottom: 16,
+      marginBottom: "16pt",
     },
     colHalf: {
       flex: 2,
-      paddingRight: 20,
+      paddingRight: "20pt",
     },
     colQuarter: {
       flex: 1,
-      paddingRight: 10,
+      paddingRight: "10pt",
     },
     infoRow: {
       ...rule,
       flexDirection: "row",
-      marginBottom: 16,
-      paddingBottom: 12,
+      marginBottom: "16pt",
+      paddingBottom: "12pt",
     },
     intro: {
-      marginBottom: 3,
+      marginBottom: "3pt",
     },
     label: {
-      fontSize: 9,
+      fontSize: "9pt",
       fontWeight: "bold",
-      marginBottom: 4,
+      marginBottom: "4pt",
     },
     listMarker: {
-      width: 12,
+      width: "12pt",
     },
     listRow: {
       flexDirection: "row",
-      marginBottom: 3,
+      marginBottom: "3pt",
     },
     listText: {
       flex: 1,
@@ -140,19 +136,19 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     reflectionLine: {
       ...rule,
-      height: 24,
+      height: "24pt",
     },
     row: {
       flexDirection: "row",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const renderLabel = (label: string) => (
     <Text
@@ -168,18 +164,30 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
   const renderList = (items: string[] = [], numbered = false) =>
     items.length > 0 ? (
       items.map((item, index) => (
-        <View key={item} style={styles.listRow}>
-          <View style={styles.listMarker}>
+        <div key={item} style={{ display: "flex", ...styles.listRow }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.listMarker,
+            }}
+          >
             <Text variant="xs" color="mutedForeground" noMargin>
               {numbered ? `${index + 1}.` : "•"}
             </Text>
-          </View>
-          <View style={styles.listText}>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.listText,
+            }}
+          >
             <Text variant="xs" noMargin>
               {item}
             </Text>
-          </View>
-        </View>
+          </div>
+        </div>
       ))
     ) : (
       <Text variant="xs" color="mutedForeground" noMargin>
@@ -197,8 +205,8 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
   const footerText = `${data.subject} · ${data.gradeLevel} · ${data.lessonTitle}`;
 
   return (
-    <Document title={`Lesson Plan — ${data.lessonTitle}`}>
-      <Page size="A4" style={styles.page}>
+    <>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <PageHeader
           variant="simple"
           title={data.lessonTitle}
@@ -207,16 +215,23 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
           marginBottom={16}
         />
 
-        <View style={styles.infoRow}>
+        <div style={{ display: "flex", ...styles.infoRow }}>
           {info.map((item) => (
-            <View key={item.label} style={styles.colQuarter}>
+            <div
+              key={item.label}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.colQuarter,
+              }}
+            >
               {renderLabel(item.label)}
               <Text variant="xs" weight="medium" noMargin>
                 {item.value}
               </Text>
-            </View>
+            </div>
           ))}
-        </View>
+        </div>
 
         {data.essentialQuestion ? (
           <Section
@@ -233,8 +248,20 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
           </Section>
         ) : null}
 
-        <View style={{ ...styles.row, ...styles.block }}>
-          <View style={styles.colHalf}>
+        <div
+          style={{
+            display: "flex",
+            ...styles.row,
+            ...styles.block,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.colHalf,
+            }}
+          >
             {renderLabel("Objectives")}
             <Text
               variant="xs"
@@ -245,20 +272,32 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
               Students will be able to (SWBAT):
             </Text>
             {renderList(data.objectives, true)}
-          </View>
+          </div>
           {data.standards?.length ? (
-            <View style={styles.colQuarter}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.colQuarter,
+              }}
+            >
               {renderLabel("Standards")}
               {renderList(data.standards)}
-            </View>
+            </div>
           ) : null}
-          <View style={styles.colQuarter}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.colQuarter,
+            }}
+          >
             {renderLabel("Materials")}
             {renderList(data.materials)}
-          </View>
-        </View>
+          </div>
+        </div>
 
-        <View>
+        <div style={{ display: "flex", flexDirection: "column" }}>
           {renderLabel("Lesson Sequence")}
           <Table variant="grid" zebraStripe>
             <TableHeader>
@@ -284,7 +323,7 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
               ))}
             </TableBody>
           </Table>
-        </View>
+        </div>
 
         <PageFooter
           leftText={footerText}
@@ -292,37 +331,67 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
           sticky
           pagePadding={25}
         />
-      </Page>
+      </div>
 
-      <Page size="A4" style={styles.page}>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         {data.differentiation?.length ? (
-          <View style={styles.block}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.block,
+            }}
+          >
             {renderLabel("Differentiation")}
             {renderList(data.differentiation)}
-          </View>
+          </div>
         ) : null}
 
-        <View style={{ ...styles.row, ...styles.block }}>
-          <View style={styles.colHalf}>
+        <div
+          style={{
+            display: "flex",
+            ...styles.row,
+            ...styles.block,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.colHalf,
+            }}
+          >
             {renderLabel("Formative Assessment")}
             {renderList(data.assessment.formative)}
-          </View>
-          <View style={styles.colHalf}>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.colHalf,
+            }}
+          >
             {renderLabel("Summative Assessment")}
             {renderList(data.assessment.summative)}
-          </View>
-        </View>
+          </div>
+        </div>
 
         {data.homework ? (
-          <View style={styles.block}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.block,
+            }}
+          >
             {renderLabel("Homework")}
             <Text variant="xs" noMargin>
               {data.homework}
             </Text>
-          </View>
+          </div>
         ) : null}
 
-        <View>
+        <div style={{ display: "flex", flexDirection: "column" }}>
           {renderLabel("Teacher Reflection")}
           {data.reflection ? (
             <Text variant="xs" noMargin>
@@ -330,9 +399,16 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
             </Text>
           ) : null}
           {REFLECTION_LINE_KEYS.map((key) => (
-            <View key={key} style={styles.reflectionLine} />
+            <div
+              key={key}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.reflectionLine,
+              }}
+            />
           ))}
-        </View>
+        </div>
 
         <PageFooter
           leftText={footerText}
@@ -340,8 +416,8 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
           sticky
           pagePadding={25}
         />
-      </Page>
-    </Document>
+      </div>
+    </>
   );
 };
 

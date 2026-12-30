@@ -1,13 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
-import { Rect, Svg } from "@/registry/bases/takumi/lib/pdf-svg";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createBarcodeStyles } from "./barcode.styles";
@@ -33,33 +29,51 @@ export const Barcode = ({
     [data, format]
   );
   const color = resolveColor(accentColor ?? "primary", theme.colors);
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   if (encoded === null) {
     return (
-      <View style={containerStyles}>
-        <View
-          style={[
-            styles.placeholder,
-            { height, width: (QUIET_ZONE_MODULES * 2 + 60) * MODULE_WIDTH },
-          ]}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...containerStyles),
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.placeholder,
+            height: `${height}pt`,
+            width: `${(QUIET_ZONE_MODULES * 2 + 60) * MODULE_WIDTH}pt`,
+          }}
         >
-          <PDFText style={styles.placeholderText}>Invalid barcode</PDFText>
-        </View>
-        {caption && <PDFText style={styles.caption}>{caption}</PDFText>}
-      </View>
+          <span style={styles.placeholderText}>Invalid barcode</span>
+        </div>
+        {caption && <span style={styles.caption}>{caption}</span>}
+      </div>
     );
   }
 
   const width = (encoded.modules + QUIET_ZONE_MODULES * 2) * MODULE_WIDTH;
   return (
-    <View style={containerStyles}>
-      <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      <svg
+        style={{ height: `${height}pt`, width: `${width}pt` }}
+        viewBox={`0 0 ${width} ${height}`}
+      >
         {encoded.bars.map((bar) => (
-          <Rect
+          <rect
             key={`bar-${bar.x}`}
             x={(bar.x + QUIET_ZONE_MODULES) * MODULE_WIDTH}
             y={0}
@@ -68,8 +82,8 @@ export const Barcode = ({
             fill={color}
           />
         ))}
-      </Svg>
-      {caption && <PDFText style={styles.caption}>{caption}</PDFText>}
-    </View>
+      </svg>
+      {caption && <span style={styles.caption}>{caption}</span>}
+    </div>
   );
 };

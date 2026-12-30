@@ -1,4 +1,4 @@
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
+import type { CSSProperties } from "react";
 
 /** Horizontal layout of the totals block. */
 export type TotalsAlign = "right" | "full";
@@ -28,5 +28,5 @@ export interface TotalsProps {
   align?: TotalsAlign;
   accentColor?: string;
   renderingBase?: "takumi" | "forme";
-  style?: Style;
+  style?: CSSProperties;
 }

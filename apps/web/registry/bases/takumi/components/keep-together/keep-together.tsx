@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { View } from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { Style } from "@/registry/types/pdf-components";
 
 export interface KeepTogetherProps {
@@ -10,7 +9,14 @@ export interface KeepTogetherProps {
 }
 
 export const KeepTogether = ({ children, style }: KeepTogetherProps) => (
-  <View style={[{ breakInside: "avoid" }, style].filter(Boolean) as never}>
+  <div
+    style={{
+      breakInside: "avoid",
+      display: "flex",
+      flexDirection: "column",
+      ...style,
+    }}
+  >
     {children}
-  </View>
+  </div>
 );

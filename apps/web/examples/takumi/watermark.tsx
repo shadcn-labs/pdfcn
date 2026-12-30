@@ -2,14 +2,16 @@ import { Heading } from "@/registry/bases/takumi/components/heading/heading";
 import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
 import { PdfWatermark } from "@/registry/bases/takumi/components/watermark/watermark";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View style={{ minHeight: 680, position: "relative" }}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      minHeight: "680pt",
+      position: "relative",
+    }}
+  >
     <PdfWatermark text="DRAFT" />
     <Heading level={1}>Draft Document</Heading>
     <Text>
@@ -21,17 +23,15 @@ const DemoBody = () => (
     <Text>
       Use watermarks for draft, confidential, sample, or approval states.
     </Text>
-  </View>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

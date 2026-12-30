@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Text as PDFText,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createQuoteStyles } from "./quote.styles";
@@ -24,11 +21,11 @@ export const Quote = ({
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createQuoteStyles(theme), [theme]);
   const accent = resolveColor(accentColor, theme.colors);
-  const alignment: Style = { textAlign: align };
+  const alignment: CSSProperties = { textAlign: align };
   const centered = align === "center";
 
-  const containerStyles: Style[] = [
-    { breakInside: "avoid" as const },
+  const containerStyles: CSSProperties[] = [
+    { breakInside: "avoid" },
     styles.container,
     ...(centered
       ? [styles.centered]
@@ -39,14 +36,18 @@ export const Quote = ({
   }
 
   return (
-    <View style={containerStyles}>
-      {centered && (
-        <PDFText style={[styles.mark, { color: accent }]}>“</PDFText>
-      )}
-      <PDFText style={[styles.text, alignment]}>{text}</PDFText>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      {centered && <span style={{ ...styles.mark, color: accent }}>“</span>}
+      <span style={{ ...styles.text, ...alignment }}>{text}</span>
       {cite && (
-        <PDFText style={[styles.cite, alignment]}>{`— ${cite}`}</PDFText>
+        <span style={{ ...styles.cite, ...alignment }}>{`— ${cite}`}</span>
       )}
-    </View>
+    </div>
   );
 };

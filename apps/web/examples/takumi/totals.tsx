@@ -1,14 +1,9 @@
 import { Heading } from "@/registry/bases/takumi/components/heading/heading";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
 import { Totals } from "@/registry/bases/takumi/components/totals/totals";
-import {
-  Document,
-  Page,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DemoBody = () => (
-  <View>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Heading level={3}>Invoice</Heading>
     <Totals
       items={[
@@ -19,7 +14,7 @@ const DemoBody = () => (
       total="$9,900"
     />
     <Heading level={3}>Receipt</Heading>
-    <View style={{ width: 180 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: "180pt" }}>
       <Totals
         align="full"
         items={[
@@ -29,18 +24,16 @@ const DemoBody = () => (
         totalLabel="Paid by card"
         total="$18.50"
       />
-    </View>
-  </View>
+    </div>
+  </div>
 );
 
 const Demo = () => (
-  <Document>
-    <Page size="A4">
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </Page>
-  </Document>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
+  </div>
 );
 
 export default Demo;

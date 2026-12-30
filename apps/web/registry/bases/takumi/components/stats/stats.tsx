@@ -1,12 +1,9 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/takumi/lib/resolve-color";
 
 import { createStatsStyles } from "./stats.styles";
@@ -14,7 +11,10 @@ import type { StatItem, StatsColumns, StatsProps } from "./stats.types";
 
 type Styles = ReturnType<typeof createStatsStyles>;
 
-const getValueStyle = (columns: StatsColumns, styles: Styles): Style => {
+const getValueStyle = (
+  columns: StatsColumns,
+  styles: Styles
+): CSSProperties => {
   if (columns === 2) {
     return styles.valueLg;
   }
@@ -48,41 +48,62 @@ export const Stats = ({
 
   const rows = chunkItems(items, columns);
   const valueStyle = getValueStyle(columns, styles);
-  const noteStyle: Style[] = [
+  const noteStyle: CSSProperties[] = [
     styles.note,
     { color: resolveColor(accentColor, theme.colors) },
   ];
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(style);
   }
 
   return (
-    <View wrap={!noWrap} style={containerStyles}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+        ...(noWrap && { breakInside: "avoid" }),
+      }}
+    >
       {rows.map((row, rowIndex) => (
-        <View
+        <div
           key={rowIndex}
-          wrap={false}
-          style={
-            rowIndex === rows.length - 1
-              ? styles.row
-              : [styles.row, styles.rowGap]
-          }
+          style={{
+            display: "flex",
+            ...styles.row,
+            ...(rowIndex < rows.length - 1 && styles.rowGap),
+            breakInside: "avoid",
+          }}
         >
           {row.map((item, index) => (
-            <View key={index} style={styles.tile}>
-              <PDFText style={styles.label}>{item.label}</PDFText>
-              <PDFText style={valueStyle}>{item.value}</PDFText>
+            <div
+              key={index}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.tile,
+              }}
+            >
+              <span style={styles.label}>{item.label}</span>
+              <span style={valueStyle}>{item.value}</span>
               {item.note ? (
-                <PDFText style={noteStyle}>{item.note}</PDFText>
+                <span style={Object.assign({}, ...noteStyle)}>{item.note}</span>
               ) : null}
-            </View>
+            </div>
           ))}
           {Array.from({ length: columns - row.length }, (_, index) => (
-            <View key={`spacer-${index}`} style={styles.spacer} />
+            <div
+              key={`spacer-${index}`}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.spacer,
+              }}
+            />
           ))}
-        </View>
+        </div>
       ))}
-    </View>
+    </div>
   );
 };

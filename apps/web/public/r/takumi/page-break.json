@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "registry/bases/takumi/components/page-break/page-break.tsx",
-      "content": "import { View } from \"@/lib/pdf-primitives\";\nimport type { PDFComponentProps } from \"@/types/pdf-components\";\n\nexport interface PageBreakProps extends Omit<PDFComponentProps, \"children\"> {\n  children?: never;\n}\n\nexport const PageBreak = ({ style }: PageBreakProps) => (\n  <View style={[{ breakBefore: \"page\" }, style].filter(Boolean) as never} />\n);\n",
+      "content": "import type { PDFComponentProps } from \"@/types/pdf-components\";\n\nexport interface PageBreakProps extends Omit<PDFComponentProps, \"children\"> {\n  children?: never;\n}\n\nexport const PageBreak = ({ style }: PageBreakProps) => (\n  <div\n    style={{\n      breakBefore: \"page\",\n      display: \"flex\",\n      flexDirection: \"column\",\n      ...style,\n    }}\n  />\n);\n",
       "type": "registry:component",
       "target": "components/pdf/page-break/page-break.tsx"
     }

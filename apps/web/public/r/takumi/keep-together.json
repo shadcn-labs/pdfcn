@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "registry/bases/takumi/components/keep-together/keep-together.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\nimport { View } from \"@/lib/pdf-primitives\";\nimport type { Style } from \"@/types/pdf-components\";\n\nexport interface KeepTogetherProps {\n  children?: ReactNode;\n  minPresenceAhead?: number;\n  style?: Style;\n}\n\nexport const KeepTogether = ({ children, style }: KeepTogetherProps) => (\n  <View style={[{ breakInside: \"avoid\" }, style].filter(Boolean) as never}>\n    {children}\n  </View>\n);\n",
+      "content": "import type { ReactNode } from \"react\";\n\nimport type { Style } from \"@/types/pdf-components\";\n\nexport interface KeepTogetherProps {\n  children?: ReactNode;\n  minPresenceAhead?: number;\n  style?: Style;\n}\n\nexport const KeepTogether = ({ children, style }: KeepTogetherProps) => (\n  <div\n    style={{\n      breakInside: \"avoid\",\n      display: \"flex\",\n      flexDirection: \"column\",\n      ...style,\n    }}\n  >\n    {children}\n  </div>\n);\n",
       "type": "registry:component",
       "target": "components/pdf/keep-together/keep-together.tsx"
     }

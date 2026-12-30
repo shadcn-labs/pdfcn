@@ -69,7 +69,7 @@ pnpm registry:build     # from the repo root; runs apps/web/scripts/build-regist
 The script runs `shadcn build`, then does two things `shadcn build` alone does not:
 
 - **Rewrites imports** in the published JSON from source paths (`@/registry/...`) to install
-  targets (`@/components/pdf/text/text`, `@/lib/pdf-primitives`, `@/types/pdf-themes`, …), so
+  targets (`@/components/pdf/text/text`, `@/lib/resolve-color`, `@/types/pdf-themes`, …), so
   installed files resolve each other. Edit sources only; the generated JSON is never edited by
   hand.
 - **Validates each item's install closure**: everything reachable through `registryDependencies`
@@ -121,8 +121,8 @@ npx shadcn@latest add https://pdfcn.dev/r/takumi/text.json   # without the alias
 - The CLI installs the npm dependencies and `registryDependencies`, and writes files at each
   item's `target` under the configured aliases. For example `components/pdf/text/text.tsx` is
   imported as `@/components/pdf/text/text`. The CLI output lists every file it wrote.
-- Render with the base's own document primitives: Takumi's `Document` and `Page` from the
-  installed `lib/pdf-primitives.tsx`, Forme's from `@formepdf/react`. Wrap content in
+- Render with the base's own document primitives: Takumi needs none, Forme's come from
+  `@formepdf/react`, and bloodpdf's from the installed `lib/pdf-primitives.tsx`. Wrap content in
   `PdfcnThemeProvider`, optionally with `theme={…}` from an installed theme preset. Turning the
   tree into PDF bytes is covered in [rendering-bases.md](rendering-bases.md).
 - Every install is self-contained: the build validates the dependency closure, and each item

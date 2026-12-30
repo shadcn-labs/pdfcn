@@ -1,14 +1,10 @@
 import type React from "react";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  View,
-  Text as PDFText,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
-import type { Style } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 import { createListStyles } from "./list.styles";
 import type { ListItem, ListVariant, PdfListProps } from "./list.types";
@@ -16,7 +12,7 @@ import type { ListItem, ListVariant, PdfListProps } from "./list.types";
 type Styles = ReturnType<typeof createListStyles>;
 type GapProp = "xs" | "sm" | "md";
 
-const getGapStyle = (gap: GapProp, styles: Styles): Style => {
+const getGapStyle = (gap: GapProp, styles: Styles): CSSProperties => {
   if (gap === "xs") {
     return styles.itemRowGapXs;
   }
@@ -32,8 +28,8 @@ const buildRowStyles = (
   gap: GapProp,
   styles: Styles,
   align: "start" | "center" = "start"
-): Style[] => {
-  const row: Style[] = [
+): CSSProperties[] => {
+  const row: CSSProperties[] = [
     align === "center" ? styles.itemRowCenter : styles.itemRow,
   ];
   if (index !== total - 1) {
@@ -45,13 +41,37 @@ const buildRowStyles = (
 /** Bullet dot marker — solid filled for level 0, outline ring for nested levels. */
 const dotMarker = (level: number, styles: Styles): React.ReactElement =>
   level === 0 ? (
-    <View style={styles.markerBulletWrap}>
-      <View style={styles.markerBulletDot} />
-    </View>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerBulletWrap,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.markerBulletDot,
+        }}
+      />
+    </div>
   ) : (
-    <View style={styles.markerBulletSubWrap}>
-      <View style={styles.markerBulletSubDot} />
-    </View>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerBulletSubWrap,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.markerBulletSubDot,
+        }}
+      />
+    </div>
   );
 
 // eslint-disable-next-line no-use-before-define, prefer-const
@@ -80,14 +100,36 @@ const renderNumberedItem = (
   gap: GapProp,
   styles: Styles
 ): React.ReactElement => (
-  <View key={index} style={buildRowStyles(index, total, gap, styles, "center")}>
-    <View style={styles.markerNumberBadge}>
-      <PDFText style={styles.markerNumberText}>{`${index + 1}`}</PDFText>
-    </View>
-    <View style={styles.itemTextWrap}>
-      <PDFText style={styles.itemText}>{item.text}</PDFText>
-    </View>
-  </View>
+  <div
+    key={index}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign(
+        {},
+        ...buildRowStyles(index, total, gap, styles, "center")
+      ),
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerNumberBadge,
+      }}
+    >
+      <span style={styles.markerNumberText}>{`${index + 1}`}</span>
+    </div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.itemTextWrap,
+      }}
+    >
+      <span style={styles.itemText}>{item.text}</span>
+    </div>
+  </div>
 );
 
 const renderChecklistItem = (
@@ -99,17 +141,35 @@ const renderChecklistItem = (
 ): React.ReactElement => {
   const isChecked = item.checked ?? true;
   return (
-    <View
+    <div
       key={index}
-      style={buildRowStyles(index, total, gap, styles, "center")}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign(
+          {},
+          ...buildRowStyles(index, total, gap, styles, "center")
+        ),
+      }}
     >
-      <View
-        style={[styles.checkBox, isChecked ? styles.checkBoxChecked : {}]}
-      ></View>
-      <View style={styles.itemTextWrap}>
-        <PDFText style={styles.itemText}>{item.text}</PDFText>
-      </View>
-    </View>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.checkBox,
+          ...(isChecked ? styles.checkBoxChecked : {}),
+        }}
+      ></div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
+        <span style={styles.itemText}>{item.text}</span>
+      </div>
+    </div>
   );
 };
 
@@ -120,14 +180,32 @@ const renderIconItem = (
   gap: GapProp,
   styles: Styles
 ): React.ReactElement => (
-  <View key={index} style={buildRowStyles(index, total, gap, styles, "center")}>
-    <View style={styles.iconBox}>
-      <PDFText style={styles.iconMark}>★</PDFText>
-    </View>
-    <View style={styles.itemTextWrap}>
-      <PDFText style={styles.itemText}>{item.text}</PDFText>
-    </View>
-  </View>
+  <div
+    key={index}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign(
+        {},
+        ...buildRowStyles(index, total, gap, styles, "center")
+      ),
+    }}
+  >
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.iconBox }}
+    >
+      <span style={styles.iconMark}>★</span>
+    </div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.itemTextWrap,
+      }}
+    >
+      <span style={styles.itemText}>{item.text}</span>
+    </div>
+  </div>
 );
 
 const renderDescriptiveItem = (
@@ -137,15 +215,34 @@ const renderDescriptiveItem = (
   gap: GapProp,
   styles: Styles
 ): React.ReactElement => (
-  <View key={index} style={buildRowStyles(index, total, gap, styles)}>
-    <View style={styles.descriptiveAccent} />
-    <View style={styles.descriptiveContent}>
-      <PDFText style={styles.descriptiveTitle}>{item.text}</PDFText>
+  <div
+    key={index}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.descriptiveAccent,
+      }}
+    />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.descriptiveContent,
+      }}
+    >
+      <span style={styles.descriptiveTitle}>{item.text}</span>
       {item.description ? (
-        <PDFText style={styles.descriptiveDesc}>{item.description}</PDFText>
+        <span style={styles.descriptiveDesc}>{item.description}</span>
       ) : null}
-    </View>
-  </View>
+    </div>
+  </div>
 );
 
 const renderItem = (
@@ -190,46 +287,76 @@ const renderItemList = (
   styles: Styles,
   level: number
 ): React.ReactElement => (
-  <View style={level > 0 ? styles.childrenContainer : undefined}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...(level > 0 ? styles.childrenContainer : undefined),
+    }}
+  >
     {items.map((item, index) =>
       renderItem(item, index, items.length, variant, gap, styles, level)
     )}
-  </View>
+  </div>
 );
 
 renderBulletItem = (item, index, total, gap, styles, level) => (
-  <View key={index}>
-    <View style={buildRowStyles(index, total, gap, styles)}>
+  <div style={{ display: "flex", flexDirection: "column" }} key={index}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+      }}
+    >
       {dotMarker(level, styles)}
-      <View style={styles.itemTextWrap}>
-        <PDFText style={styles.itemText}>{item.text}</PDFText>
-      </View>
-    </View>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
+        <span style={styles.itemText}>{item.text}</span>
+      </div>
+    </div>
     {item.children && item.children.length > 0
       ? renderItemList(item.children, "bullet", gap, styles, level + 1)
       : null}
-  </View>
+  </div>
 );
 
 renderMultiLevelItem = (item, index, total, gap, styles, level) => (
-  <View key={index}>
-    <View style={buildRowStyles(index, total, gap, styles)}>
+  <div style={{ display: "flex", flexDirection: "column" }} key={index}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+      }}
+    >
       {dotMarker(level, styles)}
-      <View style={styles.itemTextWrap}>
-        <PDFText
-          style={[
-            level === 0 ? styles.itemText : styles.itemTextSub,
-            level === 0 ? styles.itemTextBold : {},
-          ]}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
+        <span
+          style={{
+            ...(level === 0 ? styles.itemText : styles.itemTextSub),
+            ...(level === 0 ? styles.itemTextBold : {}),
+          }}
         >
           {item.text}
-        </PDFText>
-      </View>
-    </View>
+        </span>
+      </div>
+    </div>
     {item.children && item.children.length > 0
       ? renderItemList(item.children, "multi-level", gap, styles, level + 1)
       : null}
-  </View>
+  </div>
 );
 
 export const PdfList = ({
@@ -243,17 +370,24 @@ export const PdfList = ({
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createListStyles(theme), [theme]);
 
-  const containerStyles: Style[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (_level > 0) {
     containerStyles.push(styles.childrenContainer);
   }
   const styleArray = style ? [...containerStyles, style] : containerStyles;
 
   return (
-    <View wrap={!noWrap} style={styleArray}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+        ...(noWrap && { breakInside: "avoid" }),
+      }}
+    >
       {items.map((item, index) =>
         renderItem(item, index, items.length, variant, gap, styles, _level)
       )}
-    </View>
+    </div>
   );
 };

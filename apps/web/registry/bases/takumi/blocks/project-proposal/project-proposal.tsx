@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { PdfGraph } from "@/registry/bases/takumi/components/graph/graph";
 import { KeepTogether } from "@/registry/bases/takumi/components/keep-together/keep-together";
 import { PageNumber } from "@/registry/bases/takumi/components/page-number/page-number";
@@ -8,12 +10,6 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/takumi/components/theme-provider";
-import {
-  Document,
-  Page,
-  StyleSheet,
-  View,
-} from "@/registry/bases/takumi/lib/pdf-primitives";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { ProjectProposalProps } from "./project-proposal.types";
@@ -57,40 +53,40 @@ const sampleData: ProjectProposalProps = {
 const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
   const theme = usePdfcnTheme();
 
-  const styles = StyleSheet.create({
+  const styles = {
     checkSquare: {
       alignItems: "center",
       borderColor: theme.colors.border,
-      borderRadius: 3,
+      borderRadius: "3pt",
       borderStyle: "solid",
-      borderWidth: 1.5,
-      height: 16,
+      borderWidth: "1.5pt",
+      height: "16pt",
       justifyContent: "center",
-      marginRight: 8,
-      width: 16,
+      marginRight: "8pt",
+      width: "16pt",
     },
     checkSquareChecked: {
       backgroundColor: theme.colors.success,
       borderColor: theme.colors.success,
     },
     chromeFooter: {
-      bottom: 20,
+      bottom: "20pt",
       display: "flex",
       flexDirection: "column",
-      gap: 2,
-      left: 56,
-      right: 56,
+      gap: "2pt",
+      left: "56pt",
+      right: "56pt",
     },
     chromeHeader: {
       borderBottomColor: theme.colors.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
       display: "flex",
       flexDirection: "row",
-      left: 56,
-      paddingBottom: 6,
-      right: 56,
-      top: 20,
+      left: "56pt",
+      paddingBottom: "6pt",
+      right: "56pt",
+      top: "20pt",
     },
     flexOne: {
       flex: 1,
@@ -103,38 +99,38 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
       alignItems: "center",
       display: "flex",
       flexDirection: "row",
-      gap: 8,
-      marginTop: 6,
+      gap: "8pt",
+      marginTop: "6pt",
     },
     legendSwatch: {
-      borderRadius: 2,
-      height: 10,
-      width: 10,
+      borderRadius: "2pt",
+      height: "10pt",
+      width: "10pt",
     },
     listRow: {
       alignItems: "center",
       display: "flex",
       flexDirection: "row",
-      marginBottom: 8,
+      marginBottom: "8pt",
     },
     milestoneRow: {
-      marginBottom: 10,
+      marginBottom: "10pt",
     },
     numberBadge: {
       alignItems: "center",
       backgroundColor: theme.colors.primary,
-      borderRadius: 10,
-      height: 20,
+      borderRadius: "10pt",
+      height: "20pt",
       justifyContent: "center",
-      marginRight: 8,
-      width: 20,
+      marginRight: "8pt",
+      width: "20pt",
     },
     page: {
       backgroundColor: theme.colors.background,
       boxSizing: "border-box",
-      minHeight: 841,
-      padding: theme.spacing.page.marginTop,
-      paddingBottom: theme.spacing.page.marginBottom,
+      minHeight: "841pt",
+      padding: `${theme.spacing.page.marginTop}pt`,
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
       position: "relative",
     },
     pageBreak: {
@@ -143,18 +139,18 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
     statRow: {
       display: "flex",
       flexDirection: "row",
-      gap: 12,
-      marginBottom: 4,
+      gap: "12pt",
+      marginBottom: "4pt",
     },
     statTile: {
       borderColor: theme.colors.border,
-      borderRadius: 8,
+      borderRadius: "8pt",
       borderStyle: "solid",
-      borderWidth: 1,
+      borderWidth: "1pt",
       flex: 1,
-      padding: 12,
+      padding: "12pt",
     },
-  });
+  } satisfies Record<string, CSSProperties>;
 
   const accent = data.accentColor ?? theme.colors.primary;
   const budget = data.budget ?? [];
@@ -176,8 +172,14 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
   // stays continuous and the remaining rows still paginate naturally.
   // Marker visuals mirror the list component's numbered badge and checkbox.
   const renderDeliverableRow = (text: string, index: number) => (
-    <View style={styles.listRow}>
-      <View style={styles.numberBadge}>
+    <div style={styles.listRow}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.numberBadge,
+        }}
+      >
         <Text
           variant="xs"
           weight="bold"
@@ -186,36 +188,51 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
         >
           {`${index + 1}`}
         </Text>
-      </View>
-      <View style={styles.flexOne}>
+      </div>
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.flexOne }}
+      >
         <Text variant="sm" noMargin>
           {text}
         </Text>
-      </View>
-    </View>
+      </div>
+    </div>
   );
 
   const renderNextStepRow = (text: string, done: boolean) => (
-    <View style={styles.listRow}>
-      <View
-        style={[styles.checkSquare, done ? styles.checkSquareChecked : {}]}
+    <div style={styles.listRow}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.checkSquare,
+          ...(done ? styles.checkSquareChecked : {}),
+        }}
       />
-      <View style={styles.flexOne}>
+      <div
+        style={{ display: "flex", flexDirection: "column", ...styles.flexOne }}
+      >
         <Text variant="sm" noMargin>
           {text}
         </Text>
-      </View>
-    </View>
+      </div>
+    </div>
   );
 
   return (
-    <Document title={`Project Proposal — ${data.projectTitle}`}>
-      <Page size="A4" style={styles.page}>
+    <>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         {/* Repeating chrome: fixed elements render on every page, so
             multi-page proposals keep the header and footer on
             continuation pages. */}
-        <View fixed style={styles.chromeHeader}>
-          <View style={styles.flexOne}>
+        <div style={{ ...styles.chromeHeader, position: "fixed" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.flexOne,
+            }}
+          >
             <Text
               variant="xs"
               weight="bold"
@@ -225,14 +242,20 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
             >
               {data.company}
             </Text>
-          </View>
+          </div>
           <Text variant="xs" color="mutedForeground" noMargin>
             {data.projectTitle}
           </Text>
-        </View>
-        <View fixed style={styles.chromeFooter}>
-          <View style={styles.footerRow}>
-            <View style={styles.flexOne}>
+        </div>
+        <div style={{ ...styles.chromeFooter, position: "fixed" }}>
+          <div style={styles.footerRow}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.flexOne,
+              }}
+            >
               <Text
                 variant="xs"
                 weight="semibold"
@@ -241,17 +264,17 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
               >
                 {data.company}
               </Text>
-            </View>
+            </div>
             <Text variant="xs" color="mutedForeground" noMargin>
               {`${data.client} · ${data.date}`}
             </Text>
-          </View>
+          </div>
           <PageNumber
             format="Page {page} of {total}"
             align="center"
             size="xs"
           />
-        </View>
+        </div>
         <Section spacing="none">
           <Text
             variant="xs"
@@ -275,11 +298,15 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
               <Text variant="lg" weight="bold" noMargin>
                 At a glance
               </Text>
-              <View style={styles.statRow}>
+              <div style={styles.statRow}>
                 {data.stats.map((stat) => (
-                  <View
+                  <div
                     key={`${stat.label}-${stat.value}`}
-                    style={styles.statTile}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      ...styles.statTile,
+                    }}
                   >
                     <Text
                       variant="xs"
@@ -298,9 +325,9 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
                         {stat.note}
                       </Text>
                     )}
-                  </View>
+                  </div>
                 ))}
-              </View>
+              </div>
             </KeepTogether>
           </Section>
         )}
@@ -313,9 +340,12 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
               {renderDeliverableRow(data.deliverables[0], 0)}
             </KeepTogether>
             {data.deliverables.slice(1).map((deliverable, index) => (
-              <View key={`${deliverable}-${index}`}>
+              <div
+                style={{ display: "flex", flexDirection: "column" }}
+                key={`${deliverable}-${index}`}
+              >
                 {renderDeliverableRow(deliverable, index + 1)}
-              </View>
+              </div>
             ))}
           </Section>
         )}
@@ -325,7 +355,13 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
               <Text variant="lg" weight="bold" noMargin>
                 Timeline
               </Text>
-              <View style={styles.milestoneRow}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  ...styles.milestoneRow,
+                }}
+              >
                 <Text
                   variant="xs"
                   weight="semibold"
@@ -341,11 +377,17 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
                 <Text variant="sm" color="mutedForeground" noMargin>
                   {data.milestones[0].body}
                 </Text>
-              </View>
+              </div>
             </KeepTogether>
             {data.milestones.slice(1).map((milestone) => (
               <KeepTogether key={`${milestone.date}-${milestone.title}`}>
-                <View style={styles.milestoneRow}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    ...styles.milestoneRow,
+                  }}
+                >
                   <Text
                     variant="xs"
                     weight="semibold"
@@ -361,14 +403,21 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
                   <Text variant="sm" color="mutedForeground" noMargin>
                     {milestone.body}
                   </Text>
-                </View>
+                </div>
               </KeepTogether>
             ))}
           </Section>
         )}
-      </Page>
+      </div>
       {hasSecondPage && (
-        <Page size="A4" style={[styles.page, styles.pageBreak]}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.page,
+            ...styles.pageBreak,
+          }}
+        >
           {budget.length > 0 && (
             <Section spacing="sm">
               <KeepTogether>
@@ -392,25 +441,36 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
                 const percent =
                   budgetTotal > 0 ? (slice.value / budgetTotal) * 100 : 0;
                 return (
-                  <View
+                  <div
                     key={`${slice.label}-${slice.value}`}
                     style={styles.legendRow}
                   >
-                    <View
-                      style={[styles.legendSwatch, { backgroundColor: color }]}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        ...styles.legendSwatch,
+                        backgroundColor: color,
+                      }}
                     />
-                    <View style={styles.flexOne}>
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        ...styles.flexOne,
+                      }}
+                    >
                       <Text variant="sm" noMargin>
                         {slice.label}
                       </Text>
-                    </View>
+                    </div>
                     <Text variant="sm" color="mutedForeground" noMargin>
                       {`${slice.value}`}
                     </Text>
                     <Text variant="sm" weight="semibold" noMargin>
                       {`${percent.toFixed(1)}%`}
                     </Text>
-                  </View>
+                  </div>
                 );
               })}
             </Section>
@@ -427,9 +487,12 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
                 )}
               </KeepTogether>
               {data.nextSteps.slice(1).map((step, index) => (
-                <View key={`${step.text}-${index}`}>
+                <div
+                  style={{ display: "flex", flexDirection: "column" }}
+                  key={`${step.text}-${index}`}
+                >
                   {renderNextStepRow(step.text, step.done ?? false)}
-                </View>
+                </div>
               ))}
             </Section>
           )}
@@ -459,9 +522,9 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
               </KeepTogether>
             </Section>
           )}
-        </Page>
+        </div>
       )}
-    </Document>
+    </>
   );
 };
 
