@@ -89,6 +89,7 @@ import forme_stats from "@/examples/forme/stats";
 import forme_table from "@/examples/forme/table";
 import forme_text from "@/examples/forme/text";
 import forme_totals from "@/examples/forme/totals";
+import forme_title from "@/examples/forme/title";
 import forme_watermark from "@/examples/forme/watermark";
 import forme_work_order from "@/examples/forme/work-order";
 import takumi_alert from "@/examples/takumi/alert";
@@ -136,6 +137,7 @@ import takumi_stats from "@/examples/takumi/stats";
 import takumi_table from "@/examples/takumi/table";
 import takumi_text from "@/examples/takumi/text";
 import takumi_totals from "@/examples/takumi/totals";
+import takumi_title from "@/examples/takumi/title";
 import takumi_watermark from "@/examples/takumi/watermark";
 import takumi_work_order from "@/examples/takumi/work-order";
 import type { BaseName } from "@/registry/bases";
@@ -235,6 +237,7 @@ export const demos: Record<BaseName, DemoMap> = {
     table: forme_table,
     text: forme_text,
     totals: forme_totals,
+    title: forme_title,
     watermark: forme_watermark,
     "work-order": forme_work_order,
   },
@@ -284,6 +287,7 @@ export const demos: Record<BaseName, DemoMap> = {
     table: takumi_table,
     text: takumi_text,
     totals: takumi_totals,
+    title: takumi_title,
     watermark: takumi_watermark,
     "work-order": takumi_work_order,
   },
