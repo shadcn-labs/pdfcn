@@ -8,6 +8,7 @@ const DEFAULT_MARGIN = 40;
 const BLOCK_NAMES = new Set([
   "business-letter",
   "cover-letter",
+  "certificate",
   "event-agenda",
   "event-ticket",
   "gift-certificate",
@@ -52,6 +53,10 @@ const COMPONENT_SIZES: Record<
   Extract<RenderOptions, { viewport?: never }>["size"]
 > = {
   badge: { height: pointToCssPixel(200), width: pointToCssPixel(595) },
+  certificate: {
+    height: pointToCssPixel(595),
+    width: pointToCssPixel(842),
+  },
   "event-ticket": {
     height: pointToCssPixel(252),
     width: pointToCssPixel(504),

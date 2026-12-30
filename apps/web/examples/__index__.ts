@@ -50,6 +50,7 @@ import forme_barcode from "@/examples/forme/barcode";
 import forme_card from "@/examples/forme/card";
 import forme_columns from "@/examples/forme/columns";
 import forme_code from "@/examples/forme/code";
+import forme_certificate from "@/examples/forme/certificate";
 import forme_data_table from "@/examples/forme/data-table";
 import forme_divider from "@/examples/forme/divider";
 import forme_event_agenda from "@/examples/forme/event-agenda";
@@ -106,6 +107,7 @@ import takumi_card from "@/examples/takumi/card";
 import takumi_columns from "@/examples/takumi/columns";
 import takumi_cover_letter from "@/examples/takumi/cover-letter";
 import takumi_code from "@/examples/takumi/code";
+import takumi_certificate from "@/examples/takumi/certificate";
 import takumi_data_table from "@/examples/takumi/data-table";
 import takumi_divider from "@/examples/takumi/divider";
 import takumi_event_agenda from "@/examples/takumi/event-agenda";
@@ -216,6 +218,7 @@ export const demos: Record<BaseName, DemoMap> = {
     card: forme_card,
     columns: forme_columns,
     code: forme_code,
+    certificate: forme_certificate,
     "data-table": forme_data_table,
     divider: forme_divider,
     "event-agenda": forme_event_agenda,
@@ -274,6 +277,7 @@ export const demos: Record<BaseName, DemoMap> = {
     columns: takumi_columns,
     "cover-letter": takumi_cover_letter,
     code: takumi_code,
+    certificate: takumi_certificate,
     "data-table": takumi_data_table,
     divider: takumi_divider,
     "event-agenda": takumi_event_agenda,
