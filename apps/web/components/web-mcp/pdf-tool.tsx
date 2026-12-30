@@ -5,6 +5,7 @@ import { useWebMCP } from "use-webmcp-tool";
 import { SITE } from "@/constants/site";
 
 const BLOCK_NAMES = [
+  "event-agenda",
   "event-ticket",
   "gift-certificate",
   "invoice-classic",
@@ -50,7 +51,7 @@ export const GeneratePdfTool = () => {
       properties: {
         base: {
           description: "PDF rendering engine (default: takumi)",
-          enum: ["takumi", "forme"],
+          enum: ["takumi", "forme", "bloodpdf"],
           type: "string",
         },
         block: {

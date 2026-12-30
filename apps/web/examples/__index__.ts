@@ -1,7 +1,52 @@
 import type { ComponentType } from "react";
 
+import bloodpdf_alert from "@/examples/bloodpdf/alert";
+import bloodpdf_badge from "@/examples/bloodpdf/badge";
+import bloodpdf_card from "@/examples/bloodpdf/card";
+import bloodpdf_data_table from "@/examples/bloodpdf/data-table";
+import bloodpdf_divider from "@/examples/bloodpdf/divider";
+import bloodpdf_event_agenda from "@/examples/bloodpdf/event-agenda";
+import bloodpdf_event_ticket from "@/examples/bloodpdf/event-ticket";
+import bloodpdf_form from "@/examples/bloodpdf/form";
+import bloodpdf_gift_certificate from "@/examples/bloodpdf/gift-certificate";
+import bloodpdf_graph from "@/examples/bloodpdf/graph";
+import bloodpdf_heading from "@/examples/bloodpdf/heading";
+import bloodpdf_invoice_classic from "@/examples/bloodpdf/invoice-classic";
+import bloodpdf_invoice_consultant from "@/examples/bloodpdf/invoice-consultant";
+import bloodpdf_invoice_corporate from "@/examples/bloodpdf/invoice-corporate";
+import bloodpdf_invoice_creative from "@/examples/bloodpdf/invoice-creative";
+import bloodpdf_invoice_minimal from "@/examples/bloodpdf/invoice-minimal";
+import bloodpdf_invoice_modern from "@/examples/bloodpdf/invoice-modern";
+import bloodpdf_keep_together from "@/examples/bloodpdf/keep-together";
+import bloodpdf_key_value from "@/examples/bloodpdf/key-value";
+import bloodpdf_lesson_plan from "@/examples/bloodpdf/lesson-plan";
+import bloodpdf_link from "@/examples/bloodpdf/link";
+import bloodpdf_list from "@/examples/bloodpdf/list";
+import bloodpdf_medical_intake_form from "@/examples/bloodpdf/medical-intake-form";
+import bloodpdf_meeting_minutes from "@/examples/bloodpdf/meeting-minutes";
+import bloodpdf_packing_slip from "@/examples/bloodpdf/packing-slip";
+import bloodpdf_page_break from "@/examples/bloodpdf/page-break";
+import bloodpdf_page_footer from "@/examples/bloodpdf/page-footer";
+import bloodpdf_page_header from "@/examples/bloodpdf/page-header";
+import bloodpdf_page_number from "@/examples/bloodpdf/page-number";
+import bloodpdf_pdf_image from "@/examples/bloodpdf/pdf-image";
+import bloodpdf_press_release from "@/examples/bloodpdf/press-release";
+import bloodpdf_qrcode from "@/examples/bloodpdf/qrcode";
+import bloodpdf_report_financial from "@/examples/bloodpdf/report-financial";
+import bloodpdf_report_marketing from "@/examples/bloodpdf/report-marketing";
+import bloodpdf_report_operations from "@/examples/bloodpdf/report-operations";
+import bloodpdf_report_security from "@/examples/bloodpdf/report-security";
+import bloodpdf_section from "@/examples/bloodpdf/section";
+import bloodpdf_shipping_label from "@/examples/bloodpdf/shipping-label";
+import bloodpdf_signature from "@/examples/bloodpdf/signature";
+import bloodpdf_stack from "@/examples/bloodpdf/stack";
+import bloodpdf_table from "@/examples/bloodpdf/table";
+import bloodpdf_text from "@/examples/bloodpdf/text";
+import bloodpdf_watermark from "@/examples/bloodpdf/watermark";
+import bloodpdf_work_order from "@/examples/bloodpdf/work-order";
 import forme_alert from "@/examples/forme/alert";
 import forme_badge from "@/examples/forme/badge";
+import forme_barcode from "@/examples/forme/barcode";
 import forme_card from "@/examples/forme/card";
 import forme_code from "@/examples/forme/code";
 import forme_data_table from "@/examples/forme/data-table";
@@ -32,7 +77,9 @@ import forme_page_header from "@/examples/forme/page-header";
 import forme_page_number from "@/examples/forme/page-number";
 import forme_pdf_image from "@/examples/forme/pdf-image";
 import forme_press_release from "@/examples/forme/press-release";
+import forme_progress from "@/examples/forme/progress";
 import forme_qrcode from "@/examples/forme/qrcode";
+import forme_quote from "@/examples/forme/quote";
 import forme_report_financial from "@/examples/forme/report-financial";
 import forme_report_marketing from "@/examples/forme/report-marketing";
 import forme_report_operations from "@/examples/forme/report-operations";
@@ -40,13 +87,18 @@ import forme_report_security from "@/examples/forme/report-security";
 import forme_section from "@/examples/forme/section";
 import forme_shipping_label from "@/examples/forme/shipping-label";
 import forme_signature from "@/examples/forme/signature";
+import forme_spacer from "@/examples/forme/spacer";
 import forme_stack from "@/examples/forme/stack";
+import forme_stats from "@/examples/forme/stats";
 import forme_table from "@/examples/forme/table";
 import forme_text from "@/examples/forme/text";
+import forme_totals from "@/examples/forme/totals";
 import forme_watermark from "@/examples/forme/watermark";
 import forme_work_order from "@/examples/forme/work-order";
+import takumi_addresses from "@/examples/takumi/addresses";
 import takumi_alert from "@/examples/takumi/alert";
 import takumi_badge from "@/examples/takumi/badge";
+import takumi_barcode from "@/examples/takumi/barcode";
 import takumi_card from "@/examples/takumi/card";
 import takumi_code from "@/examples/takumi/code";
 import takumi_data_table from "@/examples/takumi/data-table";
@@ -77,17 +129,23 @@ import takumi_page_header from "@/examples/takumi/page-header";
 import takumi_page_number from "@/examples/takumi/page-number";
 import takumi_pdf_image from "@/examples/takumi/pdf-image";
 import takumi_press_release from "@/examples/takumi/press-release";
+import takumi_progress from "@/examples/takumi/progress";
 import takumi_qrcode from "@/examples/takumi/qrcode";
+import takumi_quote from "@/examples/takumi/quote";
 import takumi_report_financial from "@/examples/takumi/report-financial";
 import takumi_report_marketing from "@/examples/takumi/report-marketing";
 import takumi_report_operations from "@/examples/takumi/report-operations";
 import takumi_report_security from "@/examples/takumi/report-security";
+import takumi_resume from "@/examples/takumi/resume";
 import takumi_section from "@/examples/takumi/section";
 import takumi_shipping_label from "@/examples/takumi/shipping-label";
 import takumi_signature from "@/examples/takumi/signature";
+import takumi_spacer from "@/examples/takumi/spacer";
 import takumi_stack from "@/examples/takumi/stack";
+import takumi_stats from "@/examples/takumi/stats";
 import takumi_table from "@/examples/takumi/table";
 import takumi_text from "@/examples/takumi/text";
+import takumi_totals from "@/examples/takumi/totals";
 import takumi_watermark from "@/examples/takumi/watermark";
 import takumi_work_order from "@/examples/takumi/work-order";
 import type { BaseName } from "@/registry/bases";
@@ -95,9 +153,56 @@ import type { BaseName } from "@/registry/bases";
 type DemoMap = Record<string, ComponentType>;
 
 export const demos: Record<BaseName, DemoMap> = {
+  bloodpdf: {
+    alert: bloodpdf_alert,
+    badge: bloodpdf_badge,
+    card: bloodpdf_card,
+    "data-table": bloodpdf_data_table,
+    divider: bloodpdf_divider,
+    "event-agenda": bloodpdf_event_agenda,
+    "event-ticket": bloodpdf_event_ticket,
+    form: bloodpdf_form,
+    "gift-certificate": bloodpdf_gift_certificate,
+    graph: bloodpdf_graph,
+    heading: bloodpdf_heading,
+    "invoice-classic": bloodpdf_invoice_classic,
+    "invoice-consultant": bloodpdf_invoice_consultant,
+    "invoice-corporate": bloodpdf_invoice_corporate,
+    "invoice-creative": bloodpdf_invoice_creative,
+    "invoice-minimal": bloodpdf_invoice_minimal,
+    "invoice-modern": bloodpdf_invoice_modern,
+    "keep-together": bloodpdf_keep_together,
+    "key-value": bloodpdf_key_value,
+    "lesson-plan": bloodpdf_lesson_plan,
+    link: bloodpdf_link,
+    list: bloodpdf_list,
+    "medical-intake-form": bloodpdf_medical_intake_form,
+    "meeting-minutes": bloodpdf_meeting_minutes,
+    "packing-slip": bloodpdf_packing_slip,
+    "page-break": bloodpdf_page_break,
+    "page-footer": bloodpdf_page_footer,
+    "page-header": bloodpdf_page_header,
+    "page-number": bloodpdf_page_number,
+    "pdf-image": bloodpdf_pdf_image,
+    "press-release": bloodpdf_press_release,
+    qrcode: bloodpdf_qrcode,
+    "report-financial": bloodpdf_report_financial,
+    "report-marketing": bloodpdf_report_marketing,
+    "report-operations": bloodpdf_report_operations,
+    "report-security": bloodpdf_report_security,
+    section: bloodpdf_section,
+    "shipping-label": bloodpdf_shipping_label,
+    signature: bloodpdf_signature,
+    stack: bloodpdf_stack,
+    table: bloodpdf_table,
+    text: bloodpdf_text,
+    watermark: bloodpdf_watermark,
+    "work-order": bloodpdf_work_order,
+  },
   forme: {
     alert: forme_alert,
     badge: forme_badge,
+    barcode: forme_barcode,
     card: forme_card,
     code: forme_code,
     "data-table": forme_data_table,
@@ -128,7 +233,9 @@ export const demos: Record<BaseName, DemoMap> = {
     "page-number": forme_page_number,
     "pdf-image": forme_pdf_image,
     "press-release": forme_press_release,
+    progress: forme_progress,
     qrcode: forme_qrcode,
+    quote: forme_quote,
     "report-financial": forme_report_financial,
     "report-marketing": forme_report_marketing,
     "report-operations": forme_report_operations,
@@ -136,15 +243,20 @@ export const demos: Record<BaseName, DemoMap> = {
     section: forme_section,
     "shipping-label": forme_shipping_label,
     signature: forme_signature,
+    spacer: forme_spacer,
     stack: forme_stack,
+    stats: forme_stats,
     table: forme_table,
     text: forme_text,
+    totals: forme_totals,
     watermark: forme_watermark,
     "work-order": forme_work_order,
   },
   takumi: {
+    addresses: takumi_addresses,
     alert: takumi_alert,
     badge: takumi_badge,
+    barcode: takumi_barcode,
     card: takumi_card,
     code: takumi_code,
     "data-table": takumi_data_table,
@@ -175,17 +287,23 @@ export const demos: Record<BaseName, DemoMap> = {
     "page-number": takumi_page_number,
     "pdf-image": takumi_pdf_image,
     "press-release": takumi_press_release,
+    progress: takumi_progress,
     qrcode: takumi_qrcode,
+    quote: takumi_quote,
     "report-financial": takumi_report_financial,
     "report-marketing": takumi_report_marketing,
     "report-operations": takumi_report_operations,
     "report-security": takumi_report_security,
+    resume: takumi_resume,
     section: takumi_section,
     "shipping-label": takumi_shipping_label,
     signature: takumi_signature,
+    spacer: takumi_spacer,
     stack: takumi_stack,
+    stats: takumi_stats,
     table: takumi_table,
     text: takumi_text,
+    totals: takumi_totals,
     watermark: takumi_watermark,
     "work-order": takumi_work_order,
   },
