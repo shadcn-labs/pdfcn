@@ -16,6 +16,7 @@ let serializedTheme = professionalTheme;
 
 export interface PdfcnThemeProviderProps {
   theme?: PdfcnTheme;
+  /** Only applies when the child is, or returns, the `<Document>` itself. */
   document?: PdfDocumentOptions;
   children: ReactNode;
 }

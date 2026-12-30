@@ -83,7 +83,7 @@ Every Forme block takes a `document` prop. It accepts the options of Forme's `Do
 <InvoiceClassicDocument document={{ lang: "en-US", pdfUa: true, pdfa: "2a" }} />
 ```
 
-`PdfcnThemeProvider` takes the same prop when you build your own document.
+When you build your own document, set these options on `<Document>` directly. `PdfcnThemeProvider` only applies its `document` prop when the provider wraps the component that returns `<Document>`, as the blocks do. It has no effect inside a `<Page>`.
 
 PDF/UA and PDF/A need every font embedded, and the default theme uses Helvetica, which isn't. Register the fonts you use, or install the metric-compatible standard fonts:
 
