@@ -98,6 +98,7 @@ import forme_work_order from "@/examples/forme/work-order";
 import takumi_addresses from "@/examples/takumi/addresses";
 import takumi_alert from "@/examples/takumi/alert";
 import takumi_badge from "@/examples/takumi/badge";
+import takumi_barcode from "@/examples/takumi/barcode";
 import takumi_business_letter from "@/examples/takumi/business-letter";
 import takumi_card from "@/examples/takumi/card";
 import takumi_columns from "@/examples/takumi/columns";
@@ -256,6 +257,7 @@ export const demos: Record<BaseName, DemoMap> = {
     addresses: takumi_addresses,
     alert: takumi_alert,
     badge: takumi_badge,
+    barcode: takumi_barcode,
     "business-letter": takumi_business_letter,
     card: takumi_card,
     columns: takumi_columns,
