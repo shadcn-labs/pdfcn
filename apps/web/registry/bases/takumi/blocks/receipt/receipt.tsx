@@ -222,16 +222,20 @@ export const ReceiptDocument = ({
   data?: ReceiptData;
 } & Partial<ReceiptData>) => {
   const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
-  // Sample fees and notes must never appear on a real receipt.
-  const merged: ReceiptData =
-    Object.keys(callerData).length > 0
-      ? {
-          ...sampleData,
-          fees: undefined,
-          thankYouNote: undefined,
-          ...callerData,
-        }
-      : sampleData;
+  const hasCallerData = Object.keys(callerData).length > 0;
+  const hasCallerAmounts = [
+    callerData.items,
+    callerData.subtotal,
+    callerData.total,
+  ].some((value) => value !== undefined);
+  // Sample fees only add up with the sample amounts, and the sample note must
+  // never appear on a real receipt.
+  const merged: ReceiptData = {
+    ...sampleData,
+    ...(hasCallerData && { thankYouNote: undefined }),
+    ...(hasCallerAmounts && { fees: undefined }),
+    ...callerData,
+  };
 
   return (
     <PdfcnThemeProvider theme={theme}>
