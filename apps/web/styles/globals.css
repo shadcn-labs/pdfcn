@@ -8,8 +8,8 @@
 @theme inline {
   --breakpoint-3xl: 1600px;
   --breakpoint-4xl: 2000px;
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-goeist-sans);
+  --font-mono: var(--font-goeist-mono);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -259,7 +259,7 @@
     padding-block: calc(var(--spacing) * 2.5);
     padding-inline: calc(var(--spacing) * 4);
     font-size: var(--text-sm);
-    font-family: var(--font-mono);
+    font-family: var(--font-goeist-mono);
     color: var(--color-code-foreground);
   }
 
@@ -334,7 +334,7 @@
     border-radius: var(--radius-sm);
     padding-inline: 0.3rem;
     padding-block: 0.1rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-goeist-mono);
     font-size: 0.8rem;
   }
 }

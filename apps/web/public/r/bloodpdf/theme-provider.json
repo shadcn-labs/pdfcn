@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bloodpdf/theme-provider",
+  "title": "Theme Provider",
+  "description": "Theme provider for the bloodpdf base",
+  "dependencies": [
+    "bloodpdf@1.5.0"
+  ],
+  "registryDependencies": [
+    "@pdfcn/theme-professional"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/bloodpdf/components/theme-provider.tsx",
+      "content": "import { isValidElement } from \"react\";\nimport type { DependencyList, ReactNode } from \"react\";\n\nimport { professionalTheme } from \"@/lib/pdf-themes/professional\";\n\nexport type PdfcnTheme = typeof professionalTheme;\n\nlet serializedTheme = professionalTheme;\n\nexport interface PdfcnThemeProviderProps {\n  theme?: PdfcnTheme;\n  children: ReactNode;\n}\n\nconst renderForSerializer = (\n  children: ReactNode,\n  theme: PdfcnTheme\n): ReactNode => {\n  serializedTheme = theme;\n\n  if (!isValidElement(children) || typeof children.type !== \"function\") {\n    return children;\n  }\n\n  return (children.type as (props: unknown) => ReactNode)(children.props);\n};\n\nexport const PdfcnThemeProvider = ({\n  theme,\n  children,\n}: PdfcnThemeProviderProps) =>\n  renderForSerializer(children, theme ?? professionalTheme);\n\nexport const usePdfcnTheme = (): PdfcnTheme => serializedTheme;\n\nexport const useSafeMemo = <T,>(factory: () => T, _deps: DependencyList): T =>\n  factory();\n",
+      "type": "registry:lib",
+      "target": "components/pdf/theme-provider.tsx"
+    }
+  ],
+  "type": "registry:lib"
+}

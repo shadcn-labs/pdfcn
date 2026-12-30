@@ -1,0 +1,121 @@
+---
+title: "Page Break"
+description: "Forces a page break in the document."
+---
+
+<ComponentPreview base="bloodpdf" name="page-break" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/page-break
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install bloodpdf@1.5.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/page-break/page-break.tsx"
+  base="bloodpdf"
+  title="components/pdf/page-break/page-break.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/theme-provider.tsx"
+  base="bloodpdf"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/resolve-color.ts"
+  base="bloodpdf"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-primitives.tsx"
+  base="bloodpdf"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-svg.tsx"
+  base="bloodpdf"
+  title="lib/pdf-svg.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/render-pdf.tsx"
+  base="bloodpdf"
+  title="lib/render-pdf.tsx"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="bloodpdf"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="bloodpdf"
+  title="types/pdf-components.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PageBreak } from "@/components/pdf/page-break";
+```
+
+```tsx
+<PageBreak />
+```
+
+## API Reference
+
+### PageBreak
+
+| Prop       | Type    | Default |
+| ---------- | ------- | ------- |
+| `children` | `never` | -       |
