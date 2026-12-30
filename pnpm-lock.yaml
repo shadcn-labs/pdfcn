@@ -44,6 +44,9 @@ importers:
       '@web-kits/audio':
         specifier: ^0.1.0
         version: 0.1.0(react@19.2.5)
+      bloodpdf:
+        specifier: 1.5.0
+        version: 1.5.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -2395,6 +2398,10 @@ packages:
     resolution: {integrity: sha512-6qruVrb5rse6WylFkU0FhBKKGuecWseqdpQfhkawn6ztyk2QlfwSRjsDxMCLJrkfmfN21qvhl9ABgaMeRkuwww==}
     engines: {node: '>=6.0.0'}
     hasBin: true
+
+  bloodpdf@1.5.0:
+    resolution: {integrity: sha512-aRzTO9TVRPO1swZfPtfIOjfpnmXdYEXLpJ5/IMT1kW2xr2ZdDj84CBqyHkUIgdFuTS+NEfbYcHcOnnqRHA8qXQ==}
+    engines: {node: '>=20.0.0'}
 
   body-parser@2.2.2:
     resolution: {integrity: sha512-oP5VkATKlNwcgvxi0vM0p/D3n2C3EReYVX+DNYs5TjZFn/oQt2j+4sVJtSMr18pdRr8wjTcBl6LoV+FUwzPmNA==}
@@ -6592,6 +6599,8 @@ snapshots:
   balanced-match@4.0.4: {}
 
   baseline-browser-mapping@2.10.22: {}
+
+  bloodpdf@1.5.0: {}
 
   body-parser@2.2.2:
     dependencies:

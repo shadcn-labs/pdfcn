@@ -50,7 +50,7 @@ export const GeneratePdfTool = () => {
       properties: {
         base: {
           description: "PDF rendering engine (default: takumi)",
-          enum: ["takumi", "forme"],
+          enum: ["takumi", "forme", "bloodpdf"],
           type: "string",
         },
         block: {
