@@ -131,6 +131,7 @@ import takumi_pdf_image from "@/examples/takumi/pdf-image";
 import takumi_press_release from "@/examples/takumi/press-release";
 import takumi_progress from "@/examples/takumi/progress";
 import takumi_qrcode from "@/examples/takumi/qrcode";
+import takumi_quote from "@/examples/takumi/quote";
 import takumi_quote_estimate from "@/examples/takumi/quote-estimate";
 import takumi_report_financial from "@/examples/takumi/report-financial";
 import takumi_report_marketing from "@/examples/takumi/report-marketing";
@@ -289,6 +290,7 @@ export const demos: Record<BaseName, DemoMap> = {
     "press-release": takumi_press_release,
     progress: takumi_progress,
     qrcode: takumi_qrcode,
+    quote: takumi_quote,
     "quote-estimate": takumi_quote_estimate,
     "report-financial": takumi_report_financial,
     "report-marketing": takumi_report_marketing,
