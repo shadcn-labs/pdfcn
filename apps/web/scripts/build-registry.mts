@@ -127,7 +127,7 @@ for (const item of registry.items) {
       installed.set(file.target, file.content);
     }
     for (const pkg of dependency.dependencies ?? []) {
-      packages.add(pkg);
+      packages.add(pkg.replace(/(?<=.)@.+$/, ""));
     }
     for (const ref of dependency.registryDependencies ?? []) {
       if (!ref.startsWith("@pdfcn/")) {

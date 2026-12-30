@@ -1,4 +1,5 @@
-import { FormeIcon, TakumiIcon } from "@/components/icons";
+import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
+import { bloodpdfRegistryBase } from "@/registry/bases/bloodpdf/registry";
 import { formeRegistryBase } from "@/registry/bases/forme/registry";
 import { takumiRegistryBase } from "@/registry/bases/takumi/registry";
 
@@ -23,6 +24,17 @@ export const BASES = [
       logo: FormeIcon,
     },
     title: "Forme",
+    type: "registry:style" as const,
+  },
+  {
+    ...bloodpdfRegistryBase,
+    dependencies: ["bloodpdf@1.5.0"],
+    description:
+      "React components rendered to HTML, then to PDF with bloodpdf’s WASM engine — browser and server.",
+    meta: {
+      logo: BloodpdfIcon,
+    },
+    title: "bloodpdf",
     type: "registry:style" as const,
   },
 ] as const;

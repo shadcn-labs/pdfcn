@@ -1,4 +1,4 @@
-import { FileIcon, TerminalSquareIcon } from "lucide-react";
+import { FileIcon, TerminalSquareIcon, TextIcon } from "lucide-react";
 
 import type { PackageManager } from "@/hooks/use-package-manager";
 import { cn } from "@/lib/utils";
@@ -47,6 +47,39 @@ export const XIcon = ({ className, ...props }: React.ComponentProps<"svg">) => (
     {...props}
   >
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+export const ShadcnWeeklyAppIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 512 512"
+    fill="none"
+    aria-hidden="true"
+    className={cn("size-4", className)}
+    {...props}
+  >
+    <defs>
+      <linearGradient id="shadcn-weekly-app-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#41a4ff" />
+        <stop offset="1" stopColor="#0082fb" />
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" fill="url(#shadcn-weekly-app-bg)" rx="128" />
+    <g
+      transform="translate(256 256) scale(0.95) translate(-168 -124)"
+      stroke="#fff"
+      strokeWidth="32"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M0 128 80 208" />
+      <path d="M16 40 168 192 320 40" />
+      <path d="M336 128 256 208" />
+    </g>
   </svg>
 );
 
@@ -407,7 +440,7 @@ export const CssIcon = ({
   </svg>
 );
 
-// Official Takumi mark used by takumi.kane.tw as its favicon/logo.
+// Takumi mark from takumi.kane.tw, in a single color.
 export const TakumiIcon = ({
   className,
   ...props
@@ -416,58 +449,49 @@ export const TakumiIcon = ({
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 128 128"
     className={cn("size-4", className)}
+    fill="currentColor"
     {...props}
   >
-    <defs>
-      <linearGradient
-        id="takumi-mark-a"
-        gradientUnits="userSpaceOnUse"
-        x1="59.7"
-        y1="8.6"
-        x2="59.7"
-        y2="128"
-      >
-        <stop offset="0" stopColor="#ffa944" />
-        <stop offset="1" stopColor="#ff3300" />
-      </linearGradient>
-      <linearGradient
-        id="takumi-mark-b"
-        gradientUnits="userSpaceOnUse"
-        x1="90.7"
-        y1="0"
-        x2="90.7"
-        y2="73.7"
-      >
-        <stop offset="0" stopColor="#ff3535" />
-        <stop offset="1" stopColor="#d71d36" />
-      </linearGradient>
-    </defs>
-    <path
-      fill="url(#takumi-mark-a)"
-      d="M114.3 14.1c1.1.9 3.2 2.7 4.2 4.5s.9 3.5.8 4.8-.4 2.3-2 4.3c-1.7 2-4.7 5-12.8 13.7-8.1 8.8-21.4 23.4-35.3 38.4s-28.6 30.5-36.4 38.7-8.8 8.8-10 9.2-2.5.4-4.1 0-3.5-1.2-6.5-3.8-7.1-6.9-9.4-10S.1 108.8.1 107c0-1.7.4-3.4 5.3-8.6s14.3-13.9 30.5-28.9c16.1-14.9 39-36.1 51-47.2s13.2-12 14.7-12.7 3.2-1.1 4.8-.9 2.8 1 3.9 1.9a32 32 0 0 1 2.5 2.1l.4.5z"
-    />
-    <path
-      fill="url(#takumi-mark-b)"
-      d="M79 .5C65.3 3.1 46.9 23.4 56.8 36.3c3.3 4.3 5.1 6.7 9.3 9.7 10.2 7.3 39.1 31 53.1 26.9 12-3.5 9.4-16.9 5.6-25.8-1.3-3-25.7-52.8-45.8-46.6"
-    />
+    <path d="M114.3 14.1c1.1.9 3.2 2.7 4.2 4.5s.9 3.5.8 4.8-.4 2.3-2 4.3c-1.7 2-4.7 5-12.8 13.7-8.1 8.8-21.4 23.4-35.3 38.4s-28.6 30.5-36.4 38.7-8.8 8.8-10 9.2-2.5.4-4.1 0-3.5-1.2-6.5-3.8-7.1-6.9-9.4-10S.1 108.8.1 107c0-1.7.4-3.4 5.3-8.6s14.3-13.9 30.5-28.9c16.1-14.9 39-36.1 51-47.2s13.2-12 14.7-12.7 3.2-1.1 4.8-.9 2.8 1 3.9 1.9a32 32 0 0 1 2.5 2.1l.4.5z" />
+    <path d="M79 .5C65.3 3.1 46.9 23.4 56.8 36.3c3.3 4.3 5.1 6.7 9.3 9.7 10.2 7.3 39.1 31 53.1 26.9 12-3.5 9.4-16.9 5.6-25.8-1.3-3-25.7-52.8-45.8-46.6" />
   </svg>
 );
 
-// Official Forme square mark, matching the project favicon artwork.
+// Inner F of the Forme mark, in a single color.
 export const FormeIcon = ({
   className,
   ...props
 }: React.ComponentProps<"svg">) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 64 64"
+    viewBox="16 16 32 32"
     className={cn("size-4", className)}
+    fill="currentColor"
     {...props}
   >
-    <rect x="6" y="6" width="52" height="52" rx="6" fill="#0f172a" />
-    <rect x="16" y="16" width="32" height="4" rx="1" fill="#ffffff" />
-    <rect x="16" y="26" width="22" height="4" rx="1" fill="#ffffff" />
-    <rect x="16" y="36" width="4" height="12" rx="1" fill="#ffffff" />
+    <rect x="16" y="16" width="32" height="4" rx="1" />
+    <rect x="16" y="26" width="22" height="4" rx="1" />
+    <rect x="16" y="36" width="4" height="12" rx="1" />
+  </svg>
+);
+
+// Inner document of the bloodpdf mark, in a single color.
+export const BloodpdfIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="18 14 28 36"
+    className={cn("size-4", className)}
+    fill="currentColor"
+    {...props}
+  >
+    <path
+      fillRule="evenodd"
+      d="M19 14H35V24A1 1 0 0 0 36 25H46V49A1 1 0 0 1 45 50H19A1 1 0 0 1 18 49V15A1 1 0 0 1 19 14ZM32 27C32 27 25 35.5 25 40A7 7 0 0 0 39 40C39 35.5 32 27 32 27Z"
+    />
+    <path d="M37.5 14V22.5H46Z" />
   </svg>
 );
 
@@ -550,6 +574,9 @@ export const getIconForCommandTab = (tab: string) => {
     }
     case "shadcn": {
       return <ShadcnIcon />;
+    }
+    case "prompt": {
+      return <TextIcon className="size-4" />;
     }
     default: {
       return <TerminalSquareIcon />;
