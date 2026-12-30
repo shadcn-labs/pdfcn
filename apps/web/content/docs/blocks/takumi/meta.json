@@ -1,8 +1,8 @@
 {
   "pages": [
     "index",
-    "certificate",
     "gift-certificate",
+    "certificate",
     "event-agenda",
     "event-ticket",
     "invoice-classic",
