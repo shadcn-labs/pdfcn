@@ -49,6 +49,7 @@ import forme_badge from "@/examples/forme/badge";
 import forme_barcode from "@/examples/forme/barcode";
 import forme_card from "@/examples/forme/card";
 import forme_certificate from "@/examples/forme/certificate";
+import forme_code from "@/examples/forme/code";
 import forme_columns from "@/examples/forme/columns";
 import forme_data_table from "@/examples/forme/data-table";
 import forme_divider from "@/examples/forme/divider";
@@ -93,6 +94,7 @@ import forme_stack from "@/examples/forme/stack";
 import forme_stats from "@/examples/forme/stats";
 import forme_table from "@/examples/forme/table";
 import forme_text from "@/examples/forme/text";
+import forme_title from "@/examples/forme/title";
 import forme_totals from "@/examples/forme/totals";
 import forme_watermark from "@/examples/forme/watermark";
 import forme_work_order from "@/examples/forme/work-order";
@@ -100,9 +102,12 @@ import takumi_addresses from "@/examples/takumi/addresses";
 import takumi_alert from "@/examples/takumi/alert";
 import takumi_badge from "@/examples/takumi/badge";
 import takumi_barcode from "@/examples/takumi/barcode";
+import takumi_business_letter from "@/examples/takumi/business-letter";
 import takumi_card from "@/examples/takumi/card";
 import takumi_certificate from "@/examples/takumi/certificate";
+import takumi_code from "@/examples/takumi/code";
 import takumi_columns from "@/examples/takumi/columns";
+import takumi_cover_letter from "@/examples/takumi/cover-letter";
 import takumi_data_table from "@/examples/takumi/data-table";
 import takumi_divider from "@/examples/takumi/divider";
 import takumi_event_agenda from "@/examples/takumi/event-agenda";
@@ -132,8 +137,11 @@ import takumi_page_number from "@/examples/takumi/page-number";
 import takumi_pdf_image from "@/examples/takumi/pdf-image";
 import takumi_press_release from "@/examples/takumi/press-release";
 import takumi_progress from "@/examples/takumi/progress";
+import takumi_project_proposal from "@/examples/takumi/project-proposal";
 import takumi_qrcode from "@/examples/takumi/qrcode";
+import takumi_quarterly_report from "@/examples/takumi/quarterly-report";
 import takumi_quote from "@/examples/takumi/quote";
+import takumi_quote_estimate from "@/examples/takumi/quote-estimate";
 import takumi_report_financial from "@/examples/takumi/report-financial";
 import takumi_report_marketing from "@/examples/takumi/report-marketing";
 import takumi_report_operations from "@/examples/takumi/report-operations";
@@ -147,6 +155,7 @@ import takumi_stack from "@/examples/takumi/stack";
 import takumi_stats from "@/examples/takumi/stats";
 import takumi_table from "@/examples/takumi/table";
 import takumi_text from "@/examples/takumi/text";
+import takumi_title from "@/examples/takumi/title";
 import takumi_totals from "@/examples/takumi/totals";
 import takumi_watermark from "@/examples/takumi/watermark";
 import takumi_work_order from "@/examples/takumi/work-order";
@@ -207,6 +216,7 @@ export const demos: Record<BaseName, DemoMap> = {
     barcode: forme_barcode,
     card: forme_card,
     certificate: forme_certificate,
+    code: forme_code,
     columns: forme_columns,
     "data-table": forme_data_table,
     divider: forme_divider,
@@ -251,6 +261,7 @@ export const demos: Record<BaseName, DemoMap> = {
     stats: forme_stats,
     table: forme_table,
     text: forme_text,
+    title: forme_title,
     totals: forme_totals,
     watermark: forme_watermark,
     "work-order": forme_work_order,
@@ -260,9 +271,12 @@ export const demos: Record<BaseName, DemoMap> = {
     alert: takumi_alert,
     badge: takumi_badge,
     barcode: takumi_barcode,
+    "business-letter": takumi_business_letter,
     card: takumi_card,
     certificate: takumi_certificate,
+    code: takumi_code,
     columns: takumi_columns,
+    "cover-letter": takumi_cover_letter,
     "data-table": takumi_data_table,
     divider: takumi_divider,
     "event-agenda": takumi_event_agenda,
@@ -292,8 +306,11 @@ export const demos: Record<BaseName, DemoMap> = {
     "pdf-image": takumi_pdf_image,
     "press-release": takumi_press_release,
     progress: takumi_progress,
+    "project-proposal": takumi_project_proposal,
     qrcode: takumi_qrcode,
+    "quarterly-report": takumi_quarterly_report,
     quote: takumi_quote,
+    "quote-estimate": takumi_quote_estimate,
     "report-financial": takumi_report_financial,
     "report-marketing": takumi_report_marketing,
     "report-operations": takumi_report_operations,
@@ -307,6 +324,7 @@ export const demos: Record<BaseName, DemoMap> = {
     stats: takumi_stats,
     table: takumi_table,
     text: takumi_text,
+    title: takumi_title,
     totals: takumi_totals,
     watermark: takumi_watermark,
     "work-order": takumi_work_order,
