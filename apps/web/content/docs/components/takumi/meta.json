@@ -30,8 +30,9 @@
     "stack",
     "stats",
     "table",
-    "text",
     "timeline",
+    "text",
+    "totals",
     "watermark"
   ],
   "title": "Takumi"

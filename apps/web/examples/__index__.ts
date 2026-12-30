@@ -146,6 +146,7 @@ import takumi_stats from "@/examples/takumi/stats";
 import takumi_table from "@/examples/takumi/table";
 import takumi_text from "@/examples/takumi/text";
 import takumi_timeline from "@/examples/takumi/timeline";
+import takumi_totals from "@/examples/takumi/totals";
 import takumi_watermark from "@/examples/takumi/watermark";
 import takumi_work_order from "@/examples/takumi/work-order";
 import type { BaseName } from "@/registry/bases";
@@ -304,6 +305,7 @@ export const demos: Record<BaseName, DemoMap> = {
     table: takumi_table,
     text: takumi_text,
     timeline: takumi_timeline,
+    totals: takumi_totals,
     watermark: takumi_watermark,
     "work-order": takumi_work_order,
   },
