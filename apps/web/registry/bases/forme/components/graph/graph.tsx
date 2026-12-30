@@ -578,6 +578,16 @@ const renderAxisLabels = (
   </>
 );
 
+/** Text equivalent of the chart: the SVG labels are not in the reading order. */
+const describeChart = (title: string | undefined, series: GraphSeries[]) => {
+  const values = series.map(({ data, name }) => {
+    const points = data.map(({ label, value }) => `${label} ${value}`);
+    return `${series.length > 1 ? `${name}: ` : ""}${points.join(", ")}`;
+  });
+
+  return [title ?? "Chart", ...values].join(". ");
+};
+
 const renderGraphContent = (
   title: string | undefined,
   subtitle: string | undefined,
@@ -597,7 +607,7 @@ const renderGraphContent = (
     {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     <View style={legend === "right" ? styles.chartWithRightLegend : undefined}>
       <View style={{ height, position: "relative", width }}>
-        <Svg width={width} height={height} alt={title ?? "Chart"}>
+        <Svg width={width} height={height} alt={describeChart(title, series)}>
           {chartContent}
           {axisLabels}
         </Svg>
