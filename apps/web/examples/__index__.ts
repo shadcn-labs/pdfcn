@@ -96,6 +96,7 @@ import forme_totals from "@/examples/forme/totals";
 import forme_title from "@/examples/forme/title";
 import forme_watermark from "@/examples/forme/watermark";
 import forme_work_order from "@/examples/forme/work-order";
+import takumi_addresses from "@/examples/takumi/addresses";
 import takumi_alert from "@/examples/takumi/alert";
 import takumi_badge from "@/examples/takumi/badge";
 import takumi_barcode from "@/examples/takumi/barcode";
@@ -254,6 +255,7 @@ export const demos: Record<BaseName, DemoMap> = {
     "work-order": forme_work_order,
   },
   takumi: {
+    addresses: takumi_addresses,
     alert: takumi_alert,
     badge: takumi_badge,
     barcode: takumi_barcode,
