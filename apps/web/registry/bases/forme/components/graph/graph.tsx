@@ -146,7 +146,7 @@ const renderBarChart = (
                     height={barH}
                     fill={color}
                   />
-                  {showValues && barH > 10 && (
+                  {showValues && (
                     <SvgText
                       x={bx + barW / 2 - 0.5}
                       y={val < 0 ? valueY + 7 : valueY - 2}
