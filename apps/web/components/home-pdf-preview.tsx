@@ -117,7 +117,7 @@ export const homePdfBases: {
 }[] = [
   { id: "takumi", label: "Takumi" },
   { id: "forme", label: "Forme" },
-  { id: "bloodpdf", label: "bloodpdf (experimental)" },
+  { id: "bloodpdf", label: "bloodpdf" },
 ];
 
 export interface PdfRecipe {

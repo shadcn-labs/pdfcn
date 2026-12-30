@@ -10,7 +10,7 @@ export const dynamicParams = false;
 
 const BASE_COPY: Record<BaseName, string> = {
   bloodpdf:
-    "Design and export a reusable pdfcn theme with a live PDF preview powered by bloodpdf (experimental).",
+    "Design and export a reusable pdfcn theme with a live PDF preview powered by bloodpdf.",
   forme:
     "Design and export a reusable pdfcn theme with a live PDF preview powered by Forme.",
   takumi:

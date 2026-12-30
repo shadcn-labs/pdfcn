@@ -30,8 +30,7 @@ export const BASES = [
     ...bloodpdfRegistryBase,
     dependencies: ["bloodpdf@1.5.0"],
     description:
-      "Experimental: React components rendered to HTML, then to PDF with bloodpdf’s WASM engine — browser and server.",
-    experimental: true,
+      "React components rendered to HTML, then to PDF with bloodpdf’s WASM engine — browser and server.",
     meta: {
       logo: BloodpdfIcon,
     },

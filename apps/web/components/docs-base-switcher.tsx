@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { BASE_NAMES, BASES, getBase } from "@/registry/bases";
@@ -43,12 +42,7 @@ export const DocsBaseSwitcher = ({
   const activeBase = getBase(base as (typeof BASES)[number]["name"]);
 
   return (
-    <div
-      className={cn(
-        "inline-flex w-full items-center gap-6 max-sm:gap-3",
-        className
-      )}
-    >
+    <div className={cn("inline-flex w-full items-center gap-6", className)}>
       {BASES.map((baseItem) => (
         <Link
           key={baseItem.name}
@@ -57,13 +51,10 @@ export const DocsBaseSwitcher = ({
           className="relative inline-flex items-center justify-center gap-1 pt-1 pb-0.5 text-base font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:bottom-[-4px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground data-[active=true]:text-foreground data-[active=true]:after:opacity-100"
         >
           {baseItem.title}
-          {"experimental" in baseItem ? (
-            <Badge variant="secondary">Experimental</Badge>
-          ) : null}
         </Link>
       ))}
       {activeBase?.meta?.logo ? (
-        <div className="ml-auto shrink-0 text-muted-foreground opacity-80 max-sm:hidden [&_svg]:h-5 [&_svg]:w-fit">
+        <div className="ml-auto shrink-0 text-muted-foreground opacity-80 [&_svg]:h-5 [&_svg]:w-fit">
           <activeBase.meta.logo aria-label={`${activeBase.title} logo`} />
         </div>
       ) : null}

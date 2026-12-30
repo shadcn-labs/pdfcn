@@ -25,7 +25,7 @@
 
 ## Features
 
-- ⚡ **Three rendering bases** — Generate PDFs with Takumi, Forme, or bloodpdf (experimental)
+- ⚡ **Three rendering bases** — Generate PDFs with Takumi, Forme, or bloodpdf
 - 🎯 **Zero config** — Works out of the box with sensible defaults
 - 👀 **Live previews** — Render every component and block directly in the documentation
 - 🎨 **Fully customizable** — Sensible props and shared themes; you own the code

@@ -5,7 +5,7 @@ description: Install PDF components, blocks, and themes from the registry.
 
 ## Prerequisites
 
-A React project that can run [Takumi](https://takumi.kane.tw/docs/pdf), [Forme](https://docs.formepdf.com), or [bloodpdf](https://github.com/ilyasakin/bloodpdf) (experimental).
+A React project that can run [Takumi](https://takumi.kane.tw/docs/pdf), [Forme](https://docs.formepdf.com), or [bloodpdf](https://github.com/ilyasakin/bloodpdf).
 
 ## Installation
 
@@ -55,12 +55,6 @@ For Forme, use `Document` and `Page` from `@formepdf/react`; the installed pdfcn
 
 ## Render with bloodpdf
 
-<Callout title="Experimental">
-
-bloodpdf was first released in December 2026 and changes quickly. pdfcn is tested with bloodpdf 1.5.0. Your package manager may save it as a range such as `^1.5.0`, so remove the `^` to stay on that version.
-
-</Callout>
-
 bloodpdf turns HTML into PDF, so its components install with a `renderPdf` helper that does the conversion:
 
 ```tsx
@@ -82,6 +76,7 @@ const { pdf, warnings } = await renderPdf(<InvoiceMinimalDocument />, {
 });
 ```
 
+- **Version:** pdfcn is tested with bloodpdf 1.5.0. Your package manager may save it as a range such as `^1.5.0`, so remove the `^` to stay on that version.
 - **Page size and margins** come from the `pageSize` and `margin` options, not from `<Page size>`. They default to A4 with no margin, because blocks add their own page padding.
 - **Fonts** must be TTF or WOFF files. The built-in fonts only cover Western European characters, so register a font for symbols such as ₹ or →. Missing characters are listed in `warnings`.
 - **Images** are never downloaded. Pass their bytes in `images`, keyed by `src`, or use data URIs.

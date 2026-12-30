@@ -43,7 +43,7 @@ const BASE_SWITCHER = [
   { icon: FormeIcon, label: "Forme", name: "forme" as const },
   {
     icon: BloodpdfIcon,
-    label: "bloodpdf (experimental)",
+    label: "bloodpdf",
     name: "bloodpdf" as const,
   },
 ];
