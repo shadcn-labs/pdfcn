@@ -579,18 +579,23 @@ const renderAxisLabels = (
 );
 
 /** Text equivalent of the chart: the SVG labels are not in the reading order. */
-const describeChart = (title: string | undefined, series: GraphSeries[]) => {
+const describeChart = (
+  title: string | undefined,
+  labels: (string | undefined)[],
+  series: GraphSeries[]
+) => {
   const values = series.map(({ data, name }) => {
     const points = data.map(({ label, value }) => `${label} ${value}`);
     return `${series.length > 1 ? `${name}: ` : ""}${points.join(", ")}`;
   });
 
-  return [title ?? "Chart", ...values].join(". ");
+  return [title ?? "Chart", ...labels, ...values].filter(Boolean).join(". ");
 };
 
 const renderGraphContent = (
   title: string | undefined,
   subtitle: string | undefined,
+  description: string,
   chartContent: React.ReactNode,
   axisLabels: React.ReactNode,
   width: number,
@@ -607,7 +612,7 @@ const renderGraphContent = (
     {subtitle && <PDFText style={styles.subtitle}>{subtitle}</PDFText>}
     <View style={legend === "right" ? styles.chartWithRightLegend : undefined}>
       <View style={{ height, position: "relative", width }}>
-        <Svg width={width} height={height} alt={describeChart(title, series)}>
+        <Svg width={width} height={height} alt={description}>
           {chartContent}
           {axisLabels}
         </Svg>
@@ -713,6 +718,9 @@ export const PdfGraph = ({
     theme
   );
 
+  const axisTitles = isPieOrDonut ? [] : [xLabel, yLabel];
+  const chartLabels = variant === "donut" ? [centerLabel] : axisTitles;
+
   const showLegend = legend !== "none" && !isPieOrDonut;
 
   const containerStyles: Style[] = [styles.container];
@@ -725,6 +733,7 @@ export const PdfGraph = ({
       {renderGraphContent(
         title,
         subtitle,
+        describeChart(title, chartLabels, series),
         chartContent,
         renderAxisLabels(
           isPieOrDonut,
