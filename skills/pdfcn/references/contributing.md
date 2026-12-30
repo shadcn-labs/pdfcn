@@ -31,8 +31,9 @@ Branch names seen in merged PRs: `feat/<name>-block`, `fix/<topic>`, `style/<top
 ## 3. Implement
 
 Follow [components.md](components.md) or [blocks.md](blocks.md), including the registration
-checklist, for **both** bases, even when the issue calls the second base a follow-up. The docs
-base switcher links each page to its twin, so a single-base item leaves a 404 in the docs.
+checklist, for **every** base (`takumi`, `forme`, `bloodpdf`). If you leave a base for a
+follow-up, say so in the PR and list the block in `PARTIAL_BLOCK_BASES` in
+`components/web-mcp/pdf-tool.tsx`.
 
 ## 4. Verify
 
@@ -94,7 +95,7 @@ Closes #<n>. What the change does and the decisions a reviewer should know
 
 - One purpose per PR. Unrelated fixes, refactors, and formatting-only churn go in their own PR,
   and only when a maintainer wants them.
-- Props that match the issue's interface, both bases, docs with a working preview, and a registry
+- Props that match the issue's interface, every base, docs with a working preview, and a registry
   entry.
 - The house visual style (see "Layout rules" in [blocks.md](blocks.md)); `invoice-classic` is the
   benchmark.

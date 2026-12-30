@@ -102,7 +102,7 @@ export const ReceiptDocument = ({
 - **Pages**: fit on one page when the sample allows. For longer documents, split into explicit
   `<Page>`s by meaning (for example plan on page 1, assessment on page 2), each with its own
   footer, rather than letting a table or section break arbitrarily. To keep a group together,
-  wrap it in `KeepTogether`: that works on both bases, while `Section noWrap` silently does
+  wrap it in `KeepTogether`: that works on every base, while `Section noWrap` silently does
   nothing on Takumi. Per-base pagination behaviour is in [rendering-bases.md](rendering-bases.md).
 
 ## Component cheat sheet
@@ -129,7 +129,7 @@ Section margins do not collapse: two `spacing="sm"` sections sit 32pt apart. `hi
 
 ## Registration checklist
 
-A block is done when every item below holds for **both** bases:
+A block is done when every item below holds for **every** base:
 
 - [ ] `<name>.tsx` and `<name>.types.ts` under `apps/web/registry/bases/<base>/blocks/<name>/`.
 - [ ] `apps/web/registry.json` entry: `name: "<base>/<name>"`, `type: "registry:block"`, both

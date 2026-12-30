@@ -48,11 +48,11 @@ To serve on another port, run Next directly: `cd apps/web && pnpm exec next dev 
 
 In this skill's `scripts/` folder; each runs from anywhere inside the repo.
 
-| Script                                       | Checks or does                                                                                                  | Passes when                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `check-registration.sh <name>`               | Every registration site for both bases, `registryDependencies` against actual imports, generated JSON freshness | Last line `all registration sites ok` |
-| `render-check.sh <name> [server-url]`        | Renders both bases, prints page counts, warns on a blank or footer-only last page and on byte-identical renders | Exit code 0                           |
-| `restore-registry-churn.sh <name> [<name>…]` | Restores every changed `public/r` file except the named items and `public/r/registry.json`                      | Only your files remain changed        |
+| Script                                       | Checks or does                                                                                                 | Passes when                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `check-registration.sh <name>`               | Every registration site for each base, `registryDependencies` against actual imports, generated JSON freshness | Last line `all registration sites ok` |
+| `render-check.sh <name> [server-url]`        | Renders each base, prints page counts, warns on a blank or footer-only last page and on byte-identical renders | Exit code 0                           |
+| `restore-registry-churn.sh <name> [<name>…]` | Restores every changed `public/r` file except the named items and `public/r/registry.json`                     | Only your files remain changed        |
 
 `render-check.sh` needs a running dev server (default `http://localhost:3000`) and Poppler
 (`pdfinfo`, `pdftotext`, `pdftoppm`; `brew install poppler` or `apt install poppler-utils`) for
