@@ -49,6 +49,31 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Addresses PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.types.ts"
+        }
+      ],
+      "name": "takumi/addresses",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Addresses",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Alert PDF component (takumi)",
       "files": [
         {
@@ -120,6 +145,36 @@
       "name": "takumi/card",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Columns PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/columns/columns.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.types.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.utils.ts"
+        }
+      ],
+      "name": "takumi/columns",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Columns",
       "type": "registry:ui"
     },
     {
@@ -378,6 +433,31 @@
       "type": "registry:ui"
     },
     {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Progress PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/progress/progress.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/progress/progress.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.types.ts"
+        }
+      ],
+      "name": "takumi/progress",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Progress",
+      "type": "registry:ui"
+    },
+    {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers", "qrcode"],
       "description": "Qrcode PDF component (takumi)",
       "files": [
@@ -390,6 +470,31 @@
       "name": "takumi/qrcode",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Quote PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/quote/quote.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/quote/quote.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/quote/quote.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.types.ts"
+        }
+      ],
+      "name": "takumi/quote",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Quote",
       "type": "registry:ui"
     },
     {
@@ -424,6 +529,21 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Spacer PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/spacer/spacer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/spacer/spacer.tsx"
+        }
+      ],
+      "name": "takumi/spacer",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Spacer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Stack PDF component (takumi)",
       "files": [
         {
@@ -435,6 +555,31 @@
       "name": "takumi/stack",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Stats PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/stats/stats.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/stats/stats.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/stats/stats.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.types.ts"
+        }
+      ],
+      "name": "takumi/stats",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Stats",
       "type": "registry:ui"
     },
     {
@@ -1389,6 +1534,32 @@
       "type": "registry:theme"
     },
     {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Resume PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/resume/resume.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/resume/resume.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/resume/resume.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/resume/resume.types.ts"
+        }
+      ],
+      "name": "takumi/resume",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/badge",
+        "@pdfcn/takumi/pdf-image",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Resume",
+      "type": "registry:block"
+    },
+    {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Theme provider for the forme base",
       "files": [
@@ -1511,6 +1682,36 @@
       "name": "forme/card",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Columns PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/columns/columns.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.types.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.utils.ts"
+        }
+      ],
+      "name": "forme/columns",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Columns",
       "type": "registry:ui"
     },
     {
@@ -1769,6 +1970,31 @@
       "type": "registry:ui"
     },
     {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Progress PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/progress/progress.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/progress/progress.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.types.ts"
+        }
+      ],
+      "name": "forme/progress",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Progress",
+      "type": "registry:ui"
+    },
+    {
       "dependencies": ["@formepdf/react", "@formepdf/core", "qrcode"],
       "description": "Qrcode PDF component (forme)",
       "files": [
@@ -1781,6 +2007,31 @@
       "name": "forme/qrcode",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Quote PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/quote/quote.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/quote/quote.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/quote/quote.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.types.ts"
+        }
+      ],
+      "name": "forme/quote",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Quote",
       "type": "registry:ui"
     },
     {
@@ -1815,6 +2066,21 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Spacer PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/spacer/spacer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/spacer/spacer.tsx"
+        }
+      ],
+      "name": "forme/spacer",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Spacer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Stack PDF component (forme)",
       "files": [
         {
@@ -1826,6 +2092,31 @@
       "name": "forme/stack",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Stats PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/stats/stats.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/stats/stats.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/stats/stats.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.types.ts"
+        }
+      ],
+      "name": "forme/stats",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Stats",
       "type": "registry:ui"
     },
     {

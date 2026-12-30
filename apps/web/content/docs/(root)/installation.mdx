@@ -5,7 +5,7 @@ description: Install PDF components, blocks, and themes from the registry.
 
 ## Prerequisites
 
-A React project that can run either [Takumi](https://takumi.kane.tw/docs/pdf) or [Forme](https://docs.formepdf.com).
+A React project that can run [Takumi](https://takumi.kane.tw/docs/pdf), [Forme](https://docs.formepdf.com), or [bloodpdf](https://github.com/ilyasakin/bloodpdf).
 
 ## Installation
 
@@ -19,6 +19,12 @@ Forme components use the `forme/` namespace:
 
 ```bash
 npx shadcn@latest add @pdfcn/forme/text
+```
+
+bloodpdf components use the `bloodpdf/` namespace:
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/text
 ```
 
 The registry installs the matching renderer dependencies and the shared theme utilities required by the selected component.
@@ -47,6 +53,47 @@ export function Invoice() {
 
 For Forme, use `Document` and `Page` from `@formepdf/react`; the installed pdfcn component API stays the same.
 
+## Render with bloodpdf
+
+bloodpdf turns HTML into PDF, so its components install with a `renderPdf` helper that does the conversion:
+
+```tsx
+import { readFile } from "node:fs/promises";
+
+import { InvoiceMinimalDocument } from "@/components/pdf/blocks/invoice-minimal/invoice-minimal";
+import { renderPdf } from "@/lib/render-pdf";
+
+const { pdf, warnings } = await renderPdf(<InvoiceMinimalDocument />, {
+  fonts: [
+    {
+      data: await readFile("./fonts/Inter-Regular.ttf"),
+      family: "Inter",
+      weight: 400,
+    },
+  ],
+  images: { "/logo.png": await readFile("./public/logo.png") },
+  pageSize: "A4",
+});
+```
+
+- **Version:** pdfcn is tested with bloodpdf 1.5.0. Your package manager may save it as a range such as `^1.5.0`, so remove the `^` to stay on that version.
+- **Page size and margins** come from the `pageSize` and `margin` options, not from `<Page size>`. They default to A4 with no margin, because blocks add their own page padding.
+- **Fonts** must be TTF or WOFF files. The built-in fonts only cover Western European characters, so register a font for symbols such as ₹ or →. Missing characters are listed in `warnings`.
+- **Images** are never downloaded. Pass their bytes in `images`, keyed by `src`, or use data URIs.
+- **Page numbers on every page** need `fixed` on `PageNumber` and a bottom `margin`, or a `header` or `footer` element.
+- **Next.js** needs the config below. The alias fixes a "Module not found" build error when you render in the browser.
+
+```js title="next.config.mjs"
+const nextConfig = {
+  serverExternalPackages: ["bloodpdf"],
+  turbopack: {
+    resolveAlias: {
+      "../../dist/bloodpdf.wasm": "bloodpdf/bloodpdf.wasm",
+    },
+  },
+};
+```
+
 ## Install a Block
 
 Blocks are complete document templates composed from registry components:
@@ -59,6 +106,12 @@ Use the `forme/` namespace for the equivalent Forme document:
 
 ```bash
 npx shadcn@latest add @pdfcn/forme/invoice-minimal
+```
+
+For bloodpdf:
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/invoice-minimal
 ```
 
 ## Install a Theme
