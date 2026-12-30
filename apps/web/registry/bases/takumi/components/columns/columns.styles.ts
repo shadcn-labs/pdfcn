@@ -31,6 +31,7 @@ export const createColumnsStyles = (t: PdfcnTheme) => {
       fontFamily: t.typography.body.fontFamily,
       fontSize: t.typography.body.fontSize,
       lineHeight: t.typography.body.lineHeight,
+      overflowWrap: "anywhere",
     },
     spacer: {
       flexShrink: 0,

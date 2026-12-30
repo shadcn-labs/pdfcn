@@ -137,6 +137,9 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
       paddingBottom: theme.spacing.page.marginBottom,
       position: "relative",
     },
+    pageBreak: {
+      breakBefore: "page",
+    },
     statRow: {
       display: "flex",
       flexDirection: "row",
@@ -163,6 +166,10 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
     theme.colors.warning ?? "#F59E0B",
   ];
   const hasIdentity = Boolean(data.company || data.client);
+  const hasNextSteps = (data.nextSteps ?? []).length > 0;
+  const hasSecondPage = [hasIdentity, budget.length > 0, hasNextSteps].some(
+    Boolean
+  );
 
   // List rows are rendered directly (instead of PdfList) so each section
   // heading can share a KeepTogether with its first row while numbering
@@ -359,97 +366,101 @@ const ProjectProposalContent = ({ data }: { data: ProjectProposalProps }) => {
             ))}
           </Section>
         )}
-        {budget.length > 0 && (
-          <Section spacing="sm">
-            <KeepTogether>
-              <Text variant="lg" weight="bold" noMargin>
-                Budget
-              </Text>
-              <PdfGraph
-                variant="donut"
-                data={budget.map((slice) => ({
-                  label: slice.label,
-                  value: slice.value,
-                }))}
-                legend="none"
-                centerLabel={`${budgetTotal}`}
-                colors={budgetPalette}
-                height={220}
-              />
-            </KeepTogether>
-            {budget.map((slice, index) => {
-              const color = budgetPalette[index % budgetPalette.length];
-              const percent =
-                budgetTotal > 0 ? (slice.value / budgetTotal) * 100 : 0;
-              return (
-                <View
-                  key={`${slice.label}-${slice.value}`}
-                  style={styles.legendRow}
-                >
+      </Page>
+      {hasSecondPage && (
+        <Page size="A4" style={[styles.page, styles.pageBreak]}>
+          {budget.length > 0 && (
+            <Section spacing="sm">
+              <KeepTogether>
+                <Text variant="lg" weight="bold" noMargin>
+                  Budget
+                </Text>
+                <PdfGraph
+                  variant="donut"
+                  data={budget.map((slice) => ({
+                    label: slice.label,
+                    value: slice.value,
+                  }))}
+                  legend="none"
+                  centerLabel={`${budgetTotal}`}
+                  colors={budgetPalette}
+                  height={170}
+                />
+              </KeepTogether>
+              {budget.map((slice, index) => {
+                const color = budgetPalette[index % budgetPalette.length];
+                const percent =
+                  budgetTotal > 0 ? (slice.value / budgetTotal) * 100 : 0;
+                return (
                   <View
-                    style={[styles.legendSwatch, { backgroundColor: color }]}
-                  />
-                  <View style={styles.flexOne}>
-                    <Text variant="sm" noMargin>
-                      {slice.label}
+                    key={`${slice.label}-${slice.value}`}
+                    style={styles.legendRow}
+                  >
+                    <View
+                      style={[styles.legendSwatch, { backgroundColor: color }]}
+                    />
+                    <View style={styles.flexOne}>
+                      <Text variant="sm" noMargin>
+                        {slice.label}
+                      </Text>
+                    </View>
+                    <Text variant="sm" color="mutedForeground" noMargin>
+                      {`${slice.value}`}
+                    </Text>
+                    <Text variant="sm" weight="semibold" noMargin>
+                      {`${percent.toFixed(1)}%`}
                     </Text>
                   </View>
-                  <Text variant="sm" color="mutedForeground" noMargin>
-                    {`${slice.value}`}
-                  </Text>
-                  <Text variant="sm" weight="semibold" noMargin>
-                    {`${percent.toFixed(1)}%`}
-                  </Text>
+                );
+              })}
+            </Section>
+          )}
+          {data.nextSteps && data.nextSteps.length > 0 && (
+            <Section spacing="sm">
+              <KeepTogether>
+                <Text variant="lg" weight="bold" noMargin>
+                  Next steps
+                </Text>
+                {renderNextStepRow(
+                  data.nextSteps[0].text,
+                  data.nextSteps[0].done ?? false
+                )}
+              </KeepTogether>
+              {data.nextSteps.slice(1).map((step, index) => (
+                <View key={`${step.text}-${index}`}>
+                  {renderNextStepRow(step.text, step.done ?? false)}
                 </View>
-              );
-            })}
-          </Section>
-        )}
-        {data.nextSteps && data.nextSteps.length > 0 && (
-          <Section spacing="sm">
-            <KeepTogether>
-              <Text variant="lg" weight="bold" noMargin>
-                Next steps
-              </Text>
-              {renderNextStepRow(
-                data.nextSteps[0].text,
-                data.nextSteps[0].done ?? false
-              )}
-            </KeepTogether>
-            {data.nextSteps.slice(1).map((step, index) => (
-              <View key={`${step.text}-${index}`}>
-                {renderNextStepRow(step.text, step.done ?? false)}
-              </View>
-            ))}
-          </Section>
-        )}
-        {hasIdentity && (
-          <Section spacing="sm">
-            <KeepTogether>
-              <Text variant="lg" weight="bold" noMargin>
-                Sign-off
-              </Text>
-              <PdfSignatureBlock
-                variant="double"
-                signers={[
-                  {
-                    date: data.date,
-                    label: `For ${data.company}`,
-                    name: data.company,
-                    title: "Studio",
-                  },
-                  {
-                    date: data.date,
-                    label: `For ${data.client}`,
-                    name: data.client,
-                    title: "Client",
-                  },
-                ]}
-              />
-            </KeepTogether>
-          </Section>
-        )}
-      </Page>
+              ))}
+            </Section>
+          )}
+          {hasIdentity && (
+            <Section spacing="sm">
+              <KeepTogether>
+                <Text variant="lg" weight="bold" noMargin>
+                  Sign-off
+                </Text>
+                <PdfSignatureBlock
+                  variant="double"
+                  signers={[
+                    {
+                      date: data.date,
+                      label: `For ${data.company}`,
+                      name: data.company,
+                      title: "Studio",
+                    },
+                    {
+                      date: data.date,
+                      label: `For ${data.client}`,
+                      name: data.client,
+                      title: "Client",
+                    },
+                  ]}
+                />
+              </KeepTogether>
+            </Section>
+          )}
+        </Page>
+      )}
     </Document>
   );
 };

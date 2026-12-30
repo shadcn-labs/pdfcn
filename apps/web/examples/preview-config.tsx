@@ -1,6 +1,7 @@
 import type { RenderOptions as BloodpdfRenderOptions } from "bloodpdf";
 import type { RenderOptions } from "takumi-pdf";
 
+import { getPreviewFontUrls } from "@/lib/theme-builder/preview-fonts";
 import { pointToCssPixel } from "@/registry/bases/takumi/lib/pdf-primitives";
 
 const DEFAULT_MARGIN = 40;
@@ -90,6 +91,8 @@ export const getTakumiPreviewOptions = (name: string): RenderOptions => {
     : pointToCssPixel(COMPONENT_MARGINS[name] ?? DEFAULT_MARGIN);
 
   return {
+    fonts:
+      name === "code" ? getPreviewFontUrls(["Source Code Pro"]) : undefined,
     margin,
     size: COMPONENT_SIZES[name] ?? "a4",
   };
