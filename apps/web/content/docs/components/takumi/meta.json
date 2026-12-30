@@ -6,6 +6,7 @@
     "badge",
     "barcode",
     "card",
+    "code",
     "columns",
     "data-table",
     "divider",
@@ -32,6 +33,7 @@
     "table",
     "timeline",
     "text",
+    "title",
     "totals",
     "watermark"
   ],
