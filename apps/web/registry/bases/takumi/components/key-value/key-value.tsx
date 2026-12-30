@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -18,8 +20,8 @@ export interface KeyValueEntry {
   key: string;
   value: string;
   valueColor?: string;
-  valueStyle?: React.CSSProperties;
-  keyStyle?: React.CSSProperties;
+  valueStyle?: CSSProperties;
+  keyStyle?: CSSProperties;
 }
 
 /**
@@ -75,29 +77,30 @@ const createKeyValueStyles = (t: PdfcnTheme) => {
     fontWeight: fontWeights.regular,
   };
   return {
-    container: { display: "flex", flexDirection: "column" },
+    container: { flexDirection: "column" },
     divider: {
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
     },
-    keyLg: { ...keyBase, fontSize: t.primitives.typography.base },
-    keyMd: { ...keyBase, fontSize: body.fontSize },
-    keySm: { ...keyBase, fontSize: t.primitives.typography.xs },
+    keyLg: { ...keyBase, fontSize: `${t.primitives.typography.base}pt` },
+    keyMd: { ...keyBase, fontSize: `${body.fontSize}pt` },
+    keySm: { ...keyBase, fontSize: `${t.primitives.typography.xs}pt` },
     rowHorizontal: {
       alignItems: "flex-start",
       flexDirection: "row",
-      paddingVertical: spacing[1],
+      paddingBottom: `${spacing[1]}pt`,
+      paddingTop: `${spacing[1]}pt`,
     },
     rowVertical: {
       flexDirection: "column",
-      marginBottom: t.spacing.paragraphGap,
+      marginBottom: `${t.spacing.paragraphGap}pt`,
     },
     valueBold: { fontWeight: fontWeights.bold },
-    valueLg: { ...valueBase, fontSize: t.primitives.typography.base },
-    valueMd: { ...valueBase, fontSize: body.fontSize },
-    valueSm: { ...valueBase, fontSize: t.primitives.typography.xs },
-  } as Record<string, React.CSSProperties>;
+    valueLg: { ...valueBase, fontSize: `${t.primitives.typography.base}pt` },
+    valueMd: { ...valueBase, fontSize: `${body.fontSize}pt` },
+    valueSm: { ...valueBase, fontSize: `${t.primitives.typography.xs}pt` },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const KeyValue = ({
@@ -109,7 +112,7 @@ export const KeyValue = ({
   labelColor,
   valueColor,
   boldValue = false,
-  _noWrap = false,
+  noWrap = false,
   dividerColor,
   dividerThickness,
   dividerMargin,
@@ -121,29 +124,36 @@ export const KeyValue = ({
     lg: styles.keyLg,
     md: styles.keyMd,
     sm: styles.keySm,
-  } as Record<KeyValueSize, React.CSSProperties>;
+  } as Record<KeyValueSize, CSSProperties>;
   const valueStyleMap = {
     lg: styles.valueLg,
     md: styles.valueMd,
     sm: styles.valueSm,
-  } as Record<KeyValueSize, React.CSSProperties>;
-  const containerStyles: React.CSSProperties[] = [styles.container];
+  } as Record<KeyValueSize, CSSProperties>;
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   return (
-    <div style={Object.assign({}, ...containerStyles)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+        ...(noWrap && { breakInside: "avoid" }),
+      }}
+    >
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
-        const keyStyles: React.CSSProperties[] = [keyStyleMap[size]];
+        const keyStyles: CSSProperties[] = [keyStyleMap[size]];
         if (labelColor) {
           keyStyles.push({ color: resolveColor(labelColor, theme.colors) });
         }
         if (item.keyStyle) {
           keyStyles.push(item.keyStyle);
         }
-        const valStyles: React.CSSProperties[] = [valueStyleMap[size]];
+        const valStyles: CSSProperties[] = [valueStyleMap[size]];
         if (boldValue) {
           valStyles.push(styles.valueBold);
         }
@@ -158,9 +168,9 @@ export const KeyValue = ({
         }
 
         if (direction === "horizontal") {
-          const rowStyles: React.CSSProperties[] = [styles.rowHorizontal];
+          const rowStyles: CSSProperties[] = [styles.rowHorizontal];
           if (divided && !isLast) {
-            const dividerStyle: React.CSSProperties = {};
+            const dividerStyle: CSSProperties = {};
             if (dividerColor) {
               dividerStyle.borderBottomColor = resolveColor(
                 dividerColor,
@@ -168,25 +178,33 @@ export const KeyValue = ({
               );
             }
             if (dividerThickness) {
-              dividerStyle.borderBottomWidth = dividerThickness;
+              dividerStyle.borderBottomWidth = `${dividerThickness}pt`;
             }
             if (dividerMargin) {
-              dividerStyle.marginBottom = dividerMargin;
+              dividerStyle.marginBottom = `${dividerMargin}pt`;
             }
             rowStyles.push({ ...styles.divider, ...dividerStyle });
           }
           return (
-            <div key={item.key} style={Object.assign({}, ...rowStyles)}>
+            <div
+              key={item.key}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...Object.assign({}, ...rowStyles),
+              }}
+            >
               <span
-                style={Object.assign({}, ...keyStyles, { flex: labelFlex })}
+                style={{ ...Object.assign({}, ...keyStyles), flex: labelFlex }}
               >
                 {item.key}
               </span>
               <span
-                style={Object.assign({}, ...valStyles, {
+                style={{
+                  ...Object.assign({}, ...valStyles),
                   flex: 1,
-                  textAlign: "right" as const,
-                })}
+                  textAlign: "right",
+                }}
               >
                 {item.value}
               </span>
@@ -194,12 +212,19 @@ export const KeyValue = ({
           );
         }
 
-        const rowStyles: React.CSSProperties[] = [styles.rowVertical];
+        const rowStyles: CSSProperties[] = [styles.rowVertical];
         if (divided && !isLast) {
           rowStyles.push(styles.divider);
         }
         return (
-          <div key={item.key} style={Object.assign({}, ...rowStyles)}>
+          <div
+            key={item.key}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...Object.assign({}, ...rowStyles),
+            }}
+          >
             <span style={Object.assign({}, ...keyStyles)}>{item.key}</span>
             <span style={Object.assign({}, ...valStyles)}>{item.value}</span>
           </div>

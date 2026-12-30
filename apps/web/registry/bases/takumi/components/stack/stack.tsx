@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -49,11 +51,11 @@ const createStackStyles = (t: PdfcnTheme) => {
     alignEnd: { alignItems: "flex-end" },
     alignStart: { alignItems: "flex-start" },
     alignStretch: { alignItems: "stretch" },
-    gapLg: { gap: spacing[6] },
-    gapMd: { gap: spacing[4] },
-    gapNone: { gap: spacing[0] },
-    gapSm: { gap: spacing[2] },
-    gapXl: { gap: spacing[8] },
+    gapLg: { gap: `${spacing[6]}pt` },
+    gapMd: { gap: `${spacing[4]}pt` },
+    gapNone: { gap: `${spacing[0]}pt` },
+    gapSm: { gap: `${spacing[2]}pt` },
+    gapXl: { gap: `${spacing[8]}pt` },
     horizontal: { flexDirection: "row" },
     justifyAround: { justifyContent: "space-around" },
     justifyBetween: { justifyContent: "space-between" },
@@ -61,8 +63,8 @@ const createStackStyles = (t: PdfcnTheme) => {
     justifyEnd: { justifyContent: "flex-end" },
     justifyStart: { justifyContent: "flex-start" },
     vertical: { flexDirection: "column" },
-    wrap: { flexWrap: "wrap" as const },
-  } as Record<string, React.CSSProperties>;
+    wrap: { flexWrap: "wrap" },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Stack = ({
@@ -96,8 +98,7 @@ export const Stack = ({
     end: styles.justifyEnd,
     start: styles.justifyStart,
   };
-  const styleArray: React.CSSProperties[] = [
-    { display: "flex", flexDirection: "column" },
+  const styleArray: CSSProperties[] = [
     direction === "horizontal" ? styles.horizontal : styles.vertical,
     gapMap[gap],
   ];
@@ -113,5 +114,15 @@ export const Stack = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <div style={Object.assign({}, ...styleArray)}>{children}</div>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {children}
+    </div>
+  );
 };

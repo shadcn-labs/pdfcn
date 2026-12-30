@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -51,50 +53,87 @@ const createBadgeStyles = (t: PdfcnTheme) => {
   const textBase = {
     fontFamily: t.typography.body.fontFamily,
     fontWeight: fontWeights.semibold,
-    letterSpacing: 0.3,
+    letterSpacing: "0.3pt",
   };
   const variantBox = (borderColor: string, bgColor: string = c.muted) => ({
     backgroundColor: bgColor,
     borderColor,
     borderStyle: "solid" as const,
-    borderWidth: spacing[0.5],
+    borderWidth: `${spacing[0.5]}pt`,
   });
-  return {
+  const sheet = {
     containerBase: {
       alignItems: "center" as const,
       alignSelf: "flex-start" as const,
-      borderRadius: borderRadius.full,
-      display: "flex" as const,
+      borderRadius: `${borderRadius.full}pt`,
       flexDirection: "row" as const,
     },
+    sizeLg: {
+      paddingBottom: `${spacing[2]}pt`,
+      paddingLeft: `${spacing[4]}pt`,
+      paddingRight: `${spacing[4]}pt`,
+      paddingTop: `${spacing[2]}pt`,
+    },
+    sizeMd: {
+      paddingBottom: `${spacing[1]}pt`,
+      paddingLeft: `${spacing[3]}pt`,
+      paddingRight: `${spacing[3]}pt`,
+      paddingTop: `${spacing[1]}pt`,
+    },
+    sizeSm: {
+      paddingBottom: `${spacing[0.5]}pt`,
+      paddingLeft: `${spacing[2]}pt`,
+      paddingRight: `${spacing[2]}pt`,
+      paddingTop: `${spacing[0.5]}pt`,
+    },
+    textDefault: { ...textBase, color: c.mutedForeground },
+    textDestructive: { ...textBase, color: c.destructive },
+    textInfo: { ...textBase, color: c.info },
+    textLg: { fontSize: `${t.primitives.typography.sm}pt` },
+    textMd: { fontSize: `${t.primitives.typography.xs}pt` },
+    textOutline: { ...textBase, color: c.foreground },
+    textPrimary: { ...textBase, color: c.primaryForeground },
+    textSm: { fontSize: `${t.primitives.typography.xs - 1}pt` },
+    textSuccess: { ...textBase, color: c.success },
+    textWarning: { ...textBase, color: c.warning },
+    variantDefault: variantBox(c.border),
+    variantDestructive: variantBox(c.destructive),
+    variantInfo: variantBox(c.info),
+    variantOutline: variantBox(c.border, c.background),
+    variantPrimary: variantBox(c.primary, c.primary),
+    variantSuccess: variantBox(c.success),
+    variantWarning: variantBox(c.warning),
+  } satisfies Record<string, CSSProperties>;
+  return {
+    ...sheet,
     containerSizeMap: {
-      lg: { paddingHorizontal: spacing[4], paddingVertical: spacing[2] },
-      md: { paddingHorizontal: spacing[3], paddingVertical: spacing[1] },
-      sm: { paddingHorizontal: spacing[2], paddingVertical: spacing[0.5] },
-    } as Record<BadgeSize, object>,
+      lg: sheet.sizeLg,
+      md: sheet.sizeMd,
+      sm: sheet.sizeSm,
+    } as Record<BadgeSize, CSSProperties>,
     containerVariantMap: {
-      default: variantBox(c.border),
-      destructive: variantBox(c.destructive),
-      info: variantBox(c.info),
-      outline: variantBox(c.border, c.background),
-      primary: variantBox(c.primary, c.primary),
-      success: variantBox(c.success),
-      warning: variantBox(c.warning),
-    } as Record<BadgeVariant, object>,
+      default: sheet.variantDefault,
+      destructive: sheet.variantDestructive,
+      info: sheet.variantInfo,
+      outline: sheet.variantOutline,
+      primary: sheet.variantPrimary,
+      success: sheet.variantSuccess,
+      warning: sheet.variantWarning,
+    } as Record<BadgeVariant, CSSProperties>,
     textSizeMap: {
-      lg: { fontSize: t.primitives.typography.sm },
-      md: { fontSize: t.primitives.typography.xs },
-      sm: { fontSize: t.primitives.typography.xs - 1 },
-    } as Record<BadgeSize, object>,
+      lg: sheet.textLg,
+      md: sheet.textMd,
+      sm: sheet.textSm,
+    } as Record<BadgeSize, CSSProperties>,
     textVariantMap: {
-      default: { ...textBase, color: c.mutedForeground },
-      destructive: { ...textBase, color: c.destructive },
-      info: { ...textBase, color: c.info },
-      outline: { ...textBase, color: c.foreground },
-      primary: { ...textBase, color: c.primaryForeground },
-      success: { ...textBase, color: c.success },
-      warning: { ...textBase, color: c.warning },
-    } as Record<BadgeVariant, object>,
+      default: sheet.textDefault,
+      destructive: sheet.textDestructive,
+      info: sheet.textInfo,
+      outline: sheet.textOutline,
+      primary: sheet.textPrimary,
+      success: sheet.textSuccess,
+      warning: sheet.textWarning,
+    } as Record<BadgeVariant, CSSProperties>,
   };
 };
 
@@ -109,8 +148,9 @@ export const Badge = ({
 }: BadgeProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createBadgeStyles(theme), [theme]);
+  // `label` takes precedence; fall back to string children for React idiom compatibility
   const text = label ?? children ?? "";
-  const containerStyles = [
+  const containerStyles: CSSProperties[] = [
     styles.containerBase,
     styles.containerVariantMap[variant],
     styles.containerSizeMap[size],
@@ -119,13 +159,19 @@ export const Badge = ({
       : []),
     ...(style ? [style].flat() : []),
   ];
-  const textStyles = [
+  const textStyles: CSSProperties[] = [
     styles.textVariantMap[variant],
     styles.textSizeMap[size],
     ...(color ? [{ color: resolveColor(color, theme.colors) }] : []),
   ];
   return (
-    <div style={Object.assign({}, ...containerStyles)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       <span style={Object.assign({}, ...textStyles)}>{text}</span>
     </div>
   );

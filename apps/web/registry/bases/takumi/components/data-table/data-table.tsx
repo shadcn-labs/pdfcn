@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import type { CSSProperties } from "react";
 
 import {
   Table,
@@ -47,10 +47,7 @@ export const DataTable = <T extends Record<string, unknown>>({
                   style={{
                     ...compact.headerText,
                     ...(col.align
-                      ? {
-                          textAlign:
-                            col.align as React.CSSProperties["textAlign"],
-                        }
+                      ? ({ textAlign: col.align } as CSSProperties)
                       : {}),
                   }}
                 >
@@ -66,41 +63,36 @@ export const DataTable = <T extends Record<string, unknown>>({
       <TableBody>
         {data.map((row, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: DataTable has no row id; order is stable for static data
-          <Fragment key={i}>
-            <TableRow>
-              {columns.map((col) => {
-                const value = row[col.key];
-                const rendered = col.render ? col.render(value, row) : null;
-                const text = rendered === null ? formatValue(value) : null;
-                return (
-                  <TableCell
-                    key={col.key}
-                    align={col.align ?? "left"}
-                    width={col.width}
-                    style={isCompact ? compact.cell : undefined}
-                  >
-                    {isCompact
-                      ? (rendered ?? (
-                          <span
-                            style={{
-                              ...compact.text,
-                              ...(col.align
-                                ? {
-                                    textAlign:
-                                      col.align as React.CSSProperties["textAlign"],
-                                  }
-                                : {}),
-                            }}
-                          >
-                            {text}
-                          </span>
-                        ))
-                      : (rendered ?? text)}
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          </Fragment>
+          <TableRow key={i}>
+            {columns.map((col) => {
+              const value = row[col.key];
+              const rendered = col.render ? col.render(value, row) : null;
+              const text = rendered === null ? formatValue(value) : null;
+              return (
+                <TableCell
+                  key={col.key}
+                  align={col.align ?? "left"}
+                  width={col.width}
+                  style={isCompact ? compact.cell : undefined}
+                >
+                  {isCompact
+                    ? (rendered ?? (
+                        <span
+                          style={{
+                            ...compact.text,
+                            ...(col.align
+                              ? ({ textAlign: col.align } as CSSProperties)
+                              : {}),
+                          }}
+                        >
+                          {text}
+                        </span>
+                      ))
+                    : (rendered ?? text)}
+                </TableCell>
+              );
+            })}
+          </TableRow>
         ))}
       </TableBody>
       {footer && (
@@ -126,10 +118,7 @@ export const DataTable = <T extends Record<string, unknown>>({
                           style={{
                             ...(value ? compact.footerText : compact.text),
                             ...(col.align
-                              ? {
-                                  textAlign:
-                                    col.align as React.CSSProperties["textAlign"],
-                                }
+                              ? ({ textAlign: col.align } as CSSProperties)
                               : {}),
                           }}
                         >

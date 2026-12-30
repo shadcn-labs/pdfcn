@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
@@ -38,37 +38,35 @@ const createCardStyles = (t: PdfcnTheme) => {
     body: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       lineHeight: t.typography.body.lineHeight,
     },
     card: {
       backgroundColor: t.colors.background,
       borderColor: t.colors.border,
-      borderRadius: borderRadius.sm,
-      borderStyle: "solid" as const,
-      borderWidth: 1,
-      display: "flex" as const,
-      flexDirection: "column" as const,
-      marginBottom: t.spacing.componentGap,
+      borderRadius: `${borderRadius.sm}pt`,
+      borderStyle: "solid",
+      borderWidth: "1pt",
+      marginBottom: `${t.spacing.componentGap}pt`,
     },
-    cardBordered: { borderWidth: 2 },
+    cardBordered: { borderWidth: "2pt" },
     cardMuted: { backgroundColor: t.colors.muted },
-    paddingLg: { padding: spacing[4] },
-    paddingMd: { padding: spacing[3] },
-    paddingSm: { padding: spacing[2] },
+    paddingLg: { padding: `${spacing[4]}pt` },
+    paddingMd: { padding: `${spacing[3]}pt` },
+    paddingSm: { padding: `${spacing[2]}pt` },
     title: {
       borderBottomColor: t.colors.border,
-      borderBottomStyle: "solid" as const,
-      borderBottomWidth: 1,
+      borderBottomStyle: "solid",
+      borderBottomWidth: "1pt",
       color: t.colors.foreground,
       fontFamily: t.typography.heading.fontFamily,
-      fontSize: t.primitives.typography.base,
+      fontSize: `${t.primitives.typography.base}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: t.typography.heading.lineHeight,
-      marginBottom: spacing[2],
-      paddingBottom: spacing[1] + 2,
+      marginBottom: `${spacing[2]}pt`,
+      paddingBottom: `${spacing[1] + 2}pt`,
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PdfCard = ({
@@ -86,7 +84,7 @@ export const PdfCard = ({
     md: styles.paddingMd,
     sm: styles.paddingSm,
   };
-  const cardStyles: React.CSSProperties[] = [styles.card];
+  const cardStyles: CSSProperties[] = [styles.card];
   if (variant === "bordered") {
     cardStyles.push(styles.cardBordered);
   }
@@ -94,14 +92,18 @@ export const PdfCard = ({
     cardStyles.push(styles.cardMuted);
   }
   cardStyles.push(paddingMap[padding]);
-  if (!wrap) {
-    cardStyles.push({ breakInside: "avoid" });
-  }
   if (style) {
     cardStyles.push(style);
   }
   return (
-    <div style={Object.assign({}, ...cardStyles) as React.CSSProperties}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...cardStyles),
+        ...(!wrap && { breakInside: "avoid" }),
+      }}
+    >
       {title ? <span style={styles.title}>{title}</span> : null}
       {typeof children === "string" ? (
         <span style={styles.body}>{children}</span>

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 /**
@@ -9,30 +11,32 @@ export const createCompactStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights, lineHeights } = t.primitives;
   return {
     cell: {
-      paddingHorizontal: spacing[2],
-      paddingVertical: spacing[0.5],
+      paddingBottom: `${spacing[0.5]}pt`,
+      paddingLeft: `${spacing[2]}pt`,
+      paddingRight: `${spacing[2]}pt`,
+      paddingTop: `${spacing[0.5]}pt`,
     },
     footerText: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: lineHeights.normal,
     },
     headerText: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       fontWeight: fontWeights.semibold,
       lineHeight: lineHeights.normal,
     },
     text: {
       color: t.colors.foreground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       lineHeight: lineHeights.normal,
     },
-  };
+  } satisfies Record<string, CSSProperties>;
 };
 
 /**

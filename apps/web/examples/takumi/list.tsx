@@ -22,12 +22,10 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <div data-pdf-document>
-    <div data-pdf-page style={{ display: "flex", flexDirection: "column" }}>
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
   </div>
 );
 

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -58,7 +60,7 @@ export interface PdfImageProps {
    * @default true
    */
   noWrap?: boolean;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
 interface VariantDefaults {
@@ -106,18 +108,18 @@ const createImageStyles = (t: PdfcnTheme) => {
     caption: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "center",
     },
-    container: { display: "flex", flexDirection: "column" },
+    container: { flexDirection: "column" },
     image: {},
     imageBordered: {
       borderColor: t.colors.border,
-      borderStyle: "solid" as const,
-      borderWidth: 1,
+      borderStyle: "solid",
+      borderWidth: "1pt",
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PdfImage = ({
@@ -154,21 +156,29 @@ export const PdfImage = ({
   const resolvedFit = fit ?? defaults.fit;
   const resolvedRadius = borderRadius ?? defaults.borderRadius;
 
-  const resolvedSrc = typeof src === "string" ? src : src.uri;
-
-  const imageStyles: React.CSSProperties[] = [styles.image];
+  const imageStyles: CSSProperties[] = [styles.image];
   if (resolvedWidth !== undefined) {
-    imageStyles.push({ width: resolvedWidth } as React.CSSProperties);
+    imageStyles.push({
+      width:
+        typeof resolvedWidth === "number"
+          ? `${resolvedWidth}pt`
+          : resolvedWidth,
+    } as CSSProperties);
   }
   if (resolvedHeight !== undefined) {
-    imageStyles.push({ height: resolvedHeight } as React.CSSProperties);
+    imageStyles.push({
+      height:
+        typeof resolvedHeight === "number"
+          ? `${resolvedHeight}pt`
+          : resolvedHeight,
+    } as CSSProperties);
   }
   imageStyles.push({
     objectFit: resolvedFit,
     objectPosition: position,
-  } as React.CSSProperties);
+  } as CSSProperties);
   if (resolvedRadius !== undefined) {
-    imageStyles.push({ borderRadius: resolvedRadius } as React.CSSProperties);
+    imageStyles.push({ borderRadius: `${resolvedRadius}pt` } as CSSProperties);
   }
   if (variant === "bordered") {
     imageStyles.push(styles.imageBordered);
@@ -178,14 +188,27 @@ export const PdfImage = ({
   }
 
   const content = (
-    <div style={styles.container}>
-      <img src={resolvedSrc} style={Object.assign({}, ...imageStyles)} alt="" />
+    <div style={{ display: "flex", ...styles.container }}>
+      {/* eslint-disable-next-line eslint(nextjs/no-img-element) -- PDF output, not a Next.js page */}
+      <img
+        alt=""
+        src={typeof src === "string" ? src : src.uri}
+        style={Object.assign({}, ...imageStyles)}
+      />
       {caption ? <span style={styles.caption}>{caption}</span> : null}
     </div>
   );
 
   return noWrap ? (
-    <div style={{ breakInside: "avoid" as const }}>{content}</div>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      {content}
+    </div>
   ) : (
     content
   );

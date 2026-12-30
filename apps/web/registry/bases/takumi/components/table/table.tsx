@@ -1,5 +1,5 @@
 import { Children, cloneElement, isValidElement } from "react";
-import type { ReactElement, ReactNode } from "react";
+import type { CSSProperties, ReactElement, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
@@ -16,15 +16,21 @@ import type {
 } from "./table.types";
 
 export const TableHeader = ({ children, style }: TableSectionProps) => (
-  <div style={style as React.CSSProperties}>{children}</div>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableBody = ({ children, style }: TableSectionProps) => (
-  <div style={style as React.CSSProperties}>{children}</div>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableFooter = ({ children, style }: TableSectionProps) => (
-  <div style={style as React.CSSProperties}>{children}</div>
+  <div style={{ display: "flex", flexDirection: "column", ...style }}>
+    {children}
+  </div>
 );
 
 export const TableCell = ({
@@ -39,10 +45,15 @@ export const TableCell = ({
 }: TableCellProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const cellStyles: React.CSSProperties[] =
+  const cellStyles: CSSProperties[] =
     width === undefined
       ? [styles.cell]
-      : [styles.cellFixed, { width } as React.CSSProperties];
+      : [
+          styles.cellFixed,
+          {
+            width: typeof width === "number" ? `${width}pt` : width,
+          } as CSSProperties,
+        ];
 
   const cellVariantStyle = (
     {
@@ -51,7 +62,7 @@ export const TableCell = ({
       minimal: styles.cellMinimal,
       "primary-header": styles.cellPrimaryHeader,
       striped: styles.cellStriped,
-    } as Partial<Record<TableVariant, React.CSSProperties>>
+    } as Partial<Record<TableVariant, CSSProperties>>
   )[variant];
   if (cellVariantStyle) {
     cellStyles.push(cellVariantStyle);
@@ -64,24 +75,22 @@ export const TableCell = ({
   }
 
   if (align) {
-    cellStyles.push({ textAlign: align } as React.CSSProperties);
+    cellStyles.push({ textAlign: align } as CSSProperties);
   }
 
   const styleArray = style ? [...cellStyles, style] : cellStyles;
 
-  let textStyle: React.CSSProperties = styles.cellText;
+  let textStyle: CSSProperties = styles.cellText;
   if (header) {
-    textStyle = (
-      {
-        bordered: styles.cellTextHeaderBordered,
-        compact: styles.cellTextHeaderCompact,
-        grid: styles.cellTextHeaderGrid,
-        line: styles.cellTextHeaderLine,
-        minimal: styles.cellTextHeaderMinimal,
-        "primary-header": styles.cellTextHeaderPrimaryHeader,
-        striped: styles.cellTextHeaderStriped,
-      } as Record<string, React.CSSProperties>
-    )[variant];
+    textStyle = {
+      bordered: styles.cellTextHeaderBordered,
+      compact: styles.cellTextHeaderCompact,
+      grid: styles.cellTextHeaderGrid,
+      line: styles.cellTextHeaderLine,
+      minimal: styles.cellTextHeaderMinimal,
+      "primary-header": styles.cellTextHeaderPrimaryHeader,
+      striped: styles.cellTextHeaderStriped,
+    }[variant];
   } else if (footer) {
     textStyle = styles.cellTextFooter;
   } else if (variant === "compact") {
@@ -104,7 +113,17 @@ export const TableCell = ({
       children
     );
 
-  return <div style={Object.assign({}, ...styleArray)}>{content}</div>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {content}
+    </div>
+  );
 };
 
 export const TableRow = ({
@@ -117,34 +136,30 @@ export const TableRow = ({
 }: TableRowProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const rowStyles: React.CSSProperties[] = [
+  const rowStyles: CSSProperties[] = [
     styles.row,
-    (
-      {
-        bordered: styles.rowBordered,
-        compact: styles.rowCompact,
-        grid: styles.rowGrid,
-        line: styles.rowLine,
-        minimal: styles.rowMinimal,
-        "primary-header": styles.rowPrimaryHeader,
-        striped: styles.rowStriped,
-      } as Record<string, React.CSSProperties>
-    )[variant],
+    {
+      bordered: styles.rowBordered,
+      compact: styles.rowCompact,
+      grid: styles.rowGrid,
+      line: styles.rowLine,
+      minimal: styles.rowMinimal,
+      "primary-header": styles.rowPrimaryHeader,
+      striped: styles.rowStriped,
+    }[variant],
   ];
 
   if (header) {
     rowStyles.push(
-      (
-        {
-          bordered: styles.rowHeaderBordered,
-          compact: styles.rowHeaderCompact,
-          grid: styles.rowHeaderGrid,
-          line: styles.rowHeaderLine,
-          minimal: styles.rowHeaderMinimal,
-          "primary-header": styles.rowHeaderPrimaryHeader,
-          striped: styles.rowHeaderStriped,
-        } as Record<string, React.CSSProperties>
-      )[variant]
+      {
+        bordered: styles.rowHeaderBordered,
+        compact: styles.rowHeaderCompact,
+        grid: styles.rowHeaderGrid,
+        line: styles.rowHeaderLine,
+        minimal: styles.rowHeaderMinimal,
+        "primary-header": styles.rowHeaderPrimaryHeader,
+        striped: styles.rowHeaderStriped,
+      }[variant]
     );
   }
 
@@ -176,11 +191,11 @@ export const TableRow = ({
 
   return (
     <div
-      style={Object.assign(
-        {},
-        { breakInside: "avoid" as const },
-        ...styleArray
-      )}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...[{ breakInside: "avoid" }, styleArray].flat()),
+      }}
     >
       {processedChildren}
     </div>
@@ -249,21 +264,19 @@ export const Table = ({
 }: TableProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createTableStyles(theme), [theme]);
-  const tableStyles: React.CSSProperties[] = [styles.table];
+  const tableStyles: CSSProperties[] = [styles.table];
   const effectiveZebra = variant === "striped" ? true : zebraStripe;
 
   tableStyles.push(
-    (
-      {
-        bordered: styles.tableBordered,
-        compact: styles.tableCompact,
-        grid: styles.tableGrid,
-        line: styles.tableLine,
-        minimal: styles.tableMinimal,
-        "primary-header": styles.tablePrimaryHeader,
-        striped: styles.tableStriped,
-      } as Record<string, React.CSSProperties>
-    )[variant]
+    {
+      bordered: styles.tableBordered,
+      compact: styles.tableCompact,
+      grid: styles.tableGrid,
+      line: styles.tableLine,
+      minimal: styles.tableMinimal,
+      "primary-header": styles.tablePrimaryHeader,
+      striped: styles.tableStriped,
+    }[variant]
   );
 
   const styleArray = style ? [...tableStyles, style] : tableStyles;
@@ -274,10 +287,26 @@ export const Table = ({
   );
 
   const inner = (
-    <div style={Object.assign({}, ...styleArray)}>{processedChildren}</div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {processedChildren}
+    </div>
   );
   return noWrap ? (
-    <div style={{ breakInside: "avoid" as const }}>{inner}</div>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      {inner}
+    </div>
   ) : (
     inner
   );

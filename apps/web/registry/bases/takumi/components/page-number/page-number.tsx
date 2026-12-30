@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   PageNumber as PageNumberPrimitive,
   TotalPages as TotalPagesPrimitive,
@@ -43,18 +44,6 @@ export interface PageNumberProps extends Omit<PDFComponentProps, "children"> {
   children?: never;
 }
 
-const flatten = (
-  style?: React.CSSProperties | React.CSSProperties[]
-): React.CSSProperties | undefined => {
-  if (!style) {
-    return undefined;
-  }
-  if (Array.isArray(style)) {
-    return Object.assign({}, ...style.filter(Boolean));
-  }
-  return style;
-};
-
 const createPageNumberStyles = (t: PdfcnTheme) => {
   const { typography, colors, primitives } = t;
   return {
@@ -71,11 +60,11 @@ const createPageNumberStyles = (t: PdfcnTheme) => {
     justifyCenter: { justifyContent: "center" },
     justifyLeft: { justifyContent: "flex-start" },
     justifyRight: { justifyContent: "flex-end" },
-    sizeMd: { fontSize: primitives.typography.base },
-    sizeSm: { fontSize: primitives.typography.sm },
-    sizeXs: { fontSize: primitives.typography.xs },
+    sizeMd: { fontSize: `${primitives.typography.base}pt` },
+    sizeSm: { fontSize: `${primitives.typography.sm}pt` },
+    sizeXs: { fontSize: `${primitives.typography.xs}pt` },
     text: { fontFamily: typography.body.fontFamily },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PageNumber = ({
@@ -91,18 +80,18 @@ export const PageNumber = ({
     center: styles.alignCenter,
     left: styles.alignLeft,
     right: styles.alignRight,
-  } as Record<PageNumberAlign, React.CSSProperties>;
+  } as Record<PageNumberAlign, CSSProperties>;
   const sizeMap = {
     md: styles.sizeMd,
     sm: styles.sizeSm,
     xs: styles.sizeXs,
-  } as Record<PageNumberSize, React.CSSProperties>;
+  } as Record<PageNumberSize, CSSProperties>;
   const justifyMap = {
     center: styles.justifyCenter,
     left: styles.justifyLeft,
     right: styles.justifyRight,
-  } as Record<PageNumberAlign, React.CSSProperties>;
-  const textStyles: React.CSSProperties[] = [
+  } as Record<PageNumberAlign, CSSProperties>;
+  const textStyles: CSSProperties[] = [
     styles.text,
     alignMap[align],
     sizeMap[size],
@@ -118,7 +107,7 @@ export const PageNumber = ({
           return (
             <PageNumberPrimitive
               key={`page-${index}`}
-              style={flatten(textStyles)}
+              style={Object.assign({}, ...textStyles)}
             />
           );
         }
@@ -126,7 +115,7 @@ export const PageNumber = ({
           return (
             <TotalPagesPrimitive
               key={`total-${index}`}
-              style={flatten(textStyles)}
+              style={Object.assign({}, ...textStyles)}
             />
           );
         }

@@ -1,9 +1,12 @@
 {
   "pages": [
-    "!index",
+    "index",
     "alert",
     "badge",
+    "barcode",
     "card",
+    "code",
+    "columns",
     "data-table",
     "divider",
     "form",
@@ -18,12 +21,18 @@
     "page-header",
     "page-number",
     "pdf-image",
+    "progress",
     "qrcode",
+    "quote",
     "section",
     "signature",
+    "spacer",
     "stack",
+    "stats",
     "table",
     "text",
+    "title",
+    "totals",
     "watermark"
   ],
   "title": "Forme"

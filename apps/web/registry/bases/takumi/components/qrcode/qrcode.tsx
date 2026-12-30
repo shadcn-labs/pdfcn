@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
@@ -32,16 +33,12 @@ const createQRCodeStyles = (t: PdfcnTheme) => {
     caption: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[1],
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
       textAlign: "center",
     },
-    container: {
-      alignItems: "center",
-      display: "flex",
-      flexDirection: "column",
-    },
-  } as Record<string, React.CSSProperties>;
+    container: { alignItems: "center" },
+  } satisfies Record<string, CSSProperties>;
 };
 
 const generateQRMatrix = (
@@ -94,14 +91,23 @@ export const PdfQRCode = ({
     backgroundColor === "transparent"
       ? undefined
       : resolveColor(backgroundColor, theme.colors);
-  const containerStyles: React.CSSProperties[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (style) {
     containerStyles.push(...[style].flat());
   }
 
   return (
-    <div style={Object.assign({}, ...containerStyles)}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
+      <svg
+        style={{ height: `${size}pt`, width: `${size}pt` }}
+        viewBox={`0 0 ${size} ${size}`}
+      >
         {resolvedBgColor !== undefined && (
           <rect x={0} y={0} width={size} height={size} fill={resolvedBgColor} />
         )}

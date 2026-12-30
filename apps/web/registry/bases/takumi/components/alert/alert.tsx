@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
@@ -35,7 +35,7 @@ export interface PdfAlertProps extends Omit<PDFComponentProps, "children"> {
 const ICON_STROKE_WIDTH = 1.5;
 
 const SvgWrap = ({ children }: { children: ReactNode }) => (
-  <svg width={16} height={16} viewBox="0 0 16 16">
+  <svg style={{ height: "16pt", width: "16pt" }} viewBox="0 0 16 16">
     {children}
   </svg>
 );
@@ -149,7 +149,8 @@ const AlertIcon = ({
 
 const borderLeft = (color: string) => ({
   borderLeftColor: color,
-  borderLeftWidth: 4,
+  borderLeftStyle: "solid" as const,
+  borderLeftWidth: "4pt",
 });
 
 const createAlertStyles = (theme: PdfcnTheme) => {
@@ -162,7 +163,7 @@ const createAlertStyles = (theme: PdfcnTheme) => {
     warning: colors.warning ?? "#F59E0B",
   } satisfies Record<AlertVariant, string>;
 
-  return {
+  const sheet = {
     bg: {
       backgroundColor: colors.muted,
     },
@@ -171,33 +172,43 @@ const createAlertStyles = (theme: PdfcnTheme) => {
     borderSuccess: borderLeft(variantColors.success),
     borderWarning: borderLeft(variantColors.warning),
     container: {
-      borderRadius: 4,
-      display: "flex",
-      flexDirection: "row" as const,
-      marginBottom: theme.spacing.componentGap,
-      padding: 12,
+      borderRadius: "4pt",
+      flexDirection: "row",
+      marginBottom: `${theme.spacing.componentGap}pt`,
+      padding: "12pt",
     },
     contentContainer: { flex: 1 },
     description: {
       color: colors.mutedForeground,
       fontFamily: typography.body.fontFamily,
-      fontSize: primitives.typography.sm,
+      fontSize: `${primitives.typography.sm}pt`,
       lineHeight: typography.body.lineHeight,
     },
     iconContainer: {
       alignItems: "center",
       justifyContent: "flex-start",
-      marginRight: 10,
-      paddingTop: 2,
-      width: 20,
+      marginRight: "10pt",
+      paddingTop: "2pt",
+      width: "20pt",
     },
     title: {
       color: colors.foreground,
       fontFamily: typography.heading.fontFamily,
-      fontSize: primitives.typography.sm,
+      fontSize: `${primitives.typography.sm}pt`,
       fontWeight: primitives.fontWeights.semibold,
-      marginBottom: 4,
+      marginBottom: "4pt",
     },
+  } satisfies Record<string, CSSProperties>;
+
+  return {
+    ...sheet,
+    borderMap: {
+      error: sheet.borderError,
+      info: sheet.borderInfo,
+      success: sheet.borderSuccess,
+      warning: sheet.borderWarning,
+    } as Record<AlertVariant, CSSProperties>,
+    /** Resolved hex colors for each variant — used to tint the SVG icons. */
     variantColors,
   };
 };
@@ -217,34 +228,42 @@ export const PdfAlert = ({
     return null;
   }
 
-  const borderMap = {
-    error: styles.borderError,
-    info: styles.borderInfo,
-    success: styles.borderSuccess,
-    warning: styles.borderWarning,
-  } as Record<AlertVariant, React.CSSProperties>;
-
-  const containerStyles: React.CSSProperties[] = [
+  const containerStyles: CSSProperties[] = [
     styles.container,
     styles.bg,
-    ...(showBorder ? [borderMap[variant]] : []),
+    ...(showBorder ? [styles.borderMap[variant]] : []),
     ...(style ? [style].flat() : []),
   ];
 
   return (
     <div
-      style={Object.assign(
-        {},
-        { breakInside: "avoid" as const },
-        ...containerStyles
-      )}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign(
+          {},
+          ...[{ breakInside: "avoid" }, containerStyles].flat()
+        ),
+      }}
     >
       {showIcon && (
-        <div style={styles.iconContainer}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.iconContainer,
+          }}
+        >
           <AlertIcon variant={variant} color={styles.variantColors[variant]} />
         </div>
       )}
-      <div style={styles.contentContainer}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.contentContainer,
+        }}
+      >
         {title && <span style={styles.title}>{title}</span>}
         {typeof children === "string" ? (
           <span style={styles.description}>{children}</span>

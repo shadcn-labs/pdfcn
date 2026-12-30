@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -36,39 +38,46 @@ export interface DividerProps extends Omit<PDFComponentProps, "children"> {
 const createDividerStyles = (t: PdfcnTheme) => {
   const { spacing, fontWeights } = t.primitives;
   return {
-    base: {
-      borderBottomColor: t.colors.border,
-      borderBottomStyle: "solid" as const,
-    },
-    dashed: { borderBottomStyle: "dashed" as const },
-    dotted: { borderBottomStyle: "dotted" as const },
-    labelContainer: {
-      alignItems: "center" as const,
-      flexDirection: "row" as const,
-    },
+    base: { borderBottomColor: t.colors.border, borderBottomStyle: "solid" },
+    dashed: { borderBottomStyle: "dashed" },
+    dotted: { borderBottomStyle: "dotted" },
+    labelContainer: { alignItems: "center", flexDirection: "row" },
     labelLine: {
       borderBottomColor: t.colors.border,
-      borderBottomStyle: "solid" as const,
+      borderBottomStyle: "solid",
       flex: 1,
     },
     labelText: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.primitives.typography.xs,
+      fontSize: `${t.primitives.typography.xs}pt`,
       fontWeight: fontWeights.medium,
-      letterSpacing: t.primitives.letterSpacing.wider * 10,
-      paddingHorizontal: spacing[3],
-      textTransform: "uppercase" as const,
+      letterSpacing: `${t.primitives.letterSpacing.wider * 10}pt`,
+      paddingLeft: `${spacing[3]}pt`,
+      paddingRight: `${spacing[3]}pt`,
+      textTransform: "uppercase",
     },
-    medium: { borderBottomWidth: spacing[1] },
-    solid: { borderBottomStyle: "solid" as const },
-    spacingLg: { marginVertical: t.spacing.sectionGap },
-    spacingMd: { marginVertical: t.spacing.componentGap },
-    spacingNone: { marginVertical: spacing[0] },
-    spacingSm: { marginVertical: t.spacing.paragraphGap },
-    thick: { borderBottomWidth: spacing[2] },
-    thin: { borderBottomWidth: spacing[0.5] },
-  } as Record<string, React.CSSProperties>;
+    medium: { borderBottomWidth: `${spacing[1]}pt` },
+    solid: { borderBottomStyle: "solid" },
+    spacingLg: {
+      marginBottom: `${t.spacing.sectionGap}pt`,
+      marginTop: `${t.spacing.sectionGap}pt`,
+    },
+    spacingMd: {
+      marginBottom: `${t.spacing.componentGap}pt`,
+      marginTop: `${t.spacing.componentGap}pt`,
+    },
+    spacingNone: {
+      marginBottom: `${spacing[0]}pt`,
+      marginTop: `${spacing[0]}pt`,
+    },
+    spacingSm: {
+      marginBottom: `${t.spacing.paragraphGap}pt`,
+      marginTop: `${t.spacing.paragraphGap}pt`,
+    },
+    thick: { borderBottomWidth: `${spacing[2]}pt` },
+    thin: { borderBottomWidth: `${spacing[0.5]}pt` },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Divider = ({
@@ -100,7 +109,7 @@ export const Divider = ({
   };
 
   if (label) {
-    const lineStyle: React.CSSProperties[] = [
+    const lineStyle: CSSProperties[] = [
       styles.labelLine,
       thicknessMap[thickness],
       variantMap[variant],
@@ -108,34 +117,50 @@ export const Divider = ({
     if (color) {
       lineStyle.push({ borderBottomColor: resolveColor(color, theme.colors) });
     }
-    const containerStyles: React.CSSProperties[] = [
+    const containerStyles: CSSProperties[] = [
       styles.labelContainer,
       spacingMap[spacing],
     ];
     if (width !== undefined) {
-      containerStyles.push({ width } as React.CSSProperties);
+      containerStyles.push({
+        width: typeof width === "number" ? `${width}pt` : width,
+      } as CSSProperties);
     }
     if (style) {
       containerStyles.push(...[style].flat());
     }
-    const labelTextStyle: React.CSSProperties[] = [styles.labelText];
+    const labelTextStyle: CSSProperties[] = [styles.labelText];
     if (color) {
       labelTextStyle.push({ color: resolveColor(color, theme.colors) });
     }
     return (
-      <div style={Object.assign({}, ...containerStyles) as React.CSSProperties}>
-        <div style={Object.assign({}, ...lineStyle) as React.CSSProperties} />
-        <span
-          style={Object.assign({}, ...labelTextStyle) as React.CSSProperties}
-        >
-          {label}
-        </span>
-        <div style={Object.assign({}, ...lineStyle) as React.CSSProperties} />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...containerStyles),
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...Object.assign({}, ...lineStyle),
+          }}
+        />
+        <span style={Object.assign({}, ...labelTextStyle)}>{label}</span>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...Object.assign({}, ...lineStyle),
+          }}
+        />
       </div>
     );
   }
 
-  const styleArray: React.CSSProperties[] = [
+  const styleArray: CSSProperties[] = [
     styles.base,
     spacingMap[spacing],
     variantMap[variant],
@@ -145,12 +170,20 @@ export const Divider = ({
     styleArray.push({ borderBottomColor: resolveColor(color, theme.colors) });
   }
   if (width !== undefined) {
-    styleArray.push({ width } as React.CSSProperties);
+    styleArray.push({
+      width: typeof width === "number" ? `${width}pt` : width,
+    } as CSSProperties);
   }
   if (style) {
     styleArray.push(...[style].flat());
   }
   return (
-    <div style={Object.assign({}, ...styleArray) as React.CSSProperties} />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    />
   );
 };

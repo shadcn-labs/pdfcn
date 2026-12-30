@@ -1,3 +1,4 @@
+import { AgentPrompt } from "@/components/agent-prompt";
 import { CommandBox } from "@/components/command-box";
 import { HomeCtas } from "@/components/home-ctas";
 import { HomePdfShowcase } from "@/components/home-pdf-showcase";
@@ -22,7 +23,7 @@ const IndexPage = () => (
               <>
                 Ready to use, customizable pdf components for React.
                 <br className="hidden sm:block" />
-                Built on Takumi and Forme. Distributed via shadcn.
+                Built on Takumi, Forme, and bloodpdf. Distributed via shadcn.
               </>
             }
             descriptionClassName="max-w-2xl text-lg sm:text-xl"
@@ -31,6 +32,8 @@ const IndexPage = () => (
           <CommandBox className="mt-4 w-full max-w-xl" />
 
           <HomeCtas className="mt-4" />
+
+          <AgentPrompt />
         </div>
       </section>
     </PageTransition>

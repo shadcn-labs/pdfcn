@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "takumi/addresses",
+  "title": "Addresses",
+  "description": "Addresses PDF component (takumi)",
+  "dependencies": [
+    "takumi-pdf",
+    "@takumi-rs/helpers"
+  ],
+  "registryDependencies": [
+    "@pdfcn/takumi/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/takumi/components/addresses/addresses.styles.ts",
+      "content": "import type { CSSProperties } from \"react\";\n\nimport type { PdfcnTheme } from \"@/types/pdf-themes\";\n\n/**\n * Creates all addresses styles derived from the active theme.\n * @param t - The resolved PdfcnTheme instance.\n */\nexport const createAddressesStyles = (t: PdfcnTheme) => {\n  const { spacing, fontWeights, typography } = t.primitives;\n\n  return {\n    addressText: {\n      // No flex here — Text nodes with flex shorthand get flexBasis:0, which causes\n      // Yoga to under-measure multi-line text height. flex lives on the column View.\n      color: t.colors.foreground,\n      fontFamily: t.typography.body.fontFamily,\n      fontSize: `${t.typography.body.fontSize}pt`,\n      lineHeight: t.typography.body.lineHeight,\n    },\n    column: {\n      display: \"flex\",\n      flex: 1,\n      flexDirection: \"column\",\n    },\n    columnGap: {\n      width: `${spacing[8]}pt`,\n    },\n    container: {\n      display: \"flex\",\n      flexDirection: \"row\",\n      marginBottom: `${t.spacing.componentGap}pt`,\n      width: \"100%\",\n    },\n    label: {\n      color: t.colors.primary,\n      fontFamily: t.typography.body.fontFamily,\n      fontSize: `${typography.xs}pt`,\n      fontWeight: fontWeights.semibold,\n      letterSpacing: \"1pt\",\n      marginBottom: `${spacing[1]}pt`,\n    },\n  } satisfies Record<string, CSSProperties>;\n};\n",
+      "type": "registry:component",
+      "target": "components/pdf/addresses/addresses.styles.ts"
+    },
+    {
+      "path": "registry/bases/takumi/components/addresses/addresses.tsx",
+      "content": "import type React from \"react\";\nimport type { CSSProperties } from \"react\";\n\nimport {\n  usePdfcnTheme,\n  useSafeMemo,\n} from \"@/components/pdf/theme-provider\";\n\nimport { createAddressesStyles } from \"./addresses.styles\";\nimport type { AddressesProps } from \"./addresses.types\";\n\ntype Styles = ReturnType<typeof createAddressesStyles>;\n\nconst splitLines = (address: string): string[] => address.split(/\\r?\\n/);\n\nconst renderAddressColumn = (\n  label: string,\n  address: string,\n  accent: string,\n  styles: Styles,\n  columnKey: string,\n  columnStyle?: CSSProperties\n): React.ReactElement => (\n  <div\n    key={columnKey}\n    style={{\n      ...styles.column,\n      ...columnStyle,\n    }}\n  >\n    <span style={{ ...styles.label, color: accent }}>\n      {label.toUpperCase()}\n    </span>\n    <div style={{ display: \"flex\", flexDirection: \"column\" }}>\n      {splitLines(address).map((line, index) => (\n        <span\n          key={\n            line\n              ? `${columnKey}-line-${index}-${line}`\n              : `${columnKey}-blank-${index}`\n          }\n          style={styles.addressText}\n        >\n          {line}\n        </span>\n      ))}\n    </div>\n  </div>\n);\n\nexport const PdfAddresses = ({\n  from,\n  to,\n  fromLabel = \"From\",\n  toLabel = \"Bill to\",\n  accentColor,\n  style,\n}: AddressesProps) => {\n  const theme = usePdfcnTheme();\n  const styles = useSafeMemo(() => createAddressesStyles(theme), [theme]);\n  const accent = accentColor ?? theme.colors.primary;\n\n  const containerStyles: CSSProperties[] = [styles.container];\n  if (style) {\n    containerStyles.push(style);\n  }\n\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        ...Object.assign({}, ...containerStyles),\n      }}\n    >\n      {renderAddressColumn(fromLabel, from, accent, styles, \"from\")}\n      <div\n        style={{\n          display: \"flex\",\n          flexDirection: \"column\",\n          ...styles.columnGap,\n        }}\n      />\n      {renderAddressColumn(toLabel, to, accent, styles, \"to\")}\n    </div>\n  );\n};\n",
+      "type": "registry:component",
+      "target": "components/pdf/addresses/addresses.tsx"
+    },
+    {
+      "path": "registry/bases/takumi/components/addresses/addresses.types.ts",
+      "content": "import type { CSSProperties } from \"react\";\n\n/**\n * Sender and recipient address blocks side by side (\"From\" / \"Bill to\",\n * \"Ship from\" / \"Ship to\"). Used by invoice, quote, and packing-slip blocks.\n * Props - `from` | `to` | `fromLabel` | `toLabel` | `accentColor` | `style` | `renderingBase`\n * @see {@link PdfAddresses}\n */\nexport interface AddressesProps {\n  /** Sender address. Multiline strings render as stacked lines. */\n  from: string;\n  /** Recipient address. Multiline strings render as stacked lines. */\n  to: string;\n  /**\n   * Label above the sender address.\n   * @default 'From'\n   */\n  fromLabel?: string;\n  /**\n   * Label above the recipient address.\n   * @default 'Bill to'\n   */\n  toLabel?: string;\n  /**\n   * Color of the labels. Falls back to the theme primary color.\n   */\n  accentColor?: string;\n  style?: CSSProperties;\n  /**\n   * @default 'takumi'\n   * Forme rendering ships as a follow-up (shadcn-labs/pdfcn#71).\n   */\n  renderingBase?: \"takumi\";\n}\n",
+      "type": "registry:component",
+      "target": "components/pdf/addresses/addresses.types.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

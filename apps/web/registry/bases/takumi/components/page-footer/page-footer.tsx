@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
@@ -62,7 +62,7 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
   const textBase = {
     color: c.mutedForeground,
     fontFamily: body.fontFamily,
-    fontSize: t.primitives.typography.xs,
+    fontSize: `${t.primitives.typography.xs}pt`,
     lineHeight: body.lineHeight,
   };
 
@@ -73,18 +73,20 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingHorizontal: spacing[4],
-      paddingVertical: spacing[3],
+      paddingBottom: `${spacing[3]}pt`,
+      paddingLeft: `${spacing[4]}pt`,
+      paddingRight: `${spacing[4]}pt`,
+      paddingTop: `${spacing[3]}pt`,
     },
 
     centeredContainer: {
       alignItems: "center",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
 
     companyBold: {
@@ -101,17 +103,17 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
 
     contactInfoCenter: {
       ...textBase,
-      fontSize: t.primitives.typography.xs - 1,
-      marginTop: spacing[0.5],
-      textAlign: "center" as const,
+      fontSize: `${t.primitives.typography.xs - 1}pt`,
+      marginTop: `${spacing[0.5]}pt`,
+      textAlign: "center",
     },
     detailedContainer: {
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[1],
+      borderTopWidth: `${spacing[1]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     detailedLeft: {
       display: "flex",
@@ -122,9 +124,9 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       ...textBase,
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
-      paddingTop: spacing[2],
-      textAlign: "center" as const,
+      borderTopWidth: `${spacing[0.5]}pt`,
+      paddingTop: `${spacing[2]}pt`,
+      textAlign: "center",
     },
     detailedRight: {
       alignItems: "flex-end",
@@ -136,7 +138,7 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      marginBottom: spacing[2],
+      marginBottom: `${spacing[2]}pt`,
     },
 
     minimalContainer: {
@@ -144,18 +146,18 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[1],
-      paddingTop: spacing[1],
+      paddingBottom: `${spacing[1]}pt`,
+      paddingTop: `${spacing[1]}pt`,
     },
     simpleContainer: {
       alignItems: "center",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     textBranded: {
       ...textBase,
@@ -165,17 +167,17 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
     textBrandedRight: {
       ...textBase,
       color: c.primaryForeground,
-      textAlign: "right" as const,
+      textAlign: "right",
     },
     textCenter: {
       ...textBase,
       flex: 1,
-      textAlign: "center" as const,
+      textAlign: "center",
     },
     textCenteredVariant: {
       ...textBase,
-      marginBottom: spacing[1],
-      textAlign: "center" as const,
+      marginBottom: `${spacing[1]}pt`,
+      textAlign: "center",
     },
 
     textLeft: {
@@ -184,7 +186,7 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
     },
     textRight: {
       ...textBase,
-      textAlign: "right" as const,
+      textAlign: "right",
     },
     threeColumnCenter: {
       alignItems: "center",
@@ -196,11 +198,11 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       alignItems: "flex-start",
       borderTopColor: c.border,
       borderTopStyle: "solid",
-      borderTopWidth: spacing[0.5],
+      borderTopWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingTop: spacing[3],
+      paddingTop: `${spacing[3]}pt`,
     },
     threeColumnLeft: {
       display: "flex",
@@ -213,15 +215,15 @@ const createPageFooterStyles = (t: PdfcnTheme) => {
       flex: 1,
       flexDirection: "column",
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 type Styles = ReturnType<typeof createPageFooterStyles>;
 
 const applyTextColor = (
-  styles: React.CSSProperties[],
+  styles: CSSProperties[],
   color: string | undefined
-): React.CSSProperties[] => {
+): CSSProperties[] => {
   if (!color) {
     return styles;
   }
@@ -230,14 +232,21 @@ const applyTextColor = (
 
 const renderBranded = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  leftStyle: React.CSSProperties[],
-  rightStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     {leftText && (
       <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
     )}
@@ -249,13 +258,20 @@ const renderBranded = (
 
 const renderCentered = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  textStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  textStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     {leftText && (
       <span style={Object.assign({}, ...textStyle)}>{leftText}</span>
     )}
@@ -267,19 +283,26 @@ const renderCentered = (
 
 const renderThreeColumn = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  leftStyle: React.CSSProperties[],
-  centerStyle: React.CSSProperties[],
-  rightStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  centerStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   address: string | undefined,
   phone: string | undefined,
   email: string | undefined,
   website: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <div style={styles.threeColumnLeft}>
       {leftText && (
         <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
@@ -303,20 +326,27 @@ const renderThreeColumn = (
 
 const renderDetailed = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  companyStyle: React.CSSProperties[],
-  addrStyle: React.CSSProperties[],
-  contactStyle: React.CSSProperties[],
-  pageNumStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  companyStyle: CSSProperties[],
+  addrStyle: CSSProperties[],
+  contactStyle: CSSProperties[],
+  pageNumStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
   address: string | undefined,
   phone: string | undefined,
   email: string | undefined,
   website: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <div style={styles.detailedTopRow}>
       <div style={styles.detailedLeft}>
         {leftText && (
@@ -352,14 +382,21 @@ const renderDetailed = (
 
 const renderMinimal = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  leftStyle: React.CSSProperties[],
-  rightStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   rightText: ReactNode,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     {leftText && (
       <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
     )}
@@ -371,16 +408,23 @@ const renderMinimal = (
 
 const renderSimple = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  leftStyle: React.CSSProperties[],
-  centerStyle: React.CSSProperties[],
-  rightStyle: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  leftStyle: CSSProperties[],
+  centerStyle: CSSProperties[],
+  rightStyle: CSSProperties[],
   leftText: ReactNode,
   centerText: ReactNode,
   rightText: ReactNode,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     {leftText && (
       <span style={Object.assign({}, ...leftStyle)}>{leftText}</span>
     )}
@@ -420,18 +464,16 @@ export const PageFooter = ({
     : undefined;
   // A footer passed as a render option lays out at full page width, so the
   // page padding has to come from the footer itself to line up with the content.
-  const placement: React.CSSProperties = sticky
+  const placement: CSSProperties = sticky
     ? {
-        bottom: pagePadding,
-        left: pagePadding,
+        bottom: `${pagePadding}pt`,
+        left: `${pagePadding}pt`,
         position: "absolute",
-        right: pagePadding,
+        right: `${pagePadding}pt`,
       }
-    : { paddingLeft: pagePadding, paddingRight: pagePadding };
+    : { paddingLeft: `${pagePadding}pt`, paddingRight: `${pagePadding}pt` };
 
-  const applyOverrides = (
-    base: React.CSSProperties[]
-  ): React.CSSProperties[] => {
+  const applyOverrides = (base: CSSProperties[]): CSSProperties[] => {
     if (background) {
       base.push({ backgroundColor: resolveColor(background, theme.colors) });
     }
@@ -446,7 +488,7 @@ export const PageFooter = ({
     branded: () =>
       renderBranded(
         styles,
-        applyOverrides([styles.brandedContainer, { marginTop: mt }]),
+        applyOverrides([styles.brandedContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textBranded], resolvedTextColor),
         applyTextColor([styles.textBrandedRight], resolvedTextColor),
         leftText,
@@ -456,7 +498,7 @@ export const PageFooter = ({
     centered: () =>
       renderCentered(
         styles,
-        applyOverrides([styles.centeredContainer, { marginTop: mt }]),
+        applyOverrides([styles.centeredContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textCenteredVariant], resolvedTextColor),
         leftText,
         rightText,
@@ -465,7 +507,7 @@ export const PageFooter = ({
     detailed: () =>
       renderDetailed(
         styles,
-        applyOverrides([styles.detailedContainer, { marginTop: mt }]),
+        applyOverrides([styles.detailedContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.companyBold], resolvedTextColor),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
@@ -481,7 +523,7 @@ export const PageFooter = ({
     minimal: () =>
       renderMinimal(
         styles,
-        applyOverrides([styles.minimalContainer, { marginTop: mt }]),
+        applyOverrides([styles.minimalContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
         leftText,
@@ -491,7 +533,7 @@ export const PageFooter = ({
     simple: () =>
       renderSimple(
         styles,
-        applyOverrides([styles.simpleContainer, { marginTop: mt }]),
+        applyOverrides([styles.simpleContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.textLeft], resolvedTextColor),
         applyTextColor([styles.textCenter], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),
@@ -503,7 +545,7 @@ export const PageFooter = ({
     "three-column": () =>
       renderThreeColumn(
         styles,
-        applyOverrides([styles.threeColumnContainer, { marginTop: mt }]),
+        applyOverrides([styles.threeColumnContainer, { marginTop: `${mt}pt` }]),
         applyTextColor([styles.companyName], resolvedTextColor),
         applyTextColor([styles.contactInfoCenter], resolvedTextColor),
         applyTextColor([styles.textRight], resolvedTextColor),

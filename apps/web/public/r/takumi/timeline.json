@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "takumi/timeline",
+  "title": "Timeline",
+  "description": "Timeline PDF component (takumi)",
+  "dependencies": [
+    "takumi-pdf",
+    "@takumi-rs/helpers"
+  ],
+  "registryDependencies": [
+    "@pdfcn/takumi/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/takumi/components/timeline/timeline.styles.ts",
+      "content": "import type { CSSProperties } from \"react\";\n\nimport type { PdfcnTheme } from \"@/types/pdf-themes\";\n\n/**\n * Creates all timeline styles derived from the active theme.\n * @param t - The resolved PdfcnTheme instance.\n */\nexport const createTimelineStyles = (t: PdfcnTheme) => {\n  const { spacing, fontWeights, typography } = t.primitives;\n\n  return {\n    body: {\n      color: t.colors.mutedForeground,\n      fontFamily: t.typography.body.fontFamily,\n      fontSize: `${typography.sm}pt`,\n      lineHeight: t.typography.body.lineHeight,\n      marginTop: `${spacing[1]}pt`,\n    },\n    container: {\n      display: \"flex\",\n      flexDirection: \"column\",\n      marginBottom: `${t.spacing.componentGap}pt`,\n      width: \"100%\",\n    },\n    content: {\n      flex: 1,\n      paddingBottom: `${spacing[4]}pt`,\n      paddingLeft: `${spacing[3]}pt`,\n    },\n    contentLast: {\n      paddingBottom: 0,\n    },\n    date: {\n      color: t.colors.mutedForeground,\n      fontFamily: t.typography.body.fontFamily,\n      fontSize: `${typography.sm}pt`,\n      lineHeight: t.typography.body.lineHeight,\n      width: \"80pt\",\n    },\n    dot: {\n      borderRadius: \"4pt\",\n      height: \"8pt\",\n      width: \"8pt\",\n    },\n    rail: {\n      alignItems: \"center\",\n      alignSelf: \"stretch\",\n      paddingTop: `${spacing[1]}pt`,\n      width: `${spacing[4]}pt`,\n    },\n    row: {\n      alignItems: \"flex-start\",\n      flexDirection: \"row\",\n    },\n    spine: {\n      flex: 1,\n      marginTop: `${spacing[1]}pt`,\n      width: \"2pt\",\n    },\n    title: {\n      color: t.colors.foreground,\n      fontFamily: t.typography.body.fontFamily,\n      fontSize: `${t.typography.body.fontSize}pt`,\n      fontWeight: fontWeights.semibold,\n      lineHeight: t.typography.body.lineHeight,\n    },\n  } satisfies Record<string, CSSProperties>;\n};\n",
+      "type": "registry:component",
+      "target": "components/pdf/timeline/timeline.styles.ts"
+    },
+    {
+      "path": "registry/bases/takumi/components/timeline/timeline.tsx",
+      "content": "import type React from \"react\";\nimport type { CSSProperties } from \"react\";\n\nimport {\n  usePdfcnTheme,\n  useSafeMemo,\n} from \"@/components/pdf/theme-provider\";\nimport { resolveColor } from \"@/lib/resolve-color\";\n\nimport { createTimelineStyles } from \"./timeline.styles\";\nimport type { TimelineItem, TimelineProps } from \"./timeline.types\";\n\ntype Styles = ReturnType<typeof createTimelineStyles>;\n\nconst renderItem = (\n  item: TimelineItem,\n  index: number,\n  total: number,\n  accent: string,\n  styles: Styles\n): React.ReactElement => {\n  const isLast = index === total - 1;\n  return (\n    <div\n      key={index}\n      style={{ display: \"flex\", ...styles.row, breakInside: \"avoid\" }}\n    >\n      <span style={styles.date}>{item.date}</span>\n      <div style={{ display: \"flex\", flexDirection: \"column\", ...styles.rail }}>\n        <div\n          style={{\n            display: \"flex\",\n            flexDirection: \"column\",\n            ...styles.dot,\n            backgroundColor: accent,\n          }}\n        />\n        {isLast ? null : (\n          <div\n            style={{\n              display: \"flex\",\n              flexDirection: \"column\",\n              ...styles.spine,\n              backgroundColor: accent,\n            }}\n          />\n        )}\n      </div>\n      <div\n        style={{\n          display: \"flex\",\n          flexDirection: \"column\",\n          ...styles.content,\n          ...(isLast ? styles.contentLast : {}),\n        }}\n      >\n        <span style={styles.title}>{item.title}</span>\n        {item.body ? <span style={styles.body}>{item.body}</span> : null}\n      </div>\n    </div>\n  );\n};\n\nexport const Timeline = ({\n  items,\n  accentColor = \"primary\",\n  style,\n  noWrap = false,\n}: TimelineProps) => {\n  const theme = usePdfcnTheme();\n  const styles = useSafeMemo(() => createTimelineStyles(theme), [theme]);\n  const accent = resolveColor(accentColor, theme.colors);\n\n  const containerStyles: CSSProperties[] = [styles.container];\n  if (style) {\n    containerStyles.push(...[style].flat());\n  }\n\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        ...Object.assign({}, ...containerStyles),\n        ...(noWrap && { breakInside: \"avoid\" }),\n      }}\n    >\n      {items.map((item, index) =>\n        renderItem(item, index, items.length, accent, styles)\n      )}\n    </div>\n  );\n};\n",
+      "type": "registry:component",
+      "target": "components/pdf/timeline/timeline.tsx"
+    },
+    {
+      "path": "registry/bases/takumi/components/timeline/timeline.types.ts",
+      "content": "import type { CSSProperties } from \"react\";\n\n/**\n * A single dated milestone on the timeline.\n * Props - `date` | `title` | `body`\n * @see {@link TimelineItem}\n */\nexport interface TimelineItem {\n  date: string;\n  title: string;\n  body?: string;\n}\n\n/**\n * Vertical timeline of dated milestones with an accent spine and dot markers.\n * Props - `items` | `accentColor` | `style` | `noWrap`\n * @see {@link TimelineProps}\n */\nexport interface TimelineProps {\n  items: TimelineItem[];\n  /**\n   * Theme color token or CSS color applied to the spine and dot markers.\n   * @default 'primary'\n   */\n  accentColor?: string;\n  style?: CSSProperties;\n  /**\n   * @default false\n   */\n  noWrap?: boolean;\n}\n",
+      "type": "registry:component",
+      "target": "components/pdf/timeline/timeline.types.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

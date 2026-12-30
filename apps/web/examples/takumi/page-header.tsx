@@ -3,7 +3,7 @@ import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
 
 const DemoBody = () => (
-  <div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <PageHeader
       title="Invoice #1042"
       subtitle="Acme Corp"
@@ -14,9 +14,9 @@ const DemoBody = () => (
     <Text
       style={{
         color: "#555555",
-        fontSize: 10,
+        fontSize: "10pt",
         lineHeight: 1.6,
-        marginBottom: 6,
+        marginBottom: "6pt",
       }}
     >
       Prepared for Northwind Industries
@@ -24,9 +24,9 @@ const DemoBody = () => (
     <Text
       style={{
         color: "#555555",
-        fontSize: 10,
+        fontSize: "10pt",
         lineHeight: 1.6,
-        marginBottom: 6,
+        marginBottom: "6pt",
       }}
     >
       This document demonstrates the simple page header variant.
@@ -35,20 +35,10 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <div data-pdf-document>
-    <div
-      data-pdf-page
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: 240,
-        width: 595,
-      }}
-    >
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
   </div>
 );
 

@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { PdfFormVariant } from "./form.types";
@@ -17,24 +19,24 @@ export const createFormStyles = (
   const fieldAreaByVariant: Record<PdfFormVariant, object> = {
     box: {
       borderColor,
-      borderRadius: borderRadius.sm,
+      borderRadius: `${borderRadius.sm}pt`,
       borderStyle: "solid",
-      borderWidth: hairline,
+      borderWidth: `${hairline}pt`,
     },
     ghost: {
       backgroundColor: t.colors.muted,
-      borderRadius: borderRadius.sm,
+      borderRadius: `${borderRadius.sm}pt`,
     },
     outlined: {
       borderColor: t.colors.foreground,
-      borderRadius: borderRadius.md,
+      borderRadius: `${borderRadius.md}pt`,
       borderStyle: "solid",
-      borderWidth: hairline,
+      borderWidth: `${hairline}pt`,
     },
     underline: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: 1,
+      borderBottomWidth: "1pt",
     },
   };
 
@@ -48,10 +50,10 @@ export const createFormStyles = (
 
     columnsRow: {
       flexDirection: "row",
-      gap: spacing[4],
+      gap: `${spacing[4]}pt`,
     },
     fieldAbove: {
-      marginBottom: spacing[3],
+      marginBottom: `${spacing[3]}pt`,
       width: "100%",
     },
     fieldArea: {
@@ -62,8 +64,8 @@ export const createFormStyles = (
     fieldLeft: {
       alignItems: "flex-end",
       flexDirection: "row",
-      gap: spacing[2],
-      marginBottom: spacing[3],
+      gap: `${spacing[2]}pt`,
+      marginBottom: `${spacing[3]}pt`,
     },
     fieldLeftArea: {
       flex: 1,
@@ -72,72 +74,73 @@ export const createFormStyles = (
     formDivider: {
       borderBottomColor: borderColor,
       borderBottomStyle: "solid",
-      borderBottomWidth: rule,
-      marginBottom: spacing[4],
+      borderBottomWidth: `${rule}pt`,
+      marginBottom: `${spacing[4]}pt`,
     },
     formSubtitle: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.sm,
+      fontSize: `${typography.sm}pt`,
       lineHeight: t.typography.body.lineHeight,
-      marginBottom: spacing[3],
+      marginBottom: `${spacing[3]}pt`,
     },
 
     formTitle: {
       color: t.colors.foreground,
       fontFamily: t.typography.heading.fontFamily,
-      fontSize: typography.xl,
+      fontSize: `${typography.xl}pt`,
       fontWeight: fontWeights.bold,
       lineHeight: t.typography.heading.lineHeight,
-      marginBottom: spacing[1],
+      marginBottom: `${spacing[1]}pt`,
     },
     group: {
-      marginBottom: spacing[5],
+      marginBottom: `${spacing[5]}pt`,
     },
 
     groupTitle: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.semibold,
-      letterSpacing: 0.8,
+      letterSpacing: "0.8pt",
       lineHeight: 1.2,
-      marginBottom: spacing[3],
+      marginBottom: `${spacing[3]}pt`,
       textTransform: "uppercase",
     },
     hint: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       opacity: 0.14,
-      paddingBottom: hasPadding ? spacing[1] : 0,
-      paddingHorizontal: hasPadding ? spacing[2] : 0,
-      paddingTop: hasPadding ? spacing[1] : spacing[0.5],
+      paddingBottom: `${hasPadding ? spacing[1] : 0}pt`,
+      paddingLeft: `${hasPadding ? spacing[2] : 0}pt`,
+      paddingRight: `${hasPadding ? spacing[2] : 0}pt`,
+      paddingTop: `${hasPadding ? spacing[1] : spacing[0.5]}pt`,
     },
     labelAbove: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: typography.xs,
+      fontSize: `${typography.xs}pt`,
       fontWeight: fontWeights.medium,
-      letterSpacing: 0.5,
+      letterSpacing: "0.5pt",
       lineHeight: 1.2,
-      marginBottom: spacing[1],
+      marginBottom: `${spacing[1]}pt`,
       textTransform: "uppercase",
     },
 
     labelLeft: {
       color: t.colors.mutedForeground,
       fontFamily: t.typography.body.fontFamily,
-      fontSize: t.typography.body.fontSize,
+      fontSize: `${t.typography.body.fontSize}pt`,
       fontWeight: fontWeights.medium,
       lineHeight: t.typography.body.lineHeight,
-      paddingBottom: hasPadding ? spacing[1] : 0,
-      width: 80,
+      paddingBottom: `${hasPadding ? spacing[1] : 0}pt`,
+      width: "80pt",
     },
 
     root: {
-      marginBottom: t.spacing.componentGap,
+      marginBottom: `${t.spacing.componentGap}pt`,
       width: "100%",
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };

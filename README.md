@@ -6,7 +6,7 @@
 
 <p align="center">
   Free & open-source, ready-to-use, customizable PDF components for React.<br/>
-  Copy, paste, and ship. Built on <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> and <a href="https://docs.formepdf.com">Forme</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Copy, paste, and ship. Built on <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a>, and <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Features
 
-- ⚡ **Two rendering bases** — Generate PDFs with Takumi or Forme
+- ⚡ **Three rendering bases** — Generate PDFs with Takumi, Forme, or bloodpdf
 - 🎯 **Zero config** — Works out of the box with sensible defaults
 - 👀 **Live previews** — Render every component and block directly in the documentation
 - 🎨 **Fully customizable** — Sensible props and shared themes; you own the code
@@ -49,32 +49,15 @@ Please do not open public issues for security vulnerabilities. Follow [SECURITY.
 
 [MIT](LICENSE)
 
+## Credits
+
+- [pdfx](https://getpdfx.dev/) by [Akash](https://x.com/akashpise588) for the [react-pdf](https://react-pdf.org/) version.
+
 ## Contributors
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/pdfcn)](https://github.com/shadcn-labs/pdfcn/graphs/contributors)
 
 > Made with [contrib.rocks](https://contrib.rocks)
-
-## Sponsors
-
-This project is proudly supported by:
-
-<table>
-  <tbody>
-    <tr>
-      <td><strong>Gold sponsors</strong></td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://pro.reactbits.dev?utm_source=www.pdfcn.dev&utm_campaign=github_readme&utm_medium=sponsor">
-          <img src="public/sponsors/reactbitpro.svg" alt="React Bits Pro" height="48" />
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-> Found this project useful? [Sponsor us](https://pdfcn.vercel.app/sponsor) to help with support and maintenance.
 
 ## Stats
 

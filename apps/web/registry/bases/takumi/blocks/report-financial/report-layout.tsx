@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Badge } from "@/registry/bases/takumi/components/badge/badge";
 import { DataTable } from "@/registry/bases/takumi/components/data-table/data-table";
 import { PdfGraph } from "@/registry/bases/takumi/components/graph/graph";
@@ -105,71 +107,78 @@ export const ReportLayout = ({
     graphShell: {
       backgroundColor: theme.colors.background,
       borderColor: theme.colors.border,
-      borderRadius: theme.primitives.borderRadius.md,
-      borderStyle: "solid" as const,
-      borderWidth: 1,
-      padding: 12,
+      borderRadius: `${theme.primitives.borderRadius.md}pt`,
+      borderStyle: "solid",
+      borderWidth: "1pt",
+      padding: "12pt",
     },
     metricCard: {
       backgroundColor: theme.colors.background,
       borderColor: theme.colors.border,
-      borderRadius: theme.primitives.borderRadius.md,
-      borderStyle: "solid" as const,
-      borderWidth: 1,
-      padding: 8,
+      borderRadius: `${theme.primitives.borderRadius.md}pt`,
+      borderStyle: "solid",
+      borderWidth: "1pt",
+      padding: "8pt",
       width: "48.6%",
     },
     metricLabel: {
       color: theme.colors.mutedForeground,
-      fontSize: 8,
-      letterSpacing: 0.5,
-      marginBottom: 2,
+      fontSize: "8pt",
+      letterSpacing: "0.5pt",
+      marginBottom: "2pt",
       textTransform: "uppercase",
     },
     metricTrend: {
       color: theme.colors.mutedForeground,
-      fontSize: 9,
+      fontSize: "9pt",
     },
     metricValue: {
       color: theme.colors.foreground,
-      fontSize: 14,
+      fontSize: "14pt",
       fontWeight: theme.primitives.fontWeights.bold,
-      marginBottom: 2,
+      marginBottom: "2pt",
     },
     metricsGrid: {
-      flexDirection: "row" as const,
-      flexWrap: "wrap" as const,
-      gap: 8,
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: "8pt",
     },
     page: {
       backgroundColor: theme.colors.background,
-      boxSizing: "border-box" as const,
-      minHeight: 841,
-      paddingBottom: theme.spacing.page.marginBottom,
-      paddingLeft: theme.spacing.page.marginLeft,
-      paddingRight: theme.spacing.page.marginRight,
-      paddingTop: theme.spacing.page.marginTop,
-      position: "relative" as const,
+      boxSizing: "border-box",
+      minHeight: "841pt",
+      paddingBottom: `${theme.spacing.page.marginBottom}pt`,
+      paddingLeft: `${theme.spacing.page.marginLeft}pt`,
+      paddingRight: `${theme.spacing.page.marginRight}pt`,
+      paddingTop: `${theme.spacing.page.marginTop}pt`,
+      position: "relative",
     },
     pageBreak: {
-      breakAfter: "page" as const,
+      breakAfter: "page",
     },
     toolbar: {
-      alignItems: "center" as const,
-      flexDirection: "row" as const,
-      justifyContent: "space-between" as const,
-      marginBottom: 8,
+      alignItems: "center",
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginBottom: "8pt",
     },
     twoColumn: {
-      alignItems: "flex-start" as const,
-      flexDirection: "row" as const,
-      gap: 10,
+      alignItems: "flex-start",
+      flexDirection: "row",
+      gap: "10pt",
     },
-  };
+  } satisfies Record<string, CSSProperties>;
 
   return (
-    <div data-pdf-document title={`${titlePrefix} ${data.period}`}>
-      <div data-pdf-page="A4" style={{ ...styles.page, ...styles.pageBreak }}>
+    <>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.page,
+          ...styles.pageBreak,
+        }}
+      >
         <PageHeader
           variant="two-column"
           title={data.title}
@@ -179,7 +188,7 @@ export const ReportLayout = ({
           marginBottom={14}
         />
 
-        <div style={styles.toolbar}>
+        <div style={{ display: "flex", ...styles.toolbar }}>
           <Badge label={statusLabel} variant={statusTone} size="sm" />
           <Text variant="xs" color="mutedForeground" noMargin>
             Author: {data.author}
@@ -190,16 +199,18 @@ export const ReportLayout = ({
           <Text variant="sm" transform="uppercase" color="mutedForeground">
             Executive Summary
           </Text>
-          <div style={styles.metricsGrid}>
+          <div style={{ display: "flex", ...styles.metricsGrid }}>
             {data.summary.map((metric) => (
               <div
                 key={metric.label}
                 style={{
+                  display: "flex",
+                  flexDirection: "column",
                   ...styles.metricCard,
                   borderLeftColor: metric.tone
                     ? toneColor(theme, metric.tone)
                     : accent,
-                  borderLeftWidth: 3,
+                  borderLeftWidth: "3pt",
                 }}
               >
                 <Text style={styles.metricLabel} noMargin>
@@ -230,12 +241,21 @@ export const ReportLayout = ({
         />
       </div>
 
-      <div data-pdf-page="A4" style={{ ...styles.page, ...styles.pageBreak }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.page,
+          ...styles.pageBreak,
+        }}
+      >
         <Section
           padding="md"
           noWrap
           style={
-            graphVariant === "horizontal-bar" ? { marginTop: -6 } : undefined
+            graphVariant === "horizontal-bar"
+              ? { marginTop: "-6pt" }
+              : undefined
           }
         >
           <Text variant="sm" transform="uppercase" color="mutedForeground">
@@ -243,10 +263,12 @@ export const ReportLayout = ({
           </Text>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               ...styles.graphShell,
-              marginTop: graphVariant === "horizontal-bar" ? 34 : 0,
-              position: "relative" as const,
-              top: graphOffset[graphVariant],
+              marginTop: `${graphVariant === "horizontal-bar" ? 34 : 0}pt`,
+              position: "relative",
+              top: `${graphOffset[graphVariant]}pt`,
             }}
           >
             <PdfGraph
@@ -273,8 +295,8 @@ export const ReportLayout = ({
         <Section
           padding="md"
           style={{
-            position: "relative" as const,
-            top: deliveryOffset[graphVariant],
+            position: "relative",
+            top: `${deliveryOffset[graphVariant]}pt`,
           }}
         >
           <Text variant="sm" transform="uppercase" color="mutedForeground">
@@ -320,13 +342,19 @@ export const ReportLayout = ({
         />
       </div>
 
-      <div data-pdf-page="A4" style={styles.page}>
+      <div style={{ display: "flex", flexDirection: "column", ...styles.page }}>
         <Section padding="md" variant="card" noWrap>
           <Text variant="sm" transform="uppercase" color="mutedForeground">
             Highlights & Risks
           </Text>
-          <div style={styles.twoColumn}>
-            <div style={styles.col}>
+          <div style={{ display: "flex", ...styles.twoColumn }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.col,
+              }}
+            >
               <PdfList
                 variant="checklist"
                 items={data.highlights.map((item) => ({
@@ -336,7 +364,13 @@ export const ReportLayout = ({
                 gap="sm"
               />
             </div>
-            <div style={styles.col}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                ...styles.col,
+              }}
+            >
               <KeyValue
                 size="sm"
                 divided
@@ -371,7 +405,7 @@ export const ReportLayout = ({
           pagePadding={theme.spacing.page.marginLeft}
         />
       </div>
-    </div>
+    </>
   );
 };
 

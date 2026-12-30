@@ -1,20 +1,21 @@
 import type { ReactNode } from "react";
 
-import type { PDFComponentProps } from "@/registry/types/pdf-components";
+import type { Style } from "@/registry/types/pdf-components";
 
 export interface KeepTogetherProps {
   children?: ReactNode;
   minPresenceAhead?: number;
-  style?: PDFComponentProps["style"];
+  style?: Style;
 }
 
 export const KeepTogether = ({ children, style }: KeepTogetherProps) => (
   <div
-    style={Object.assign(
-      {},
-      { breakInside: "avoid" },
-      ...(style ? [style] : [])
-    )}
+    style={{
+      breakInside: "avoid",
+      display: "flex",
+      flexDirection: "column",
+      ...style,
+    }}
   >
     {children}
   </div>

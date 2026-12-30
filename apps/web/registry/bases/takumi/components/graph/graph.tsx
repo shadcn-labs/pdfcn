@@ -16,6 +16,7 @@ import {
   fmtNum,
   getDefaultPalette,
   getGraphWidth,
+  horizontalScale,
   normalizeData,
   polarToCartesian,
   smoothPath,
@@ -56,6 +57,7 @@ const renderGridAndYAxis = (
             y={ty + 3}
             fill={textColor}
             textAnchor="end"
+            fontFamily="sans-serif"
             fontSize={7}
           >
             {fmtNum(tick)}
@@ -86,6 +88,7 @@ const renderBarChart = (
   const axisColor = theme.colors.foreground;
   const range = yMax - yMin || 1;
   const toY = (v: number) => chartY + chartH - ((v - yMin) / range) * chartH;
+  const zeroY = toY(0);
 
   return (
     <>
@@ -101,9 +104,9 @@ const renderBarChart = (
 
       <line
         x1={chartX}
-        y1={chartY + chartH}
+        y1={zeroY}
         x2={chartX + chartW}
-        y2={chartY + chartH}
+        y2={zeroY}
         stroke={axisColor}
         strokeWidth={1}
       />
@@ -117,9 +120,10 @@ const renderBarChart = (
               const val = s.data[ci]?.value ?? 0;
               const color =
                 s.data[ci]?.color ?? s.color ?? palette[si % palette.length];
-              const barH = ((val - yMin) / range) * chartH;
+              const valueY = toY(val);
+              const barH = Math.abs(zeroY - valueY);
               const bx = groupLeft + si * barW;
-              const by = chartY + chartH - barH;
+              const by = Math.min(zeroY, valueY);
               return (
                 // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
                 <g key={`bar-${ci}-${si}`}>
@@ -133,9 +137,10 @@ const renderBarChart = (
                   {showValues && barH > 10 && (
                     <text
                       x={bx + barW / 2 - 0.5}
-                      y={by - 2}
+                      y={val < 0 ? valueY + 7 : valueY - 2}
                       fill={axisColor}
                       textAnchor="middle"
+                      fontFamily="sans-serif"
                       fontSize={6}
                     >
                       {fmtNum(val)}
@@ -149,6 +154,7 @@ const renderBarChart = (
               y={chartY + chartH + 10}
               fill={textColor}
               textAnchor="middle"
+              fontFamily="sans-serif"
               fontSize={7}
             >
               {truncate(label, 10)}
@@ -169,13 +175,13 @@ const renderHorizontalBarChart = (
 ) => {
   const { chartX, chartY, chartW, chartH, xLabels } = layout;
   const nCategories = xLabels.length;
-  const allValues = series.flatMap((s) => s.data.map((d) => d.value));
-  const maxVal = Math.max(...allValues, 1);
   const rowH = chartH / nCategories;
   const barH = rowH * 0.5;
   const textColor = theme.colors.mutedForeground;
   const axisColor = theme.colors.foreground;
   const labelW = 60;
+  const toX = horizontalScale(series, chartX + labelW, chartW - labelW);
+  const zeroX = toX(0);
 
   return (
     <>
@@ -186,7 +192,7 @@ const renderHorizontalBarChart = (
           series[0]?.data[ci]?.color ??
           series[0]?.color ??
           palette[ci % palette.length];
-        const barW = (val / maxVal) * (chartW - labelW);
+        const valueX = toX(val);
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: static PDF chart data — index is the stable identity
           <g key={`hbar-${ci}`}>
@@ -195,23 +201,25 @@ const renderHorizontalBarChart = (
               y={rowY + rowH / 2 + 3}
               fill={textColor}
               textAnchor="end"
+              fontFamily="sans-serif"
               fontSize={7}
             >
               {truncate(label, 14)}
             </text>
             <rect
-              x={chartX + labelW}
+              x={Math.min(zeroX, valueX)}
               y={rowY + (rowH - barH) / 2}
-              width={Math.max(barW, 1)}
+              width={Math.max(Math.abs(valueX - zeroX), 1)}
               height={barH}
               fill={color}
             />
             {showValues && (
               <text
-                x={chartX + labelW + barW + 3}
+                x={Math.max(zeroX, valueX) + 3}
                 y={rowY + rowH / 2 + 3}
                 fill={axisColor}
                 textAnchor="start"
+                fontFamily="sans-serif"
                 fontSize={6}
               >
                 {fmtNum(val)}
@@ -221,9 +229,9 @@ const renderHorizontalBarChart = (
         );
       })}
       <line
-        x1={chartX + labelW}
+        x1={zeroX}
         y1={chartY}
-        x2={chartX + labelW}
+        x2={zeroX}
         y2={chartY + chartH}
         stroke={axisColor}
         strokeWidth={1}
@@ -253,6 +261,7 @@ const renderLineAreaChart = (
 
   const xFor = (i: number) => chartX + (i / Math.max(nPoints - 1, 1)) * chartW;
   const yFor = (v: number) => chartY + chartH - ((v - yMin) / range) * chartH;
+  const baseY = isArea ? yFor(0) : chartY + chartH;
 
   return (
     <>
@@ -268,9 +277,9 @@ const renderLineAreaChart = (
 
       <line
         x1={chartX}
-        y1={chartY + chartH}
+        y1={baseY}
         x2={chartX + chartW}
-        y2={chartY + chartH}
+        y2={baseY}
         stroke={axisColor}
         strokeWidth={1}
       />
@@ -287,7 +296,7 @@ const renderLineAreaChart = (
         const firstPoint = points.at(0);
         const areaPath =
           isArea && points.length > 1 && lastPoint && firstPoint
-            ? `${lineDStr} L ${lastPoint.x} ${chartY + chartH} L ${firstPoint.x} ${chartY + chartH} Z`
+            ? `${lineDStr} L ${lastPoint.x} ${baseY} L ${firstPoint.x} ${baseY} Z`
             : null;
 
         return (
@@ -317,6 +326,7 @@ const renderLineAreaChart = (
                   y={p.y - 5}
                   fill={color}
                   textAnchor="middle"
+                  fontFamily="sans-serif"
                   fontSize={6}
                 >
                   {fmtNum(s.data[pi].value)}
@@ -333,6 +343,7 @@ const renderLineAreaChart = (
           y={chartY + chartH + 10}
           fill={textColor}
           textAnchor="middle"
+          fontFamily="sans-serif"
           fontSize={7}
         >
           {truncate(label, 8)}
@@ -393,6 +404,7 @@ const renderPieDonutChart = (
                 y={lp.y + 3}
                 fill={textColor}
                 textAnchor={anchor}
+                fontFamily="sans-serif"
                 fontSize={7}
               >
                 {truncate(d.label, 10)}
@@ -410,6 +422,7 @@ const renderPieDonutChart = (
             y={cy + 4}
             fill={theme.colors.foreground}
             textAnchor="middle"
+            fontFamily="sans-serif"
             fontSize={9}
             fontWeight="bold"
           >
@@ -439,7 +452,7 @@ const Legend = ({
     <div style={containerStyle}>
       {series.map((s, i) => (
         <div key={s.name} style={styles.legendItem}>
-          <svg width={10} height={10}>
+          <svg style={{ height: "10pt", width: "10pt" }} viewBox="0 0 10 10">
             <rect
               x={0}
               y={2}
@@ -543,13 +556,21 @@ const renderAxisLabels = (
         y={height - 2}
         fill={mutedForeground}
         textAnchor="middle"
+        fontFamily="sans-serif"
         fontSize={8}
       >
         {xLabel}
       </text>
     )}
     {!isPieOrDonut && yLabel && (
-      <text x={2} y={10} fill={mutedForeground} textAnchor="start" fontSize={8}>
+      <text
+        x={2}
+        y={10}
+        fill={mutedForeground}
+        textAnchor="start"
+        fontFamily="sans-serif"
+        fontSize={8}
+      >
         {yLabel}
       </text>
     )}
@@ -577,11 +598,11 @@ const renderTextFallback = (
         style={{
           display: "flex",
           flexDirection: "column",
-          height: layout.svgH,
+          height: `${layout.svgH}pt`,
           left: 0,
           position: "absolute",
           top: 0,
-          width: layout.svgW,
+          width: `${layout.svgW}pt`,
         }}
       >
         {data.map((point, index) => {
@@ -598,13 +619,13 @@ const renderTextFallback = (
               key={`fallback-pie-${point.label}-${index}`}
               style={{
                 color: textColor,
-                fontSize: 7,
-                left: onRight ? labelPoint.x : labelPoint.x - 60,
+                fontSize: "7pt",
+                left: `${onRight ? labelPoint.x : labelPoint.x - 60}pt`,
                 lineHeight: 1,
                 position: "absolute",
                 textAlign: onRight ? "left" : "right",
-                top: labelPoint.y - 4,
-                width: 60,
+                top: `${labelPoint.y - 4}pt`,
+                width: "60pt",
               }}
             >
               {truncate(point.label, 10)}
@@ -632,7 +653,7 @@ const renderTextFallback = (
     chartY + chartH - ((value - yMin) / range) * chartH;
   const labelStyle = {
     color: textColor,
-    fontSize: 7,
+    fontSize: "7pt",
     lineHeight: 1,
     position: "absolute" as const,
   };
@@ -640,9 +661,10 @@ const renderTextFallback = (
   if (variant === "horizontal-bar") {
     const labelWidth = 60;
     const rowHeight = chartH / Math.max(xLabels.length, 1);
-    const maxValue = Math.max(
-      ...series.flatMap((item) => item.data.map((point) => point.value)),
-      1
+    const toX = horizontalScale(
+      series,
+      chartX + labelWidth,
+      chartW - labelWidth
     );
 
     return (
@@ -650,25 +672,27 @@ const renderTextFallback = (
         style={{
           display: "flex",
           flexDirection: "column",
-          height: svgH,
+          height: `${svgH}pt`,
           left: 0,
           position: "absolute",
           top: 0,
-          width: svgW,
+          width: `${svgW}pt`,
         }}
       >
         {xLabels.map((label, index) => {
           const value = series[0]?.data[index]?.value ?? 0;
-          const barWidth = (value / maxValue) * (chartW - labelWidth);
           return (
-            <div key={`fallback-horizontal-${label}`}>
+            <div
+              style={{ display: "flex", flexDirection: "column" }}
+              key={`fallback-horizontal-${label}`}
+            >
               <span
                 style={{
                   ...labelStyle,
-                  left: chartX,
+                  left: `${chartX}pt`,
                   textAlign: "right",
-                  top: chartY + index * rowHeight + rowHeight / 2 - 4,
-                  width: labelWidth - 4,
+                  top: `${chartY + index * rowHeight + rowHeight / 2 - 4}pt`,
+                  width: `${labelWidth - 4}pt`,
                 }}
               >
                 {truncate(label, 14)}
@@ -678,10 +702,10 @@ const renderTextFallback = (
                   style={{
                     ...labelStyle,
                     color: textColor,
-                    fontSize: 6,
-                    left: chartX + labelWidth + barWidth + 3,
-                    top: chartY + index * rowHeight + rowHeight / 2 - 4,
-                    width: 28,
+                    fontSize: "6pt",
+                    left: `${Math.max(toX(0), toX(value)) + 3}pt`,
+                    top: `${chartY + index * rowHeight + rowHeight / 2 - 4}pt`,
+                    width: "28pt",
                   }}
                 >
                   {fmtNum(value)}
@@ -708,11 +732,11 @@ const renderTextFallback = (
       style={{
         display: "flex",
         flexDirection: "column",
-        height: svgH,
+        height: `${svgH}pt`,
         left: 0,
         position: "absolute",
         top: 0,
-        width: svgW,
+        width: `${svgW}pt`,
       }}
     >
       {yTicks.map((tick) => (
@@ -722,8 +746,8 @@ const renderTextFallback = (
             ...labelStyle,
             left: 0,
             textAlign: "right",
-            top: toY(tick) - 4,
-            width: chartX - 4,
+            top: `${toY(tick) - 4}pt`,
+            width: `${chartX - 4}pt`,
           }}
         >
           {fmtNum(tick)}
@@ -735,10 +759,10 @@ const renderTextFallback = (
             key={`fallback-x-${label}`}
             style={{
               ...labelStyle,
-              left: pointX(index) - 12,
+              left: `${pointX(index) - 12}pt`,
               textAlign: "center",
-              top: chartY + chartH + 3,
-              width: 24,
+              top: `${chartY + chartH + 3}pt`,
+              width: "24pt",
             }}
           >
             {truncate(label, 8)}
@@ -759,11 +783,11 @@ const renderTextFallback = (
                 key={`fallback-bar-${label}-${item.name}-${seriesIndex}`}
                 style={{
                   ...labelStyle,
-                  fontSize: 6,
-                  left,
+                  fontSize: "6pt",
+                  left: `${left}pt`,
                   textAlign: "center",
-                  top: toY(value) - 8,
-                  width: barWidth,
+                  top: `${value < 0 ? toY(value) + 2 : toY(value) - 8}pt`,
+                  width: `${barWidth}pt`,
                 }}
               >
                 {fmtNum(value)}
@@ -794,9 +818,26 @@ const renderGraphContent = (
   <>
     {title && <span style={styles.title}>{title}</span>}
     {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
-    <div style={legend === "right" ? styles.chartWithRightLegend : undefined}>
-      <div style={{ height, position: "relative", width }}>
-        <svg width={width} height={height}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...(legend === "right" ? styles.chartWithRightLegend : undefined),
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          height: `${height}pt`,
+          position: "relative",
+          width: `${width}pt`,
+        }}
+      >
+        <svg
+          style={{ height: `${height}pt`, width: `${width}pt` }}
+          viewBox={`0 0 ${width} ${height}`}
+        >
           {chartContent}
           {axisLabels}
         </svg>
@@ -828,13 +869,21 @@ const renderBarLabels = (
       style={{
         display: "flex",
         flexDirection: "row",
-        marginLeft: chartX,
-        width: chartW,
+        marginLeft: `${chartX}pt`,
+        width: `${chartW}pt`,
       }}
     >
       {(series[0]?.data ?? []).map((point) => (
-        <div key={point.label} style={{ alignItems: "center", flex: 1 }}>
-          <span style={{ fontSize: 7 }}>{truncate(point.label, 10)}</span>
+        <div
+          key={point.label}
+          style={{
+            alignItems: "center",
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+          }}
+        >
+          <span style={{ fontSize: "7pt" }}>{truncate(point.label, 10)}</span>
         </div>
       ))}
     </div>
@@ -843,10 +892,10 @@ const renderBarLabels = (
 
 /**
  * PdfGraph — renders bar, horizontal-bar, line, area, pie, and donut charts
- * natively inside react-pdf documents using SVG primitives.
+ * natively inside Takumi documents.
  *
  * No external chart libraries are required or used — all rendering is done via
- * react-pdf's built-in SVG support (`<svg>`, `<rect>`, `<path>`, `<line>`, etc.).
+ * native SVG elements (`<svg>`, `<rect>`, `<path>`, `<line>`, etc.).
  *
  * @example Bar chart
  * ```tsx
@@ -877,7 +926,7 @@ const renderBarLabels = (
  * **Limitations (by design):**
  * - No interactivity (PDFs are static)
  * - No animations
- * - SVG Text inside charts uses SVG font attributes (not react-pdf StyleSheet fonts)
+ * - SVG Text inside charts uses SVG font attributes (not theme styles)
  * - For print PDFs use SVG-friendly fonts registered with Font.register()
  */
 export const PdfGraph = ({
@@ -941,7 +990,13 @@ export const PdfGraph = ({
   }
 
   const content = (
-    <div style={Object.assign({}, ...containerStyles)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       {renderGraphContent(
         title,
         subtitle,

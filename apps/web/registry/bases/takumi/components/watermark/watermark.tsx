@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -47,35 +49,35 @@ const createWatermarkStyles = (t: PdfcnTheme) => {
     positionBottomLeft: {
       alignItems: "flex-start",
       justifyContent: "flex-end",
-      paddingBottom: marginBottom,
-      paddingLeft: marginLeft,
+      paddingBottom: `${marginBottom}pt`,
+      paddingLeft: `${marginLeft}pt`,
     },
     positionBottomRight: {
       alignItems: "flex-end",
       justifyContent: "flex-end",
-      paddingBottom: marginBottom,
-      paddingRight: marginRight,
+      paddingBottom: `${marginBottom}pt`,
+      paddingRight: `${marginRight}pt`,
     },
     positionCenter: { alignItems: "center", justifyContent: "center" },
     positionTopLeft: {
       alignItems: "flex-start",
       justifyContent: "flex-start",
-      paddingLeft: marginLeft,
-      paddingTop: marginTop,
+      paddingLeft: `${marginLeft}pt`,
+      paddingTop: `${marginTop}pt`,
     },
     positionTopRight: {
       alignItems: "flex-end",
       justifyContent: "flex-start",
-      paddingRight: marginRight,
-      paddingTop: marginTop,
+      paddingRight: `${marginRight}pt`,
+      paddingTop: `${marginTop}pt`,
     },
     text: {
       fontFamily: t.typography.heading.fontFamily,
       fontWeight: fontWeights.bold,
-      letterSpacing: 4,
-      textTransform: "uppercase" as const,
+      letterSpacing: "4pt",
+      textTransform: "uppercase",
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const PdfWatermark = ({
@@ -89,31 +91,37 @@ export const PdfWatermark = ({
 }: PdfWatermarkProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createWatermarkStyles(theme), [theme]);
-  const positionMap: Record<WatermarkPosition, React.CSSProperties> = {
+  const positionMap: Record<WatermarkPosition, CSSProperties> = {
     "bottom-left": styles.positionBottomLeft,
     "bottom-right": styles.positionBottomRight,
     center: styles.positionCenter,
     "top-left": styles.positionTopLeft,
     "top-right": styles.positionTopRight,
   };
-  const containerStyles: React.CSSProperties[] = [
+  const containerStyles: CSSProperties[] = [
     styles.container,
     positionMap[position],
   ];
   if (style) {
     containerStyles.push(...[style].flat());
   }
-  const textStyles: React.CSSProperties[] = [
+  const textStyles: CSSProperties[] = [
     styles.text,
     {
       color: resolveColor(color, theme.colors),
-      fontSize,
+      fontSize: `${fontSize}pt`,
       opacity,
       transform: `rotate(${angle}deg)`,
     },
   ];
   return (
-    <div style={Object.assign({}, ...containerStyles)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...containerStyles),
+      }}
+    >
       <span style={Object.assign({}, ...textStyles)}>{text}</span>
     </div>
   );

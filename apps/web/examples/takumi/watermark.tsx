@@ -4,7 +4,14 @@ import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-pro
 import { PdfWatermark } from "@/registry/bases/takumi/components/watermark/watermark";
 
 const DemoBody = () => (
-  <div style={{ minHeight: 680, position: "relative" }}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      minHeight: "680pt",
+      position: "relative",
+    }}
+  >
     <PdfWatermark text="DRAFT" />
     <Heading level={1}>Draft Document</Heading>
     <Text>
@@ -20,12 +27,10 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <div data-pdf-document>
-    <div data-pdf-page style={{ display: "flex", flexDirection: "column" }}>
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
   </div>
 );
 

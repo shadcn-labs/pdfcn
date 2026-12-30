@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -54,56 +56,56 @@ const createHeadingStyles = (t: PdfcnTheme) => {
     capitalize: { textTransform: "capitalize" },
     h1: {
       ...base,
-      fontSize: heading.fontSize.h1,
-      marginBottom: paragraphGap,
-      marginTop: spacing[0],
+      fontSize: `${heading.fontSize.h1}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${spacing[0]}pt`,
     },
     h2: {
       ...base,
-      fontSize: heading.fontSize.h2,
-      marginBottom: paragraphGap,
-      marginTop: sectionGap,
+      fontSize: `${heading.fontSize.h2}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${sectionGap}pt`,
     },
     h3: {
       ...base,
-      fontSize: heading.fontSize.h3,
-      marginBottom: paragraphGap,
-      marginTop: componentGap,
+      fontSize: `${heading.fontSize.h3}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${componentGap}pt`,
     },
     h4: {
       ...base,
-      fontSize: heading.fontSize.h4,
-      marginBottom: paragraphGap,
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h4}pt`,
+      marginBottom: `${paragraphGap}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     h5: {
       ...base,
-      fontSize: heading.fontSize.h5,
-      marginBottom: spacing[1],
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h5}pt`,
+      marginBottom: `${spacing[1]}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     h6: {
       ...base,
-      fontSize: heading.fontSize.h6,
-      marginBottom: spacing[1],
-      marginTop: paragraphGap,
+      fontSize: `${heading.fontSize.h6}pt`,
+      marginBottom: `${spacing[1]}pt`,
+      marginTop: `${paragraphGap}pt`,
     },
     lowercase: { textTransform: "lowercase" },
     noMargin: { marginBottom: 0, marginTop: 0 },
-    trackingNormal: { letterSpacing: letterSpacing.normal },
-    trackingTight: { letterSpacing: letterSpacing.tight * 10 },
-    trackingTighter: { letterSpacing: letterSpacing.tight * 15 },
-    trackingWide: { letterSpacing: letterSpacing.wide * 10 },
-    trackingWider: { letterSpacing: letterSpacing.wider * 10 },
+    trackingNormal: { letterSpacing: `${letterSpacing.normal}pt` },
+    trackingTight: { letterSpacing: `${letterSpacing.tight * 10}pt` },
+    trackingTighter: { letterSpacing: `${letterSpacing.tight * 15}pt` },
+    trackingWide: { letterSpacing: `${letterSpacing.wide * 10}pt` },
+    trackingWider: { letterSpacing: `${letterSpacing.wider * 10}pt` },
     uppercase: {
-      letterSpacing: letterSpacing.wider * 10,
+      letterSpacing: `${letterSpacing.wider * 10}pt`,
       textTransform: "uppercase",
     },
     weightBold: { fontWeight: fontWeights.bold },
     weightMedium: { fontWeight: fontWeights.medium },
     weightNormal: { fontWeight: fontWeights.regular },
     weightSemibold: { fontWeight: fontWeights.semibold },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Heading = ({
@@ -144,8 +146,8 @@ export const Heading = ({
     lowercase: styles.lowercase,
     uppercase: styles.uppercase,
   };
-  const styleArray: React.CSSProperties[] = [
-    styles[`h${safeLevel}` as keyof typeof styles] as React.CSSProperties,
+  const styleArray: CSSProperties[] = [
+    styles[`h${safeLevel}` as keyof typeof styles] as CSSProperties,
   ];
   if (weight && weight in weightMap) {
     styleArray.push(weightMap[weight]);
@@ -159,7 +161,7 @@ export const Heading = ({
   if (noMargin) {
     styleArray.push(styles.noMargin);
   }
-  const semantic = {} as React.CSSProperties;
+  const semantic = {} as CSSProperties;
   if (align) {
     semantic.textAlign = align;
   }

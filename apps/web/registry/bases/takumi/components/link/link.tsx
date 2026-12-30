@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -35,9 +37,9 @@ const createLinkStyles = (t: PdfcnTheme) => {
   const { fontWeights } = t.primitives;
   const base = {
     fontFamily: t.typography.body.fontFamily,
-    fontSize: t.typography.body.fontSize,
+    fontSize: `${t.typography.body.fontSize}pt`,
     lineHeight: t.typography.body.lineHeight,
-    marginBottom: t.spacing.paragraphGap,
+    marginBottom: `${t.spacing.paragraphGap}pt`,
   };
   return {
     default: {
@@ -60,7 +62,7 @@ const createLinkStyles = (t: PdfcnTheme) => {
     },
     underlineAlways: { textDecoration: "underline" },
     underlineNone: { textDecoration: "none" },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Link = ({
@@ -83,11 +85,11 @@ export const Link = ({
     always: styles.underlineAlways,
     none: styles.underlineNone,
   };
-  const styleArray: React.CSSProperties[] = [variantMap[variant]];
+  const styleArray: CSSProperties[] = [variantMap[variant]];
   if (underline && underline in underlineMap) {
     styleArray.push(underlineMap[underline]);
   }
-  const semantic = {} as React.CSSProperties;
+  const semantic = {} as CSSProperties;
   if (align) {
     semantic.textAlign = align;
   }

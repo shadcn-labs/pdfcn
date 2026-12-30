@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import {
   usePdfcnTheme,
@@ -57,32 +57,32 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     brandedContainer: {
       alignItems: "center",
       backgroundColor: c.primary,
-      borderRadius: borderRadius.sm,
+      borderRadius: `${borderRadius.sm}pt`,
       display: "flex",
       flexDirection: "column",
-      padding: spacing[6],
+      padding: `${spacing[6]}pt`,
     },
     centeredContainer: {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "column",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     contactInfo: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[0.5],
-      textAlign: "right" as const,
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[0.5]}pt`,
+      textAlign: "right",
     },
 
     logoContainer: {
-      height: 48,
-      marginRight: spacing[4],
-      width: 48,
+      height: "48pt",
+      marginRight: `${spacing[4]}pt`,
+      width: "48pt",
     },
 
     logoContent: {
@@ -94,20 +94,20 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     logoRightContainer: {
       alignItems: "center",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
 
     logoRightContent: {
@@ -117,19 +117,19 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     },
 
     logoRightLogoContainer: {
-      height: 48,
-      marginLeft: spacing[4],
-      width: 48,
+      height: "48pt",
+      marginLeft: `${spacing[4]}pt`,
+      width: "48pt",
     },
     minimalContainer: {
       alignItems: "center",
       borderBottomColor: c.primary,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[1],
+      borderBottomWidth: `${spacing[1]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[3],
+      paddingBottom: `${spacing[3]}pt`,
     },
     minimalLeft: {
       flex: 1,
@@ -141,26 +141,26 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     rightSubText: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: t.primitives.typography.xs,
-      marginTop: spacing[1],
-      textAlign: "right" as const,
+      fontSize: `${t.primitives.typography.xs}pt`,
+      marginTop: `${spacing[1]}pt`,
+      textAlign: "right",
     },
     rightText: {
       color: c.foreground,
       fontFamily: body.fontFamily,
-      fontSize: body.fontSize,
+      fontSize: `${body.fontSize}pt`,
       fontWeight: fontWeights.medium,
-      textAlign: "right" as const,
+      textAlign: "right",
     },
     simpleContainer: {
       alignItems: "flex-start",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
 
     simpleLeft: {
@@ -177,22 +177,22 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
     subtitle: {
       color: c.mutedForeground,
       fontFamily: body.fontFamily,
-      fontSize: body.fontSize,
+      fontSize: `${body.fontSize}pt`,
       lineHeight: body.lineHeight,
-      marginTop: spacing[1],
+      marginTop: `${spacing[1]}pt`,
     },
     subtitleBranded: {
       color: c.primaryForeground,
-      marginTop: spacing[1],
+      marginTop: `${spacing[1]}pt`,
     },
     subtitleCentered: {
-      textAlign: "center" as const,
+      textAlign: "center",
     },
 
     title: {
       color: c.foreground,
       fontFamily: heading.fontFamily,
-      fontSize: heading.fontSize.h3,
+      fontSize: `${heading.fontSize.h3}pt`,
       fontWeight: fontWeights.bold,
       lineHeight: heading.lineHeight,
       marginBottom: 0,
@@ -201,22 +201,22 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       color: c.primaryForeground,
     },
     titleCentered: {
-      textAlign: "center" as const,
+      textAlign: "center",
     },
 
     titleMinimal: {
-      fontSize: heading.fontSize.h3,
+      fontSize: `${heading.fontSize.h3}pt`,
       fontWeight: fontWeights.bold,
     },
     twoColumnContainer: {
       alignItems: "flex-start",
       borderBottomColor: c.border,
       borderBottomStyle: "solid",
-      borderBottomWidth: spacing[0.5],
+      borderBottomWidth: `${spacing[0.5]}pt`,
       display: "flex",
       flexDirection: "row",
       justifyContent: "space-between",
-      paddingBottom: spacing[4],
+      paddingBottom: `${spacing[4]}pt`,
     },
     twoColumnLeft: {
       display: "flex",
@@ -228,20 +228,24 @@ const createPageHeaderStyles = (t: PdfcnTheme) => {
       display: "flex",
       flexDirection: "column",
     },
-  } as Record<string, React.CSSProperties>;
+  } satisfies Record<string, CSSProperties>;
 };
 
 type Styles = ReturnType<typeof createPageHeaderStyles>;
 
 const buildContainerStyles = (
-  base: React.CSSProperties,
+  base: CSSProperties,
   mb: number,
   background: string | undefined,
   theme: PdfcnTheme,
-  style: React.CSSProperties | undefined,
-  ...extras: React.CSSProperties[]
-): React.CSSProperties[] => {
-  const result: React.CSSProperties[] = [base, { marginBottom: mb }, ...extras];
+  style: CSSProperties | undefined,
+  ...extras: CSSProperties[]
+): CSSProperties[] => {
+  const result: CSSProperties[] = [
+    base,
+    { marginBottom: `${mb}pt` },
+    ...extras,
+  ];
   if (background) {
     result.push({ backgroundColor: resolveColor(background, theme.colors) });
   }
@@ -252,10 +256,10 @@ const buildContainerStyles = (
 };
 
 const buildTitleStyles = (
-  base: React.CSSProperties[],
+  base: CSSProperties[],
   titleColor: string | undefined,
   theme: PdfcnTheme
-): React.CSSProperties[] => {
+): CSSProperties[] => {
   if (!titleColor) {
     return base;
   }
@@ -264,13 +268,20 @@ const buildTitleStyles = (
 
 const renderBranded = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <span style={Object.assign({}, ...titleStyles)}>{title}</span>
     {subtitle && (
       <span style={{ ...styles.subtitle, ...styles.subtitleBranded }}>
@@ -282,13 +293,20 @@ const renderBranded = (
 
 const renderCentered = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <span style={Object.assign({}, ...titleStyles)}>{title}</span>
     {subtitle && (
       <span style={{ ...styles.subtitle, ...styles.subtitleCentered }}>
@@ -300,35 +318,69 @@ const renderCentered = (
 
 const renderLogoRight = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   logo: ReactNode | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <div style={styles.logoRightContent}>
       <span style={Object.assign({}, ...titleStyles)}>{title}</span>
       {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
     </div>
-    {logo && <div style={styles.logoRightLogoContainer}>{logo}</div>}
+    {logo && (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.logoRightLogoContainer,
+        }}
+      >
+        {logo}
+      </div>
+    )}
   </div>
 );
 
 const renderLogoLeft = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   logo: ReactNode | undefined,
   rightText: string | undefined,
   rightSubText: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
-    {logo && <div style={styles.logoContainer}>{logo}</div>}
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    {logo && (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.logoContainer,
+        }}
+      >
+        {logo}
+      </div>
+    )}
     <div style={styles.logoContent}>
       <span style={Object.assign({}, ...titleStyles)}>{title}</span>
       {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
@@ -346,16 +398,23 @@ const renderLogoLeft = (
 
 const renderTwoColumn = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   address: string | undefined,
   phone: string | undefined,
   email: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <div style={styles.twoColumnLeft}>
       <span style={Object.assign({}, ...titleStyles)}>{title}</span>
       {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
@@ -372,21 +431,40 @@ const renderTwoColumn = (
 
 const renderMinimal = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   rightText: string | undefined,
   rightSubText: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
-    <div style={styles.minimalLeft}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.minimalLeft,
+      }}
+    >
       <span style={Object.assign({}, ...titleStyles)}>{title}</span>
       {subtitle && <span style={styles.subtitle}>{subtitle}</span>}
     </div>
     {(rightText || rightSubText) && (
-      <div style={styles.minimalRight}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.minimalRight,
+        }}
+      >
         {rightText && <span style={styles.rightText}>{rightText}</span>}
         {rightSubText && (
           <span style={styles.rightSubText}>{rightSubText}</span>
@@ -398,15 +476,22 @@ const renderMinimal = (
 
 const renderSimple = (
   styles: Styles,
-  containerStyles: React.CSSProperties[],
-  titleStyles: React.CSSProperties[],
+  containerStyles: CSSProperties[],
+  titleStyles: CSSProperties[],
   title: string,
   subtitle: string | undefined,
   rightText: string | undefined,
   rightSubText: string | undefined,
-  _noWrap: boolean
+  noWrap: boolean
 ) => (
-  <div style={Object.assign({}, ...containerStyles)}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...containerStyles),
+      ...(noWrap && { breakInside: "avoid" }),
+    }}
+  >
     <div style={styles.simpleLeft}>
       <span style={Object.assign({}, ...titleStyles)}>{title}</span>
       {subtitle && <span style={styles.subtitle}>{subtitle}</span>}

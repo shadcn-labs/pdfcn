@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -17,15 +19,24 @@ const renderFieldAbove = (
   styles: ReturnType<typeof createFormStyles>
 ) => {
   const areaHeight = field.height ?? 18;
-  const areaStyle: React.CSSProperties = {
-    ...styles.fieldArea,
-    minHeight: areaHeight,
-  };
+  const areaStyle: CSSProperties[] = [
+    styles.fieldArea,
+    { minHeight: `${areaHeight}pt` },
+  ];
 
   return (
-    <div key={`${field.label}-${idx}`} style={styles.fieldAbove}>
+    <div
+      key={`${field.label}-${idx}`}
+      style={{ display: "flex", flexDirection: "column", ...styles.fieldAbove }}
+    >
       <span style={styles.labelAbove}>{field.label}</span>
-      <div style={areaStyle as React.CSSProperties}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...areaStyle),
+        }}
+      >
         {field.hint ? <span style={styles.hint}>{field.hint}</span> : null}
       </div>
     </div>
@@ -38,16 +49,25 @@ const renderFieldLeft = (
   styles: ReturnType<typeof createFormStyles>
 ) => {
   const areaHeight = field.height ?? 18;
-  const areaStyle: React.CSSProperties = {
-    ...styles.fieldArea,
-    ...styles.fieldLeftArea,
-    minHeight: areaHeight,
-  };
+  const areaStyle: CSSProperties[] = [
+    styles.fieldArea,
+    styles.fieldLeftArea,
+    { minHeight: `${areaHeight}pt` },
+  ];
 
   return (
-    <div key={`${field.label}-${idx}`} style={styles.fieldLeft}>
+    <div
+      key={`${field.label}-${idx}`}
+      style={{ display: "flex", ...styles.fieldLeft }}
+    >
       <span style={styles.labelLeft}>{field.label}</span>
-      <div style={areaStyle as React.CSSProperties}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...Object.assign({}, ...areaStyle),
+        }}
+      >
         {field.hint ? <span style={styles.hint}>{field.hint}</span> : null}
       </div>
     </div>
@@ -77,7 +97,10 @@ const renderGroup = (
 
   if (cols === 1) {
     return (
-      <div key={`group-${gi}`} style={styles.group}>
+      <div
+        key={`group-${gi}`}
+        style={{ display: "flex", flexDirection: "column", ...styles.group }}
+      >
         {group.title ? (
           <span style={styles.groupTitle}>{group.title}</span>
         ) : null}
@@ -96,13 +119,23 @@ const renderGroup = (
   }
 
   return (
-    <div key={`group-${gi}`} style={styles.group}>
+    <div
+      key={`group-${gi}`}
+      style={{ display: "flex", flexDirection: "column", ...styles.group }}
+    >
       {group.title ? (
         <span style={styles.groupTitle}>{group.title}</span>
       ) : null}
-      <div style={styles.columnsRow as React.CSSProperties}>
+      <div style={{ display: "flex", ...styles.columnsRow }}>
         {chunks.map((chunk, ci) => (
-          <div key={`col-${gi}-${chunk[0]?.label ?? ci}`} style={styles.column}>
+          <div
+            key={`col-${gi}-${chunk[0]?.label ?? ci}`}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              ...styles.column,
+            }}
+          >
             {chunk.map(renderField)}
           </div>
         ))}
@@ -126,24 +159,44 @@ export const PdfForm = ({
     [theme, variant]
   );
 
-  const rootStyles: React.CSSProperties[] = [styles.root];
+  const rootStyles: CSSProperties[] = [styles.root];
   if (style) {
     rootStyles.push(style);
   }
 
   const inner = (
-    <div style={Object.assign({}, ...rootStyles)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...rootStyles),
+      }}
+    >
       {title ? <span style={styles.formTitle}>{title}</span> : null}
       {subtitle ? <span style={styles.formSubtitle}>{subtitle}</span> : null}
       {title || subtitle ? (
-        <div style={styles.formDivider as React.CSSProperties} />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            ...styles.formDivider,
+          }}
+        />
       ) : null}
       {groups.map((group, gi) => renderGroup(group, gi, styles, labelPosition))}
     </div>
   );
 
   return noWrap ? (
-    <div style={{ breakInside: "avoid" as const }}>{inner}</div>
+    <div
+      style={{
+        breakInside: "avoid",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      {inner}
+    </div>
   ) : (
     inner
   );

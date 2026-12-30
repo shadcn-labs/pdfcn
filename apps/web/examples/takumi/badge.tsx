@@ -7,8 +7,8 @@ const DemoBody = () => (
       display: "flex",
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: 6,
-      marginBottom: 12,
+      gap: "6pt",
+      marginBottom: "12pt",
     }}
   >
     <Badge label="Small" variant="default" size="sm" />
@@ -18,20 +18,10 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <div data-pdf-document>
-    <div
-      data-pdf-page
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: 200,
-        width: 595,
-      }}
-    >
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
   </div>
 );
 

@@ -109,7 +109,7 @@ export const homePdfComponentCatalog = {
 } as const;
 
 export type ComponentPartId = keyof typeof homePdfComponentCatalog;
-export type HomePdfBase = "takumi" | "forme";
+export type HomePdfBase = "takumi" | "forme" | "bloodpdf";
 
 export const homePdfBases: {
   id: HomePdfBase;
@@ -117,6 +117,7 @@ export const homePdfBases: {
 }[] = [
   { id: "takumi", label: "Takumi" },
   { id: "forme", label: "Forme" },
+  { id: "bloodpdf", label: "bloodpdf" },
 ];
 
 export interface PdfRecipe {
@@ -208,30 +209,18 @@ export const getHomePdfSource = (recipe: PdfRecipe, base: HomePdfBase) => {
     .map((part) => `${part[0]?.toUpperCase()}${part.slice(1)}`)
     .join("");
 
-  const shell =
-    base === "takumi"
-      ? {
-          import: 'import { Page } from "takumi-pdf";',
-        }
-      : {
-          close: "Document",
-          import: 'import { Document, Page } from "@formepdf/react";',
-          open: "Document",
-        };
-
   if (base === "takumi") {
     const components = recipe.componentIds
       .map((id) => `      <${homePdfComponentCatalog[id].codeName} />`)
       .join("\n");
 
-    return `${shell.import}
-${imports}
+    return `${imports}
 
 export function ${functionName}Document() {
   return (
-    <Page>
+    <>
 ${components}
-    </Page>
+    </>
   );
 }`;
   }
@@ -240,16 +229,19 @@ ${components}
     .map((id) => `        <${homePdfComponentCatalog[id].codeName} />`)
     .join("\n");
 
-  return `${shell.import}
+  const primitives =
+    base === "forme" ? "@formepdf/react" : "@/lib/pdf-primitives";
+
+  return `import { Document, Page } from "${primitives}";
 ${imports}
 
 export function ${functionName}Document() {
   return (
-    <${shell.open}>
+    <Document>
       <Page>
 ${components}
       </Page>
-    </${shell.close}>
+    </Document>
   );
 }`;
 };

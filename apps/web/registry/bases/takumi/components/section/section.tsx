@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import {
   usePdfcnTheme,
   useSafeMemo,
@@ -40,44 +42,60 @@ export interface SectionProps extends PDFComponentProps {
 const createSectionStyles = (t: PdfcnTheme) => {
   const { spacing, borderRadius } = t.primitives;
   return {
-    base: { display: "flex", flexDirection: "column" },
+    base: { flexDirection: "column" },
     border: {
       borderColor: t.colors.border,
-      borderRadius: borderRadius.md,
-      borderStyle: "solid" as const,
-      borderWidth: spacing[0.5],
+      borderRadius: `${borderRadius.md}pt`,
+      borderStyle: "solid",
+      borderWidth: `${spacing[0.5]}pt`,
     },
     callout: {
       borderLeftColor: t.colors.primary,
-      borderLeftStyle: "solid" as const,
-      borderLeftWidth: spacing[1],
-      paddingLeft: spacing[4],
-      paddingVertical: spacing[2],
+      borderLeftStyle: "solid",
+      borderLeftWidth: `${spacing[1]}pt`,
+      paddingBottom: `${spacing[2]}pt`,
+      paddingLeft: `${spacing[4]}pt`,
+      paddingTop: `${spacing[2]}pt`,
     },
     card: {
       borderColor: t.colors.border,
-      borderRadius: borderRadius.md,
-      borderStyle: "solid" as const,
-      borderWidth: spacing[0.5],
-      padding: spacing[4],
+      borderRadius: `${borderRadius.md}pt`,
+      borderStyle: "solid",
+      borderWidth: `${spacing[0.5]}pt`,
+      padding: `${spacing[4]}pt`,
     },
     highlight: {
       backgroundColor: t.colors.muted,
       borderLeftColor: t.colors.primary,
-      borderLeftStyle: "solid" as const,
-      borderLeftWidth: spacing[1],
-      padding: spacing[4],
+      borderLeftStyle: "solid",
+      borderLeftWidth: `${spacing[1]}pt`,
+      padding: `${spacing[4]}pt`,
     },
-    paddingLg: { padding: spacing[6] },
-    paddingMd: { padding: spacing[4] },
-    paddingNone: { padding: spacing[0] },
-    paddingSm: { padding: spacing[3] },
-    spacingLg: { marginVertical: spacing[8] },
-    spacingMd: { marginVertical: t.spacing.sectionGap },
-    spacingNone: { marginVertical: spacing[0] },
-    spacingSm: { marginVertical: spacing[4] },
-    spacingXl: { marginVertical: spacing[12] },
-  } as Record<string, React.CSSProperties>;
+    paddingLg: { padding: `${spacing[6]}pt` },
+    paddingMd: { padding: `${spacing[4]}pt` },
+    paddingNone: { padding: `${spacing[0]}pt` },
+    paddingSm: { padding: `${spacing[3]}pt` },
+    spacingLg: {
+      marginBottom: `${spacing[8]}pt`,
+      marginTop: `${spacing[8]}pt`,
+    },
+    spacingMd: {
+      marginBottom: `${t.spacing.sectionGap}pt`,
+      marginTop: `${t.spacing.sectionGap}pt`,
+    },
+    spacingNone: {
+      marginBottom: `${spacing[0]}pt`,
+      marginTop: `${spacing[0]}pt`,
+    },
+    spacingSm: {
+      marginBottom: `${spacing[4]}pt`,
+      marginTop: `${spacing[4]}pt`,
+    },
+    spacingXl: {
+      marginBottom: `${spacing[12]}pt`,
+      marginTop: `${spacing[12]}pt`,
+    },
+  } satisfies Record<string, CSSProperties>;
 };
 
 export const Section = ({
@@ -105,13 +123,13 @@ export const Section = ({
     none: styles.paddingNone,
     sm: styles.paddingSm,
   };
-  const variantMap: Record<SectionVariant, React.CSSProperties | null> = {
+  const variantMap: Record<SectionVariant, CSSProperties | null> = {
     callout: styles.callout,
     card: styles.card,
     default: null,
     highlight: styles.highlight,
   };
-  const styleArray: React.CSSProperties[] = [styles.base, spacingMap[spacing]];
+  const styleArray: CSSProperties[] = [styles.base, spacingMap[spacing]];
   const variantStyle = variantMap[variant];
   if (variantStyle) {
     styleArray.push(variantStyle);
@@ -135,5 +153,15 @@ export const Section = ({
   if (style) {
     styleArray.push(...[style].flat());
   }
-  return <div style={Object.assign({}, ...styleArray)}>{children}</div>;
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+      }}
+    >
+      {children}
+    </div>
+  );
 };

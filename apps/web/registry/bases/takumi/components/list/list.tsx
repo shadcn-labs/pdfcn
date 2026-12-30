@@ -1,4 +1,5 @@
 import type React from "react";
+import type { CSSProperties } from "react";
 
 import {
   usePdfcnTheme,
@@ -11,7 +12,7 @@ import type { ListItem, ListVariant, PdfListProps } from "./list.types";
 type Styles = ReturnType<typeof createListStyles>;
 type GapProp = "xs" | "sm" | "md";
 
-const getGapStyle = (gap: GapProp, styles: Styles): React.CSSProperties => {
+const getGapStyle = (gap: GapProp, styles: Styles): CSSProperties => {
   if (gap === "xs") {
     return styles.itemRowGapXs;
   }
@@ -27,8 +28,8 @@ const buildRowStyles = (
   gap: GapProp,
   styles: Styles,
   align: "start" | "center" = "start"
-): React.CSSProperties[] => {
-  const row: React.CSSProperties[] = [
+): CSSProperties[] => {
+  const row: CSSProperties[] = [
     align === "center" ? styles.itemRowCenter : styles.itemRow,
   ];
   if (index !== total - 1) {
@@ -40,12 +41,36 @@ const buildRowStyles = (
 /** Bullet dot marker — solid filled for level 0, outline ring for nested levels. */
 const dotMarker = (level: number, styles: Styles): React.ReactElement =>
   level === 0 ? (
-    <div style={styles.markerBulletWrap}>
-      <div style={styles.markerBulletDot} />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerBulletWrap,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.markerBulletDot,
+        }}
+      />
     </div>
   ) : (
-    <div style={styles.markerBulletSubWrap}>
-      <div style={styles.markerBulletSubDot} />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerBulletSubWrap,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.markerBulletSubDot,
+        }}
+      />
     </div>
   );
 
@@ -77,15 +102,31 @@ const renderNumberedItem = (
 ): React.ReactElement => (
   <div
     key={index}
-    style={Object.assign(
-      {},
-      ...buildRowStyles(index, total, gap, styles, "center")
-    )}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign(
+        {},
+        ...buildRowStyles(index, total, gap, styles, "center")
+      ),
+    }}
   >
-    <div style={styles.markerNumberBadge}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.markerNumberBadge,
+      }}
+    >
       <span style={styles.markerNumberText}>{`${index + 1}`}</span>
     </div>
-    <div style={styles.itemTextWrap}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.itemTextWrap,
+      }}
+    >
       <span style={styles.itemText}>{item.text}</span>
     </div>
   </div>
@@ -102,18 +143,30 @@ const renderChecklistItem = (
   return (
     <div
       key={index}
-      style={Object.assign(
-        {},
-        ...buildRowStyles(index, total, gap, styles, "center")
-      )}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign(
+          {},
+          ...buildRowStyles(index, total, gap, styles, "center")
+        ),
+      }}
     >
       <div
         style={{
+          display: "flex",
+          flexDirection: "column",
           ...styles.checkBox,
           ...(isChecked ? styles.checkBoxChecked : {}),
         }}
       ></div>
-      <div style={styles.itemTextWrap}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
         <span style={styles.itemText}>{item.text}</span>
       </div>
     </div>
@@ -129,15 +182,27 @@ const renderIconItem = (
 ): React.ReactElement => (
   <div
     key={index}
-    style={Object.assign(
-      {},
-      ...buildRowStyles(index, total, gap, styles, "center")
-    )}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign(
+        {},
+        ...buildRowStyles(index, total, gap, styles, "center")
+      ),
+    }}
   >
-    <div style={styles.iconBox}>
+    <div
+      style={{ display: "flex", flexDirection: "column", ...styles.iconBox }}
+    >
       <span style={styles.iconMark}>★</span>
     </div>
-    <div style={styles.itemTextWrap}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.itemTextWrap,
+      }}
+    >
       <span style={styles.itemText}>{item.text}</span>
     </div>
   </div>
@@ -152,10 +217,26 @@ const renderDescriptiveItem = (
 ): React.ReactElement => (
   <div
     key={index}
-    style={Object.assign({}, ...buildRowStyles(index, total, gap, styles))}
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+    }}
   >
-    <div style={styles.descriptiveAccent} />
-    <div style={styles.descriptiveContent}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.descriptiveAccent,
+      }}
+    />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...styles.descriptiveContent,
+      }}
+    >
       <span style={styles.descriptiveTitle}>{item.text}</span>
       {item.description ? (
         <span style={styles.descriptiveDesc}>{item.description}</span>
@@ -206,7 +287,13 @@ const renderItemList = (
   styles: Styles,
   level: number
 ): React.ReactElement => (
-  <div style={level > 0 ? styles.childrenContainer : undefined}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      ...(level > 0 ? styles.childrenContainer : undefined),
+    }}
+  >
     {items.map((item, index) =>
       renderItem(item, index, items.length, variant, gap, styles, level)
     )}
@@ -214,12 +301,22 @@ const renderItemList = (
 );
 
 renderBulletItem = (item, index, total, gap, styles, level) => (
-  <div key={index}>
+  <div style={{ display: "flex", flexDirection: "column" }} key={index}>
     <div
-      style={Object.assign({}, ...buildRowStyles(index, total, gap, styles))}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+      }}
     >
       {dotMarker(level, styles)}
-      <div style={styles.itemTextWrap}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
         <span style={styles.itemText}>{item.text}</span>
       </div>
     </div>
@@ -230,12 +327,22 @@ renderBulletItem = (item, index, total, gap, styles, level) => (
 );
 
 renderMultiLevelItem = (item, index, total, gap, styles, level) => (
-  <div key={index}>
+  <div style={{ display: "flex", flexDirection: "column" }} key={index}>
     <div
-      style={Object.assign({}, ...buildRowStyles(index, total, gap, styles))}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...buildRowStyles(index, total, gap, styles)),
+      }}
     >
       {dotMarker(level, styles)}
-      <div style={styles.itemTextWrap}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          ...styles.itemTextWrap,
+        }}
+      >
         <span
           style={{
             ...(level === 0 ? styles.itemText : styles.itemTextSub),
@@ -257,20 +364,27 @@ export const PdfList = ({
   variant = "bullet",
   gap = "sm",
   style,
-  _noWrap = false,
+  noWrap = false,
   _level = 0,
 }: PdfListProps) => {
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createListStyles(theme), [theme]);
 
-  const containerStyles: React.CSSProperties[] = [styles.container];
+  const containerStyles: CSSProperties[] = [styles.container];
   if (_level > 0) {
     containerStyles.push(styles.childrenContainer);
   }
   const styleArray = style ? [...containerStyles, style] : containerStyles;
 
   return (
-    <div style={Object.assign({}, ...styleArray)}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        ...Object.assign({}, ...styleArray),
+        ...(noWrap && { breakInside: "avoid" }),
+      }}
+    >
       {items.map((item, index) =>
         renderItem(item, index, items.length, variant, gap, styles, _level)
       )}

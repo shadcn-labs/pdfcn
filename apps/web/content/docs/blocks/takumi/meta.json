@@ -1,16 +1,34 @@
 {
   "pages": [
-    "!index",
+    "index",
+    "business-letter",
+    "gift-certificate",
+    "certificate",
+    "event-agenda",
+    "cover-letter",
+    "event-ticket",
     "invoice-classic",
     "invoice-consultant",
     "invoice-corporate",
     "invoice-creative",
     "invoice-minimal",
     "invoice-modern",
+    "lesson-plan",
+    "medical-intake-form",
+    "meeting-minutes",
+    "packing-slip",
+    "project-proposal",
+    "press-release",
+    "quote-estimate",
     "report-financial",
     "report-marketing",
     "report-operations",
-    "report-security"
+    "quarterly-report",
+    "report-security",
+    "receipt",
+    "shipping-label",
+    "work-order",
+    "resume"
   ],
   "title": "Takumi"
 }

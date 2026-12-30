@@ -6,10 +6,11 @@ export interface PageBreakProps extends Omit<PDFComponentProps, "children"> {
 
 export const PageBreak = ({ style }: PageBreakProps) => (
   <div
-    style={Object.assign(
-      {},
-      { breakBefore: "page" as const },
-      ...(style ? [style] : [])
-    )}
+    style={{
+      breakBefore: "page",
+      display: "flex",
+      flexDirection: "column",
+      ...style,
+    }}
   />
 );

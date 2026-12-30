@@ -4,7 +4,7 @@ import { Text } from "@/registry/bases/takumi/components/text/text";
 import { PdfcnThemeProvider } from "@/registry/bases/takumi/components/theme-provider";
 
 const DemoBody = () => (
-  <div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
     <Heading level={1}>Section 1</Heading>
     <Text>Content on the first page.</Text>
     <PageBreak />
@@ -14,12 +14,10 @@ const DemoBody = () => (
 );
 
 const Demo = () => (
-  <div data-pdf-document>
-    <div data-pdf-page style={{ display: "flex", flexDirection: "column" }}>
-      <PdfcnThemeProvider>
-        <DemoBody />
-      </PdfcnThemeProvider>
-    </div>
+  <div style={{ display: "flex", flexDirection: "column" }}>
+    <PdfcnThemeProvider>
+      <DemoBody />
+    </PdfcnThemeProvider>
   </div>
 );
 
