@@ -6,7 +6,7 @@
 
 <p align="center">
   Free & open-source, ready-to-use, customizable PDF components for React.<br/>
-  Copy, paste, and ship. Built on <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> and <a href="https://docs.formepdf.com">Forme</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Copy, paste, and ship. Built on <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a>, and <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Features
 
-- ⚡ **Two rendering bases** — Generate PDFs with Takumi or Forme
+- ⚡ **Three rendering bases** — Generate PDFs with Takumi, Forme, or bloodpdf
 - 🎯 **Zero config** — Works out of the box with sensible defaults
 - 👀 **Live previews** — Render every component and block directly in the documentation
 - 🎨 **Fully customizable** — Sensible props and shared themes; you own the code

@@ -59,7 +59,13 @@ const nextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["@formepdf/core"],
+  serverExternalPackages: ["@formepdf/core", "bloodpdf"],
+  turbopack: {
+    resolveAlias: {
+      // bloodpdf's SDK references a repo-only fallback path that isn't on npm.
+      "../../dist/bloodpdf.wasm": "bloodpdf/bloodpdf.wasm",
+    },
+  },
 };
 
 const withMDX = createMDX({});
