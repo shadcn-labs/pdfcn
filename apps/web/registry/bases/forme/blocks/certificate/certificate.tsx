@@ -238,14 +238,17 @@ export const CertificateDocument = ({
 }: {
   theme?: PdfcnTheme;
   data?: CertificateData;
-} & Partial<CertificateData>) => (
-  <PdfcnThemeProvider theme={theme}>
-    <CertificateContent
-      data={{
-        ...sampleData,
-        ...stripUndefined(data),
-        ...stripUndefined(props),
-      }}
-    />
-  </PdfcnThemeProvider>
-);
+} & Partial<CertificateData>) => {
+  const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
+  // Sample signers and messages must never appear on a real certificate.
+  const merged: CertificateData =
+    Object.keys(callerData).length > 0
+      ? { ...sampleData, message: undefined, signers: [], ...callerData }
+      : sampleData;
+
+  return (
+    <PdfcnThemeProvider theme={theme}>
+      <CertificateContent data={merged} />
+    </PdfcnThemeProvider>
+  );
+};
