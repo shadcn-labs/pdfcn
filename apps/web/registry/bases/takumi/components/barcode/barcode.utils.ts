@@ -129,7 +129,7 @@ const CODE128_START_B = 104;
 const CODE39_PATTERNS: Record<string, string> = {
   " ": "nwwnnnwnn",
   $: "nwnwnwnnn",
-  "%": "nnwnwnwnn",
+  "%": "nnnwnwnwn",
   "*": "nwnnwnwnn",
   "+": "nwnnnwnwn",
   "-": "nwnnnnwnw",
