@@ -22,7 +22,9 @@
     "report-security",
     "shipping-label",
     "work-order",
-    "business-letter"
+    "business-letter",
+    "work-order",
+    "resume"
   ],
   "title": "Takumi"
 }
