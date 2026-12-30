@@ -49,6 +49,7 @@ import forme_badge from "@/examples/forme/badge";
 import forme_barcode from "@/examples/forme/barcode";
 import forme_card from "@/examples/forme/card";
 import forme_code from "@/examples/forme/code";
+import forme_columns from "@/examples/forme/columns";
 import forme_data_table from "@/examples/forme/data-table";
 import forme_divider from "@/examples/forme/divider";
 import forme_event_agenda from "@/examples/forme/event-agenda";
@@ -101,6 +102,7 @@ import takumi_badge from "@/examples/takumi/badge";
 import takumi_barcode from "@/examples/takumi/barcode";
 import takumi_card from "@/examples/takumi/card";
 import takumi_code from "@/examples/takumi/code";
+import takumi_columns from "@/examples/takumi/columns";
 import takumi_data_table from "@/examples/takumi/data-table";
 import takumi_divider from "@/examples/takumi/divider";
 import takumi_event_agenda from "@/examples/takumi/event-agenda";
@@ -205,6 +207,7 @@ export const demos: Record<BaseName, DemoMap> = {
     barcode: forme_barcode,
     card: forme_card,
     code: forme_code,
+    columns: forme_columns,
     "data-table": forme_data_table,
     divider: forme_divider,
     "event-agenda": forme_event_agenda,
@@ -259,6 +262,7 @@ export const demos: Record<BaseName, DemoMap> = {
     barcode: takumi_barcode,
     card: takumi_card,
     code: takumi_code,
+    columns: takumi_columns,
     "data-table": takumi_data_table,
     divider: takumi_divider,
     "event-agenda": takumi_event_agenda,
