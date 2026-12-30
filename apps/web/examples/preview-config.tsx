@@ -9,6 +9,7 @@ const BLOCK_NAMES = new Set([
   "business-letter",
   "event-agenda",
   "event-ticket",
+  "cover-letter",
   "gift-certificate",
   "invoice-classic",
   "invoice-consultant",
