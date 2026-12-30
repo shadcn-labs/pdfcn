@@ -64,6 +64,23 @@ const loadTakumiElement = async (name: string, theme?: PdfcnTheme) => {
   return createElement(Demo);
 };
 
+const loadBloodpdfElement = async (name: string, theme?: PdfcnTheme) => {
+  if (theme) {
+    const { InvoiceClassicDocument } =
+      await import("@/registry/bases/bloodpdf/blocks/invoice-classic/invoice-classic");
+
+    return createElement(InvoiceClassicDocument, { theme });
+  }
+
+  const { demos } = await import("@/examples/__index__");
+  const Demo = demos.bloodpdf[name];
+  if (!Demo) {
+    throw new Error(`Unknown bloodpdf demo: ${name}`);
+  }
+
+  return createElement(Demo);
+};
+
 const loadPreviewLogo = async () => {
   const response = await fetch(PREVIEW_LOGO_PATH);
   if (!response.ok) {
@@ -78,6 +95,43 @@ const loadPreviewLogo = async () => {
       },
     ],
   };
+};
+
+const loadPreviewFontFiles = (theme?: PdfcnTheme) =>
+  Promise.all(
+    getPreviewFonts([
+      ...new Set([
+        theme?.typography.body.fontFamily,
+        theme?.typography.heading.fontFamily,
+      ]),
+    ]).map(async ({ family, italic, src, weight }) => {
+      const response = await fetch(src as string);
+      if (!response.ok) {
+        throw new Error(`Unable to load ${family} (${response.status})`);
+      }
+
+      return { data: await response.arrayBuffer(), family, italic, weight };
+    })
+  );
+
+const renderBloodpdfPreview = async (name: string, theme?: PdfcnTheme) => {
+  const [{ renderPdf }, { getBloodpdfPreviewOptions }, element, images, fonts] =
+    await Promise.all([
+      import("@/registry/bases/bloodpdf/lib/render-pdf"),
+      import("@/examples/preview-config"),
+      loadBloodpdfElement(name, theme),
+      loadPreviewLogo(),
+      loadPreviewFontFiles(theme),
+    ]);
+  const { pdf } = await renderPdf(element, {
+    ...getBloodpdfPreviewOptions(name),
+    fonts,
+    images: Object.fromEntries(
+      images.sources.map(({ data, src }) => [src, data])
+    ),
+  });
+
+  return pdf;
 };
 
 const assertPdfHasPages = (pdfBytes: Uint8Array) => {
@@ -139,6 +193,8 @@ export const PdfPreview = ({
             images,
           });
           pdfBytes = new Uint8Array(buffer);
+        } else if (base === "bloodpdf") {
+          pdfBytes = await renderBloodpdfPreview(name, theme);
         } else if (theme) {
           const [
             { InvoiceClassicDocument },

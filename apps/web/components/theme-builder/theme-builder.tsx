@@ -21,7 +21,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 
-import { FormeIcon, TakumiIcon } from "@/components/icons";
+import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
 import { PdfPreview } from "@/components/pdf-preview-wrapper";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -39,8 +39,13 @@ import { ThemeCodeDialog } from "./theme-code-dialog";
 import { ThemeControls } from "./theme-controls";
 
 const BASE_SWITCHER = [
-  { icon: TakumiIcon, name: "takumi" as const },
-  { icon: FormeIcon, name: "forme" as const },
+  { icon: TakumiIcon, label: "Takumi", name: "takumi" as const },
+  { icon: FormeIcon, label: "Forme", name: "forme" as const },
+  {
+    icon: BloodpdfIcon,
+    label: "bloodpdf (experimental)",
+    name: "bloodpdf" as const,
+  },
 ];
 
 export const ThemeBuilder = ({ base }: { base: BaseName }) => {
@@ -132,12 +137,12 @@ export const ThemeBuilder = ({ base }: { base: BaseName }) => {
           role="radiogroup"
           aria-label="PDF renderer base"
         >
-          {BASE_SWITCHER.map(({ icon: Icon, name }) => (
+          {BASE_SWITCHER.map(({ icon: Icon, label, name }) => (
             <Button
               key={name}
               asChild
               className={cn(
-                "h-7 gap-1.5 border border-transparent px-2 text-sm capitalize",
+                "h-7 gap-1.5 border border-transparent px-2 text-sm",
                 base === name
                   ? "bg-background text-foreground shadow-sm hover:bg-background hover:text-foreground"
                   : "text-muted-foreground"
@@ -150,7 +155,7 @@ export const ThemeBuilder = ({ base }: { base: BaseName }) => {
                 href={`/theme-builder/${name}`}
               >
                 <Icon aria-hidden="true" />
-                {name}
+                {label}
               </Link>
             </Button>
           ))}

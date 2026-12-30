@@ -109,7 +109,7 @@ export const homePdfComponentCatalog = {
 } as const;
 
 export type ComponentPartId = keyof typeof homePdfComponentCatalog;
-export type HomePdfBase = "takumi" | "forme";
+export type HomePdfBase = "takumi" | "forme" | "bloodpdf";
 
 export const homePdfBases: {
   id: HomePdfBase;
@@ -117,6 +117,7 @@ export const homePdfBases: {
 }[] = [
   { id: "takumi", label: "Takumi" },
   { id: "forme", label: "Forme" },
+  { id: "bloodpdf", label: "bloodpdf (experimental)" },
 ];
 
 export interface PdfRecipe {
@@ -215,7 +216,10 @@ export const getHomePdfSource = (recipe: PdfRecipe, base: HomePdfBase) => {
         }
       : {
           close: "Document",
-          import: 'import { Document, Page } from "@formepdf/react";',
+          import:
+            base === "forme"
+              ? 'import { Document, Page } from "@formepdf/react";'
+              : 'import { Document, Page } from "@/lib/pdf-primitives";',
           open: "Document",
         };
 

@@ -1,3 +1,4 @@
+import type { RenderOptions as BloodpdfRenderOptions } from "bloodpdf";
 import type { RenderOptions } from "takumi-pdf";
 
 import { pointToCssPixel } from "@/registry/bases/takumi/lib/pdf-primitives";
@@ -69,5 +70,22 @@ export const getTakumiPreviewOptions = (name: string): RenderOptions => {
   return {
     margin,
     size: COMPONENT_SIZES[name] ?? "a4",
+  };
+};
+
+export const getBloodpdfPreviewOptions = (
+  name: string
+): Pick<BloodpdfRenderOptions, "margin" | "pageSize"> => {
+  const { margin, size } = getTakumiPreviewOptions(name) as {
+    margin: number;
+    size: string | { height: number; width: number };
+  };
+
+  return {
+    margin: `${margin}px`,
+    pageSize:
+      typeof size === "string"
+        ? "A4"
+        : { height: `${size.height}px`, width: `${size.width}px` },
   };
 };

@@ -1,0 +1,131 @@
+---
+title: "PDF Image"
+description: "Embedded image with fit options."
+---
+
+<ComponentPreview base="bloodpdf" name="pdf-image" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/pdf-image
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install bloodpdf@1.5.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/pdf-image/pdf-image.tsx"
+  base="bloodpdf"
+  title="components/pdf/pdf-image/pdf-image.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/theme-provider.tsx"
+  base="bloodpdf"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/resolve-color.ts"
+  base="bloodpdf"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-primitives.tsx"
+  base="bloodpdf"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-svg.tsx"
+  base="bloodpdf"
+  title="lib/pdf-svg.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/render-pdf.tsx"
+  base="bloodpdf"
+  title="lib/render-pdf.tsx"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="bloodpdf"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="bloodpdf"
+  title="types/pdf-components.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PdfImage } from "@/components/pdf/pdf-image";
+```
+
+```tsx
+<PdfImage src="/logo.png" width={120} />
+```
+
+## API Reference
+
+### PdfImage
+
+| Prop           | Type                                                                                                    | Default     |
+| -------------- | ------------------------------------------------------------------------------------------------------- | ----------- |
+| `src`          | `string \| &#123; uri: string; method?: string; headers?: Record<string, string>; body?: string &#125;` | -           |
+| `variant`      | `'default' \| 'full-width' \| 'thumbnail' \| 'avatar' \| 'cover' \| 'bordered' \| 'rounded'`            | `'default'` |
+| `width`        | `number \| string`                                                                                      | -           |
+| `height`       | `number \| string`                                                                                      | -           |
+| `fit`          | `'cover' \| 'contain' \| 'fill' \| 'none'`                                                              | -           |
+| `position`     | `string`                                                                                                | `'50% 50%'` |
+| `caption`      | `string`                                                                                                | -           |
+| `aspectRatio`  | `number`                                                                                                | -           |
+| `borderRadius` | `number`                                                                                                | -           |
+| `noWrap`       | `boolean`                                                                                               | `true`      |
+| `style`        | `Style`                                                                                                 | -           |

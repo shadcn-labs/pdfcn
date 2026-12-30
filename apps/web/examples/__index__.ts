@@ -1,5 +1,49 @@
 import type { ComponentType } from "react";
 
+import bloodpdf_alert from "@/examples/bloodpdf/alert";
+import bloodpdf_badge from "@/examples/bloodpdf/badge";
+import bloodpdf_card from "@/examples/bloodpdf/card";
+import bloodpdf_data_table from "@/examples/bloodpdf/data-table";
+import bloodpdf_divider from "@/examples/bloodpdf/divider";
+import bloodpdf_event_agenda from "@/examples/bloodpdf/event-agenda";
+import bloodpdf_event_ticket from "@/examples/bloodpdf/event-ticket";
+import bloodpdf_form from "@/examples/bloodpdf/form";
+import bloodpdf_gift_certificate from "@/examples/bloodpdf/gift-certificate";
+import bloodpdf_graph from "@/examples/bloodpdf/graph";
+import bloodpdf_heading from "@/examples/bloodpdf/heading";
+import bloodpdf_invoice_classic from "@/examples/bloodpdf/invoice-classic";
+import bloodpdf_invoice_consultant from "@/examples/bloodpdf/invoice-consultant";
+import bloodpdf_invoice_corporate from "@/examples/bloodpdf/invoice-corporate";
+import bloodpdf_invoice_creative from "@/examples/bloodpdf/invoice-creative";
+import bloodpdf_invoice_minimal from "@/examples/bloodpdf/invoice-minimal";
+import bloodpdf_invoice_modern from "@/examples/bloodpdf/invoice-modern";
+import bloodpdf_keep_together from "@/examples/bloodpdf/keep-together";
+import bloodpdf_key_value from "@/examples/bloodpdf/key-value";
+import bloodpdf_lesson_plan from "@/examples/bloodpdf/lesson-plan";
+import bloodpdf_link from "@/examples/bloodpdf/link";
+import bloodpdf_list from "@/examples/bloodpdf/list";
+import bloodpdf_medical_intake_form from "@/examples/bloodpdf/medical-intake-form";
+import bloodpdf_meeting_minutes from "@/examples/bloodpdf/meeting-minutes";
+import bloodpdf_packing_slip from "@/examples/bloodpdf/packing-slip";
+import bloodpdf_page_break from "@/examples/bloodpdf/page-break";
+import bloodpdf_page_footer from "@/examples/bloodpdf/page-footer";
+import bloodpdf_page_header from "@/examples/bloodpdf/page-header";
+import bloodpdf_page_number from "@/examples/bloodpdf/page-number";
+import bloodpdf_pdf_image from "@/examples/bloodpdf/pdf-image";
+import bloodpdf_press_release from "@/examples/bloodpdf/press-release";
+import bloodpdf_qrcode from "@/examples/bloodpdf/qrcode";
+import bloodpdf_report_financial from "@/examples/bloodpdf/report-financial";
+import bloodpdf_report_marketing from "@/examples/bloodpdf/report-marketing";
+import bloodpdf_report_operations from "@/examples/bloodpdf/report-operations";
+import bloodpdf_report_security from "@/examples/bloodpdf/report-security";
+import bloodpdf_section from "@/examples/bloodpdf/section";
+import bloodpdf_shipping_label from "@/examples/bloodpdf/shipping-label";
+import bloodpdf_signature from "@/examples/bloodpdf/signature";
+import bloodpdf_stack from "@/examples/bloodpdf/stack";
+import bloodpdf_table from "@/examples/bloodpdf/table";
+import bloodpdf_text from "@/examples/bloodpdf/text";
+import bloodpdf_watermark from "@/examples/bloodpdf/watermark";
+import bloodpdf_work_order from "@/examples/bloodpdf/work-order";
 import forme_alert from "@/examples/forme/alert";
 import forme_badge from "@/examples/forme/badge";
 import forme_card from "@/examples/forme/card";
@@ -93,6 +137,52 @@ import type { BaseName } from "@/registry/bases";
 type DemoMap = Record<string, ComponentType>;
 
 export const demos: Record<BaseName, DemoMap> = {
+  bloodpdf: {
+    alert: bloodpdf_alert,
+    badge: bloodpdf_badge,
+    card: bloodpdf_card,
+    "data-table": bloodpdf_data_table,
+    divider: bloodpdf_divider,
+    "event-agenda": bloodpdf_event_agenda,
+    "event-ticket": bloodpdf_event_ticket,
+    form: bloodpdf_form,
+    "gift-certificate": bloodpdf_gift_certificate,
+    graph: bloodpdf_graph,
+    heading: bloodpdf_heading,
+    "invoice-classic": bloodpdf_invoice_classic,
+    "invoice-consultant": bloodpdf_invoice_consultant,
+    "invoice-corporate": bloodpdf_invoice_corporate,
+    "invoice-creative": bloodpdf_invoice_creative,
+    "invoice-minimal": bloodpdf_invoice_minimal,
+    "invoice-modern": bloodpdf_invoice_modern,
+    "keep-together": bloodpdf_keep_together,
+    "key-value": bloodpdf_key_value,
+    "lesson-plan": bloodpdf_lesson_plan,
+    link: bloodpdf_link,
+    list: bloodpdf_list,
+    "medical-intake-form": bloodpdf_medical_intake_form,
+    "meeting-minutes": bloodpdf_meeting_minutes,
+    "packing-slip": bloodpdf_packing_slip,
+    "page-break": bloodpdf_page_break,
+    "page-footer": bloodpdf_page_footer,
+    "page-header": bloodpdf_page_header,
+    "page-number": bloodpdf_page_number,
+    "pdf-image": bloodpdf_pdf_image,
+    "press-release": bloodpdf_press_release,
+    qrcode: bloodpdf_qrcode,
+    "report-financial": bloodpdf_report_financial,
+    "report-marketing": bloodpdf_report_marketing,
+    "report-operations": bloodpdf_report_operations,
+    "report-security": bloodpdf_report_security,
+    section: bloodpdf_section,
+    "shipping-label": bloodpdf_shipping_label,
+    signature: bloodpdf_signature,
+    stack: bloodpdf_stack,
+    table: bloodpdf_table,
+    text: bloodpdf_text,
+    watermark: bloodpdf_watermark,
+    "work-order": bloodpdf_work_order,
+  },
   forme: {
     alert: forme_alert,
     badge: forme_badge,

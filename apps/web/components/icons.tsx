@@ -592,3 +592,51 @@ export const getIconForCommandTab = (tab: string) => {
     }
   }
 };
+
+// Official bloodpdf mark, matching the project favicon artwork.
+export const BloodpdfIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    className={className}
+    {...props}
+  >
+    <defs>
+      <linearGradient id="bloodpdf-mark-a" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#171018" />
+        <stop offset="1" stopColor="#070608" />
+      </linearGradient>
+      <linearGradient id="bloodpdf-mark-b" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#ff4d5e" />
+        <stop offset="1" stopColor="#b80f24" />
+      </linearGradient>
+    </defs>
+    <rect
+      x="2"
+      y="2"
+      width="60"
+      height="60"
+      rx="14"
+      fill="url(#bloodpdf-mark-a)"
+      stroke="#e5192e"
+      strokeOpacity="0.55"
+      strokeWidth="2"
+    />
+    <path
+      d="M18 14H37L46 23V50H18Z"
+      fill="#1e1620"
+      stroke="#ff4d5e"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path d="M37 14V23H46Z" fill="url(#bloodpdf-mark-b)" />
+    <path
+      d="M32 27C32 27 25 35.5 25 40A7 7 0 0 0 39 40C39 35.5 32 27 32 27Z"
+      fill="url(#bloodpdf-mark-b)"
+    />
+    <circle cx="29.8" cy="39.2" r="1.7" fill="#ffd2d7" fillOpacity="0.75" />
+  </svg>
+);
