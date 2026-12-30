@@ -153,6 +153,7 @@ import takumi_stack from "@/examples/takumi/stack";
 import takumi_stats from "@/examples/takumi/stats";
 import takumi_table from "@/examples/takumi/table";
 import takumi_text from "@/examples/takumi/text";
+import takumi_timeline from "@/examples/takumi/timeline";
 import takumi_title from "@/examples/takumi/title";
 import takumi_totals from "@/examples/takumi/totals";
 import takumi_watermark from "@/examples/takumi/watermark";
@@ -320,6 +321,7 @@ export const demos: Record<BaseName, DemoMap> = {
     stats: takumi_stats,
     table: takumi_table,
     text: takumi_text,
+    timeline: takumi_timeline,
     title: takumi_title,
     totals: takumi_totals,
     watermark: takumi_watermark,
