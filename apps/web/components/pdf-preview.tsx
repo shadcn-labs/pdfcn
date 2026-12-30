@@ -184,12 +184,12 @@ export const PdfPreview = ({
           await initializeTakumi(initialize);
           const buffer = await render(element, {
             ...getTakumiPreviewOptions(name),
-            fonts: theme
-              ? getPreviewFontUrls([
-                  theme.typography.body.fontFamily,
-                  theme.typography.heading.fontFamily,
-                ])
-              : undefined,
+            ...(theme && {
+              fonts: getPreviewFontUrls([
+                theme.typography.body.fontFamily,
+                theme.typography.heading.fontFamily,
+              ]),
+            }),
             images,
           });
           pdfBytes = new Uint8Array(buffer);

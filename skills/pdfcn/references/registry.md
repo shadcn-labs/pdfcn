@@ -51,7 +51,7 @@ A block entry, in full:
 ```
 
 - `dependencies` are the base's npm packages: `["takumi-pdf", "@takumi-rs/helpers"]` or
-  `["@formepdf/react", "@formepdf/core"]`.
+  `["@formepdf/react", "@formepdf/core"]`, or `["bloodpdf@1.5.0"]`.
 - `registryDependencies` always start with `@pdfcn/<base>/utils` (theme provider, primitives,
   `resolveColor`, and through it the default theme and shared types) and then name every pdfcn
   component the files import, by folder name (`list`, `key-value`, `keep-together`, …). Keep
@@ -109,7 +109,7 @@ In the app that will use pdfcn, register the namespace once in `components.json`
 }
 ```
 
-Then add items by namespace (`takumi/` or `forme/`):
+Then add items by namespace (`takumi/`, `forme/`, or `bloodpdf/`):
 
 ```bash
 npx shadcn@latest add @pdfcn/takumi/text              # a component

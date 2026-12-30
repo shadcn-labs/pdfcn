@@ -14,7 +14,7 @@ apps/web/registry/bases/<base>/components/<name>/
 └── <name>.styles.ts    # optional, when styles are large (see list/)
 ```
 
-Create the same folder, file names, exports, and props under both `takumi` and `forme`.
+Create the same folder, file names, exports, and props under `takumi`, `forme`, and `bloodpdf`.
 `divider/` is a compact reference for the whole pattern.
 
 ## Template (Takumi)
@@ -141,7 +141,7 @@ Copy the Takumi file and change only what the engine needs:
 
 ## Registration checklist
 
-A component is done when every item below holds for **both** bases:
+A component is done when every item below holds for **every** base:
 
 - [ ] Source files under `apps/web/registry/bases/<base>/components/<name>/`.
 - [ ] `apps/web/registry.json` entry (see [registry.md](registry.md)): `name: "<base>/<name>"`,

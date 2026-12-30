@@ -91,6 +91,9 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
       paddingBottom: theme.spacing.page.marginBottom,
       position: "relative",
     },
+    pageBreak: {
+      breakBefore: "page",
+    },
     priorityFill: {
       borderRadius: 4,
     },
@@ -124,7 +127,19 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
   const hasHighlights = (data.highlights ?? []).length > 0;
   const hasWatchList = (data.watchList ?? []).length > 0;
   const hasPriorities = (data.priorities ?? []).length > 0;
+  const hasSecondPage = Boolean(data.breakdown) || hasPriorities;
   const footerCenter = [data.company, data.quarter].filter(Boolean).join(" · ");
+
+  const footer = (
+    <PageFooter
+      variant="simple"
+      leftText="Confidential — Internal Use"
+      centerText={footerCenter}
+      rightText={<PageNumber size="xs" />}
+      sticky
+      pagePadding={theme.spacing.page.marginLeft}
+    />
+  );
 
   return (
     <Document title={`${data.quarter} / Quarterly business review`}>
@@ -239,80 +254,78 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
             </Stack>
           </Section>
         )}
-        {data.breakdown && (
-          <Section spacing="sm">
-            <KeepTogether>
-              <Text
-                style={styles.heading}
-                color={accent}
-                transform="uppercase"
-                noMargin
-              >
-                {data.breakdown.title}
-              </Text>
-              <PdfGraph
-                variant="bar"
-                data={data.breakdown.data.map((point) => ({
-                  label: point.label,
-                  value: point.value,
-                }))}
-                colors={[accent]}
-                showValues
-                height={220}
-              />
-            </KeepTogether>
-          </Section>
-        )}
-        {hasPriorities && (
-          <Section spacing="sm">
-            <KeepTogether>
-              <Text
-                style={styles.heading}
-                color={accent}
-                transform="uppercase"
-                noMargin
-              >
-                Priorities for next quarter
-              </Text>
-              {(data.priorities ?? []).map((priority) => (
-                <View
-                  key={`${priority.label}-${priority.value}`}
-                  style={styles.priorityRow}
-                >
-                  <Stack direction="horizontal" justify="between">
-                    <Text variant="sm" weight="semibold" noMargin>
-                      {priority.label}
-                    </Text>
-                    <Text variant="sm" color="mutedForeground" noMargin>
-                      {`${clampPriority(priority.value)}%`}
-                    </Text>
-                  </Stack>
-                  <View style={styles.priorityTrack}>
-                    <View
-                      style={[
-                        styles.priorityFill,
-                        {
-                          backgroundColor: accent,
-                          height: 8,
-                          width: `${clampPriority(priority.value)}%`,
-                        },
-                      ]}
-                    />
-                  </View>
-                </View>
-              ))}
-            </KeepTogether>
-          </Section>
-        )}
-        <PageFooter
-          variant="simple"
-          leftText="Confidential — Internal Use"
-          centerText={footerCenter}
-          rightText={<PageNumber size="xs" />}
-          sticky
-          pagePadding={theme.spacing.page.marginLeft}
-        />
+        {footer}
       </Page>
+      {hasSecondPage && (
+        <Page size="A4" style={[styles.page, styles.pageBreak]}>
+          {data.breakdown && (
+            <Section spacing="sm">
+              <KeepTogether>
+                <Text
+                  style={styles.heading}
+                  color={accent}
+                  transform="uppercase"
+                  noMargin
+                >
+                  {data.breakdown.title}
+                </Text>
+                <PdfGraph
+                  variant="bar"
+                  data={data.breakdown.data.map((point) => ({
+                    label: point.label,
+                    value: point.value,
+                  }))}
+                  colors={[accent]}
+                  showValues
+                  height={220}
+                />
+              </KeepTogether>
+            </Section>
+          )}
+          {hasPriorities && (
+            <Section spacing="sm">
+              <KeepTogether>
+                <Text
+                  style={styles.heading}
+                  color={accent}
+                  transform="uppercase"
+                  noMargin
+                >
+                  Priorities for next quarter
+                </Text>
+                {(data.priorities ?? []).map((priority) => (
+                  <View
+                    key={`${priority.label}-${priority.value}`}
+                    style={styles.priorityRow}
+                  >
+                    <Stack direction="horizontal" justify="between">
+                      <Text variant="sm" weight="semibold" noMargin>
+                        {priority.label}
+                      </Text>
+                      <Text variant="sm" color="mutedForeground" noMargin>
+                        {`${clampPriority(priority.value)}%`}
+                      </Text>
+                    </Stack>
+                    <View style={styles.priorityTrack}>
+                      <View
+                        style={[
+                          styles.priorityFill,
+                          {
+                            backgroundColor: accent,
+                            height: 8,
+                            width: `${clampPriority(priority.value)}%`,
+                          },
+                        ]}
+                      />
+                    </View>
+                  </View>
+                ))}
+              </KeepTogether>
+            </Section>
+          )}
+          {footer}
+        </Page>
+      )}
     </Document>
   );
 };

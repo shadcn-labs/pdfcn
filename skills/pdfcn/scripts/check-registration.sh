@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Check that a pdfcn component or block is registered at every site, for both bases.
-# Usage: check-registration.sh <name>   (run from anywhere inside the pdfcn repo)
+# Check that a pdfcn component or block is registered at every site, for each base.
+# Usage: [BASES="takumi forme"] check-registration.sh <name>   (run from anywhere inside the pdfcn repo)
 # Exits 0 when every line reads "ok", 1 otherwise.
 set -euo pipefail
 
@@ -25,7 +25,7 @@ const normalize = (text) =>
   text
     .replace(/\r\n/g, "\n")
     .replace(/((?:from|import)\s*)(["'])@\/[^"']+\2/g, '$1"@/"');
-const bases = ["takumi", "forme"];
+const bases = (process.env.BASES || "takumi forme bloodpdf").trim().split(/\s+/);
 const kind = bases.some((b) => exists(`registry/bases/${b}/blocks/${name}`))
   ? "blocks"
   : "components";

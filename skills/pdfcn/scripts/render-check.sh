@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Render a pdfcn example on both bases and report page count, overflow, and PNG paths.
-# Usage: render-check.sh <name> [server-url]   (default server-url: http://localhost:3000)
+# Render a pdfcn example on each base and report page count, overflow, and PNG paths.
+# Usage: [BASES="takumi forme"] render-check.sh <name> [server-url]   (default server-url: http://localhost:3000)
 # Needs a running dev server; page checks and PNGs need Poppler (pdfinfo, pdftotext, pdftoppm).
-# Exits 0 when both bases render without warnings, 1 otherwise.
+# Exits 0 when every base renders without warnings, 1 otherwise.
 set -euo pipefail
 
 name="${1:?usage: render-check.sh <name> [server-url]}"
@@ -13,7 +13,7 @@ mkdir -p "$out"
 have() { command -v "$1" >/dev/null 2>&1; }
 status=0
 
-for base in takumi forme; do
+for base in ${BASES:-takumi forme bloodpdf}; do
   pdf="$out/$base-$name.pdf"
   prev="$out/$base-$name.previous.pdf"
   if [ -f "$pdf" ]; then mv "$pdf" "$prev"; fi

@@ -224,6 +224,13 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
   );
 };
 
+const stripUndefined = <T extends object>(obj?: T): Partial<T> =>
+  Object.fromEntries(
+    Object.entries((obj ?? {}) as Record<string, unknown>).filter(
+      ([, value]) => value !== undefined
+    )
+  ) as Partial<T>;
+
 export const CertificateDocument = ({
   theme,
   data,
@@ -231,8 +238,17 @@ export const CertificateDocument = ({
 }: {
   theme?: PdfcnTheme;
   data?: CertificateData;
-} & Partial<CertificateData>) => (
-  <PdfcnThemeProvider theme={theme}>
-    <CertificateContent data={{ ...sampleData, ...data, ...props }} />
-  </PdfcnThemeProvider>
-);
+} & Partial<CertificateData>) => {
+  const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
+  // Sample signers and messages must never appear on a real certificate.
+  const merged: CertificateData =
+    Object.keys(callerData).length > 0
+      ? { ...sampleData, message: undefined, signers: [], ...callerData }
+      : sampleData;
+
+  return (
+    <PdfcnThemeProvider theme={theme}>
+      <CertificateContent data={merged} />
+    </PdfcnThemeProvider>
+  );
+};

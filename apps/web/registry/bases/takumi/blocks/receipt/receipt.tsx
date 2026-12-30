@@ -206,6 +206,13 @@ const ReceiptContent = ({ data }: { data: ReceiptData }) => {
   );
 };
 
+const stripUndefined = <T extends object>(obj?: T): Partial<T> =>
+  Object.fromEntries(
+    Object.entries((obj ?? {}) as Record<string, unknown>).filter(
+      ([, value]) => value !== undefined
+    )
+  ) as Partial<T>;
+
 export const ReceiptDocument = ({
   theme,
   data,
@@ -213,8 +220,26 @@ export const ReceiptDocument = ({
 }: {
   theme?: PdfcnTheme;
   data?: ReceiptData;
-} & Partial<ReceiptData>) => (
-  <PdfcnThemeProvider theme={theme}>
-    <ReceiptContent data={{ ...sampleData, ...data, ...props }} />
-  </PdfcnThemeProvider>
-);
+} & Partial<ReceiptData>) => {
+  const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
+  const hasCallerData = Object.keys(callerData).length > 0;
+  const hasCallerAmounts = [
+    callerData.items,
+    callerData.subtotal,
+    callerData.total,
+  ].some((value) => value !== undefined);
+  // Sample fees only add up with the sample amounts, and the sample note must
+  // never appear on a real receipt.
+  const merged: ReceiptData = {
+    ...sampleData,
+    ...(hasCallerData && { thankYouNote: undefined }),
+    ...(hasCallerAmounts && { fees: undefined }),
+    ...callerData,
+  };
+
+  return (
+    <PdfcnThemeProvider theme={theme}>
+      <ReceiptContent data={merged} />
+    </PdfcnThemeProvider>
+  );
+};

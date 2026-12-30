@@ -100,12 +100,12 @@ const BusinessLetterContent = ({ data }: { data: BusinessLetterProps }) => {
             </Text>
           )}
         </View>
-        <Section spacing="none">
+        <Section spacing="sm">
           <Text variant="sm" color="mutedForeground" noMargin>
             {data.date}
           </Text>
         </Section>
-        <Section spacing="none">
+        <Section spacing="sm">
           <Text variant="sm" weight="semibold" noMargin>
             {data.recipient.name}
           </Text>
@@ -118,7 +118,7 @@ const BusinessLetterContent = ({ data }: { data: BusinessLetterProps }) => {
             {data.recipient.address}
           </Text>
         </Section>
-        <Section spacing="none">
+        <Section spacing="sm">
           <Text variant="sm" noMargin>
             {salutation}
           </Text>
@@ -128,7 +128,7 @@ const BusinessLetterContent = ({ data }: { data: BusinessLetterProps }) => {
             </Text>
           ))}
         </Section>
-        <Section spacing="none">
+        <Section spacing="sm">
           <Text variant="sm" noMargin>
             {closing}
           </Text>

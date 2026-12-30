@@ -3,7 +3,7 @@
 A **theme** is a `PdfcnTheme` object (colours, typography, spacing, page, primitive scales)
 defined in `apps/web/registry/types/pdf-themes.ts`. Components read it through
 `usePdfcnTheme()`; the presets live in `apps/web/registry/themes/<name>.ts` and are listed in
-`apps/web/registry/themes.ts`. The same theme objects serve both bases.
+`apps/web/registry/themes.ts`. The same theme objects serve every base.
 
 ## Apply a theme (consumer)
 
