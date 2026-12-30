@@ -49,6 +49,31 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Addresses PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/addresses/addresses.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/addresses/addresses.types.ts"
+        }
+      ],
+      "name": "takumi/addresses",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Addresses",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Alert PDF component (takumi)",
       "files": [
         {
@@ -79,6 +104,36 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Barcode PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/barcode/barcode.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/barcode/barcode.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/barcode/barcode.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.types.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/barcode/barcode.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.utils.ts"
+        }
+      ],
+      "name": "takumi/barcode",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Barcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Card PDF component (takumi)",
       "files": [
         {
@@ -90,6 +145,36 @@
       "name": "takumi/card",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Columns PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/columns/columns.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.types.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/columns/columns.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.utils.ts"
+        }
+      ],
+      "name": "takumi/columns",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Columns",
       "type": "registry:ui"
     },
     {
@@ -348,6 +433,31 @@
       "type": "registry:ui"
     },
     {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Progress PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/progress/progress.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/progress/progress.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.types.ts"
+        }
+      ],
+      "name": "takumi/progress",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Progress",
+      "type": "registry:ui"
+    },
+    {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers", "qrcode"],
       "description": "Qrcode PDF component (takumi)",
       "files": [
@@ -360,6 +470,31 @@
       "name": "takumi/qrcode",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Quote PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/quote/quote.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/quote/quote.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/quote/quote.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.types.ts"
+        }
+      ],
+      "name": "takumi/quote",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Quote",
       "type": "registry:ui"
     },
     {
@@ -394,6 +529,21 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Spacer PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/spacer/spacer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/spacer/spacer.tsx"
+        }
+      ],
+      "name": "takumi/spacer",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Spacer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Stack PDF component (takumi)",
       "files": [
         {
@@ -405,6 +555,31 @@
       "name": "takumi/stack",
       "registryDependencies": ["@pdfcn/takumi/utils"],
       "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Stats PDF component (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/components/stats/stats.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.styles.ts"
+        },
+        {
+          "path": "registry/bases/takumi/components/stats/stats.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/components/stats/stats.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.types.ts"
+        }
+      ],
+      "name": "takumi/stats",
+      "registryDependencies": ["@pdfcn/takumi/utils"],
+      "title": "Stats",
       "type": "registry:ui"
     },
     {
@@ -1332,6 +1507,32 @@
       "type": "registry:theme"
     },
     {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Resume PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/resume/resume.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/resume/resume.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/resume/resume.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/resume/resume.types.ts"
+        }
+      ],
+      "name": "takumi/resume",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/badge",
+        "@pdfcn/takumi/pdf-image",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Resume",
+      "type": "registry:block"
+    },
+    {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Theme provider for the forme base",
       "files": [
@@ -1413,6 +1614,36 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Barcode PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/barcode/barcode.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/barcode/barcode.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/barcode/barcode.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.types.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/barcode/barcode.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.utils.ts"
+        }
+      ],
+      "name": "forme/barcode",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Barcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Card PDF component (forme)",
       "files": [
         {
@@ -1424,6 +1655,36 @@
       "name": "forme/card",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Columns PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/columns/columns.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.types.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/columns/columns.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.utils.ts"
+        }
+      ],
+      "name": "forme/columns",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Columns",
       "type": "registry:ui"
     },
     {
@@ -1682,6 +1943,31 @@
       "type": "registry:ui"
     },
     {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Progress PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/progress/progress.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/progress/progress.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.types.ts"
+        }
+      ],
+      "name": "forme/progress",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Progress",
+      "type": "registry:ui"
+    },
+    {
       "dependencies": ["@formepdf/react", "@formepdf/core", "qrcode"],
       "description": "Qrcode PDF component (forme)",
       "files": [
@@ -1694,6 +1980,31 @@
       "name": "forme/qrcode",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Quote PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/quote/quote.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/quote/quote.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/quote/quote.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.types.ts"
+        }
+      ],
+      "name": "forme/quote",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Quote",
       "type": "registry:ui"
     },
     {
@@ -1728,6 +2039,21 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Spacer PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/spacer/spacer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/spacer/spacer.tsx"
+        }
+      ],
+      "name": "forme/spacer",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Spacer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
       "description": "Stack PDF component (forme)",
       "files": [
         {
@@ -1739,6 +2065,31 @@
       "name": "forme/stack",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Stats PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/stats/stats.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/stats/stats.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/stats/stats.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.types.ts"
+        }
+      ],
+      "name": "forme/stats",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Stats",
       "type": "registry:ui"
     },
     {
@@ -1779,6 +2130,31 @@
       "name": "forme/text",
       "registryDependencies": ["@pdfcn/forme/utils"],
       "title": "Text",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@formepdf/react", "@formepdf/core"],
+      "description": "Totals PDF component (forme)",
+      "files": [
+        {
+          "path": "registry/bases/forme/components/totals/totals.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.styles.ts"
+        },
+        {
+          "path": "registry/bases/forme/components/totals/totals.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.tsx"
+        },
+        {
+          "path": "registry/bases/forme/components/totals/totals.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.types.ts"
+        }
+      ],
+      "name": "forme/totals",
+      "registryDependencies": ["@pdfcn/forme/utils"],
+      "title": "Totals",
       "type": "registry:ui"
     },
     {
@@ -2381,6 +2757,1066 @@
         "@pdfcn/forme/section",
         "@pdfcn/forme/table",
         "@pdfcn/forme/text"
+      ],
+      "title": "Lesson Plan",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Theme provider for the bloodpdf base",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/theme-provider.tsx",
+          "type": "registry:lib",
+          "target": "components/pdf/theme-provider.tsx"
+        }
+      ],
+      "name": "bloodpdf/theme-provider",
+      "registryDependencies": ["@pdfcn/theme-professional"],
+      "title": "Theme Provider",
+      "type": "registry:lib"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Theme context and helpers for the bloodpdf base",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/lib/resolve-color.ts",
+          "type": "registry:lib",
+          "target": "lib/resolve-color.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/theme-provider.tsx",
+          "type": "registry:lib",
+          "target": "components/pdf/theme-provider.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/lib/pdf-primitives.tsx",
+          "type": "registry:lib",
+          "target": "lib/pdf-primitives.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/lib/pdf-svg.tsx",
+          "type": "registry:lib",
+          "target": "lib/pdf-svg.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/lib/render-pdf.tsx",
+          "type": "registry:lib",
+          "target": "lib/render-pdf.tsx"
+        }
+      ],
+      "name": "bloodpdf/utils",
+      "registryDependencies": ["@pdfcn/theme-professional"],
+      "title": "bloodpdf Utils",
+      "type": "registry:lib"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Alert PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/alert/alert.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/alert/alert.tsx"
+        }
+      ],
+      "name": "bloodpdf/alert",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Alert",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Badge PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/badge/badge.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/badge/badge.tsx"
+        }
+      ],
+      "name": "bloodpdf/badge",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Badge",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Card PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/card/card.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/card/card.tsx"
+        }
+      ],
+      "name": "bloodpdf/card",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Data Table PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/data-table/data-table.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.styles.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/data-table/data-table.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.types.ts"
+        }
+      ],
+      "name": "bloodpdf/data-table",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/table"
+      ],
+      "title": "Data Table",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Divider PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/divider/divider.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/divider/divider.tsx"
+        }
+      ],
+      "name": "bloodpdf/divider",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Divider",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Form PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/form/form.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.styles.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/form/form.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/form/form.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.types.ts"
+        }
+      ],
+      "name": "bloodpdf/form",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Form",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Graph PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/graph/graph.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.styles.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/graph/graph.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/graph/graph.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.types.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/graph/graph.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.utils.ts"
+        }
+      ],
+      "name": "bloodpdf/graph",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Graph",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Heading PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/heading/heading.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/heading/heading.tsx"
+        }
+      ],
+      "name": "bloodpdf/heading",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Heading",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Keep Together PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/keep-together/keep-together.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/keep-together/keep-together.tsx"
+        }
+      ],
+      "name": "bloodpdf/keep-together",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Keep Together",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Key Value PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/key-value/key-value.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/key-value/key-value.tsx"
+        }
+      ],
+      "name": "bloodpdf/key-value",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Key Value",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Link PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/link/link.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/link/link.tsx"
+        }
+      ],
+      "name": "bloodpdf/link",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Link",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "List PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/list/list.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.styles.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/list/list.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/list/list.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.types.ts"
+        }
+      ],
+      "name": "bloodpdf/list",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "List",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Page Break PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/page-break/page-break.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-break/page-break.tsx"
+        }
+      ],
+      "name": "bloodpdf/page-break",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Page Break",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Page Footer PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/page-footer/page-footer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-footer/page-footer.tsx"
+        }
+      ],
+      "name": "bloodpdf/page-footer",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Page Footer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Page Header PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/page-header/page-header.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-header/page-header.tsx"
+        }
+      ],
+      "name": "bloodpdf/page-header",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Page Header",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Page Number PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/page-number/page-number.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-number/page-number.tsx"
+        }
+      ],
+      "name": "bloodpdf/page-number",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Page Number",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Pdf Image PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/pdf-image/pdf-image.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/pdf-image/pdf-image.tsx"
+        }
+      ],
+      "name": "bloodpdf/pdf-image",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Pdf Image",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0", "qrcode"],
+      "description": "Qrcode PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/qrcode/qrcode.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/qrcode/qrcode.tsx"
+        }
+      ],
+      "name": "bloodpdf/qrcode",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Section PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/section/section.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/section/section.tsx"
+        }
+      ],
+      "name": "bloodpdf/section",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Section",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Signature PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/signature/signature.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/signature/signature.tsx"
+        }
+      ],
+      "name": "bloodpdf/signature",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Signature",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Stack PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/stack/stack.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stack/stack.tsx"
+        }
+      ],
+      "name": "bloodpdf/stack",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Table PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/table/table.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.styles.ts"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/table/table.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/components/table/table.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.types.ts"
+        }
+      ],
+      "name": "bloodpdf/table",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Table",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Text PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/text/text.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/text/text.tsx"
+        }
+      ],
+      "name": "bloodpdf/text",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Text",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Watermark PDF component (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/components/watermark/watermark.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/watermark/watermark.tsx"
+        }
+      ],
+      "name": "bloodpdf/watermark",
+      "registryDependencies": ["@pdfcn/bloodpdf/utils"],
+      "title": "Watermark",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0", "qrcode"],
+      "description": "Event Ticket PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/event-ticket/event-ticket.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-ticket/event-ticket.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/event-ticket/event-ticket.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-ticket/event-ticket.types.ts"
+        }
+      ],
+      "name": "bloodpdf/event-ticket",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/qrcode",
+        "@pdfcn/bloodpdf/text",
+        "@pdfcn/bloodpdf/utils"
+      ],
+      "title": "Event Ticket",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Event Agenda PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/event-agenda/event-agenda.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-agenda/event-agenda.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/event-agenda/event-agenda.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-agenda/event-agenda.types.ts"
+        }
+      ],
+      "name": "bloodpdf/event-agenda",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Event Agenda",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Classic PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-classic/invoice-classic.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-classic/invoice-classic.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-classic/invoice-classic.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-classic/invoice-classic.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-classic",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Classic",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Consultant PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-consultant/invoice-consultant.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-consultant/invoice-consultant.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-consultant/invoice-consultant.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-consultant/invoice-consultant.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-consultant",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Consultant",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Corporate PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-corporate/invoice-corporate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-corporate/invoice-corporate.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-corporate/invoice-corporate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-corporate/invoice-corporate.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-corporate",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Corporate",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Creative PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-creative/invoice-creative.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-creative/invoice-creative.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-creative/invoice-creative.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-creative/invoice-creative.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-creative",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Creative",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Minimal PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-minimal/invoice-minimal.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-minimal/invoice-minimal.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-minimal/invoice-minimal.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-minimal/invoice-minimal.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-minimal",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Minimal",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Invoice Modern PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-modern/invoice-modern.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-modern/invoice-modern.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/invoice-modern/invoice-modern.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-modern/invoice-modern.types.ts"
+        }
+      ],
+      "name": "bloodpdf/invoice-modern",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Invoice Modern",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Gift Certificate PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/gift-certificate/gift-certificate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/gift-certificate/gift-certificate.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/gift-certificate/gift-certificate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/gift-certificate/gift-certificate.types.ts"
+        }
+      ],
+      "name": "bloodpdf/gift-certificate",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Gift Certificate",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Packing Slip PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/packing-slip/packing-slip.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/packing-slip/packing-slip.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/packing-slip/packing-slip.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/packing-slip/packing-slip.types.ts"
+        }
+      ],
+      "name": "bloodpdf/packing-slip",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Packing Slip",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Meeting Minutes PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/meeting-minutes/meeting-minutes.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/meeting-minutes/meeting-minutes.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/meeting-minutes/meeting-minutes.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/meeting-minutes/meeting-minutes.types.ts"
+        }
+      ],
+      "name": "bloodpdf/meeting-minutes",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Meeting Minutes",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Press Release PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/press-release/press-release.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/press-release/press-release.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/press-release/press-release.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/press-release/press-release.types.ts"
+        }
+      ],
+      "name": "bloodpdf/press-release",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Press Release",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Report Financial PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-financial/report-financial.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report-financial.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-financial/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-financial/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report.types.ts"
+        }
+      ],
+      "name": "bloodpdf/report-financial",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/data-table",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/page-number",
+        "@pdfcn/bloodpdf/graph",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Report Financial",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Report Marketing PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-marketing/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-marketing/report-marketing.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report-marketing.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-marketing/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report.types.ts"
+        }
+      ],
+      "name": "bloodpdf/report-marketing",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/data-table",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/page-number",
+        "@pdfcn/bloodpdf/graph",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Report Marketing",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Report Operations PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-operations/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-operations/report-operations.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report-operations.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-operations/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report.types.ts"
+        }
+      ],
+      "name": "bloodpdf/report-operations",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/data-table",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/page-number",
+        "@pdfcn/bloodpdf/graph",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Report Operations",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Report Security PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-security/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-security/report-security.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report-security.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/report-security/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report.types.ts"
+        }
+      ],
+      "name": "bloodpdf/report-security",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/data-table",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/page-number",
+        "@pdfcn/bloodpdf/graph",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Report Security",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Medical Intake Form PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/medical-intake-form/medical-intake-form.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/medical-intake-form/medical-intake-form.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/medical-intake-form/medical-intake-form.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/medical-intake-form/medical-intake-form.types.ts"
+        }
+      ],
+      "name": "bloodpdf/medical-intake-form",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/form",
+        "@pdfcn/bloodpdf/list",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/signature",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Medical Intake Form",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0", "qrcode"],
+      "description": "Shipping Label PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/shipping-label/shipping-label.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/shipping-label/shipping-label.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/shipping-label/shipping-label.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/shipping-label/shipping-label.types.ts"
+        }
+      ],
+      "name": "bloodpdf/shipping-label",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/qrcode",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Shipping Label",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Work Order PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/work-order/work-order.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/work-order/work-order.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/work-order/work-order.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/work-order/work-order.types.ts"
+        }
+      ],
+      "name": "bloodpdf/work-order",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/badge",
+        "@pdfcn/bloodpdf/key-value",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/pdf-image",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/signature",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
+      ],
+      "title": "Work Order",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["bloodpdf@1.5.0"],
+      "description": "Lesson Plan PDF block (bloodpdf)",
+      "files": [
+        {
+          "path": "registry/bases/bloodpdf/blocks/lesson-plan/lesson-plan.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/lesson-plan/lesson-plan.tsx"
+        },
+        {
+          "path": "registry/bases/bloodpdf/blocks/lesson-plan/lesson-plan.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/lesson-plan/lesson-plan.types.ts"
+        }
+      ],
+      "name": "bloodpdf/lesson-plan",
+      "registryDependencies": [
+        "@pdfcn/bloodpdf/utils",
+        "@pdfcn/bloodpdf/page-footer",
+        "@pdfcn/bloodpdf/page-header",
+        "@pdfcn/bloodpdf/section",
+        "@pdfcn/bloodpdf/table",
+        "@pdfcn/bloodpdf/text"
       ],
       "title": "Lesson Plan",
       "type": "registry:block"

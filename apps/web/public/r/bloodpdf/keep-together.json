@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bloodpdf/keep-together",
+  "title": "Keep Together",
+  "description": "Keep Together PDF component (bloodpdf)",
+  "dependencies": [
+    "bloodpdf@1.5.0"
+  ],
+  "registryDependencies": [
+    "@pdfcn/bloodpdf/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/bloodpdf/components/keep-together/keep-together.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { View } from \"@/lib/pdf-primitives\";\nimport type { Style } from \"@/types/pdf-components\";\n\nexport interface KeepTogetherProps {\n  children?: ReactNode;\n  minPresenceAhead?: number;\n  style?: Style;\n}\n\nexport const KeepTogether = ({ children, style }: KeepTogetherProps) => (\n  <View style={[{ breakInside: \"avoid\" }, style].filter(Boolean) as never}>\n    {children}\n  </View>\n);\n",
+      "type": "registry:component",
+      "target": "components/pdf/keep-together/keep-together.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
