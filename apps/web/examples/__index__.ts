@@ -48,6 +48,7 @@ import forme_alert from "@/examples/forme/alert";
 import forme_badge from "@/examples/forme/badge";
 import forme_barcode from "@/examples/forme/barcode";
 import forme_card from "@/examples/forme/card";
+import forme_code from "@/examples/forme/code";
 import forme_columns from "@/examples/forme/columns";
 import forme_data_table from "@/examples/forme/data-table";
 import forme_divider from "@/examples/forme/divider";
@@ -102,6 +103,7 @@ import takumi_badge from "@/examples/takumi/badge";
 import takumi_barcode from "@/examples/takumi/barcode";
 import takumi_business_letter from "@/examples/takumi/business-letter";
 import takumi_card from "@/examples/takumi/card";
+import takumi_code from "@/examples/takumi/code";
 import takumi_columns from "@/examples/takumi/columns";
 import takumi_cover_letter from "@/examples/takumi/cover-letter";
 import takumi_data_table from "@/examples/takumi/data-table";
@@ -209,6 +211,7 @@ export const demos: Record<BaseName, DemoMap> = {
     badge: forme_badge,
     barcode: forme_barcode,
     card: forme_card,
+    code: forme_code,
     columns: forme_columns,
     "data-table": forme_data_table,
     divider: forme_divider,
@@ -265,6 +268,7 @@ export const demos: Record<BaseName, DemoMap> = {
     barcode: takumi_barcode,
     "business-letter": takumi_business_letter,
     card: takumi_card,
+    code: takumi_code,
     columns: takumi_columns,
     "cover-letter": takumi_cover_letter,
     "data-table": takumi_data_table,
