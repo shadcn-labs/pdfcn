@@ -7,6 +7,7 @@ const DEFAULT_MARGIN = 40;
 
 const BLOCK_NAMES = new Set([
   "business-letter",
+  "cover-letter",
   "event-agenda",
   "event-ticket",
   "gift-certificate",
