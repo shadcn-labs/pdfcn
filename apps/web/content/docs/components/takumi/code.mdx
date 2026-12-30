@@ -127,6 +127,18 @@ import { Code } from "@/components/pdf/code";
 />
 ```
 
+### Monospaced font
+
+Takumi has no built-in monospaced font. Register Courier, JetBrains Mono, or
+Source Code Pro when you render, otherwise code uses the default sans font.
+
+```tsx
+import { googleFonts } from "@takumi-rs/helpers";
+import { render } from "takumi-pdf";
+
+await render(<MyDocument />, { fonts: await googleFonts(["JetBrains Mono"]) });
+```
+
 ### Syntax highlighting
 
 Keywords, strings, numbers, and comments are painted with theme colors. The

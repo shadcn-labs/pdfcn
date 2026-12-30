@@ -27,9 +27,10 @@ export const Code = ({
   const theme = usePdfcnTheme();
   const styles = useSafeMemo(() => createCodeStyles(theme), [theme]);
 
-  const allLines = code.split("\n");
-  const truncated = maxLines !== undefined && allLines.length > maxLines;
-  const lines = truncated ? allLines.slice(0, maxLines) : allLines;
+  const allLines = code.split(/\r?\n/);
+  const limit = maxLines === undefined ? undefined : Math.max(0, maxLines);
+  const truncated = limit !== undefined && allLines.length > limit;
+  const lines = truncated ? allLines.slice(0, limit) : allLines;
 
   const containerStyles: Style[] = [styles.container];
   if (accentColor) {

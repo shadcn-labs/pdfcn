@@ -10,9 +10,12 @@ export const createCodeStyles = (t: PdfcnTheme) => {
   return StyleSheet.create({
     code: {
       color: t.colors.foreground,
-      fontFamily: "Courier",
+      // Takumi has no built-in mono font: these match fonts the caller registers.
+      fontFamily: "Courier, 'JetBrains Mono', 'Source Code Pro', monospace",
       fontSize: typography.xs,
       lineHeight: 1.45,
+      overflowWrap: "anywhere",
+      whiteSpace: "pre-wrap",
     },
     container: {
       backgroundColor: t.colors.muted,

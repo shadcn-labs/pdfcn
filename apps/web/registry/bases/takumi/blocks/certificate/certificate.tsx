@@ -235,6 +235,13 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
   );
 };
 
+const stripUndefined = <T extends object>(obj?: T): Partial<T> =>
+  Object.fromEntries(
+    Object.entries((obj ?? {}) as Record<string, unknown>).filter(
+      ([, value]) => value !== undefined
+    )
+  ) as Partial<T>;
+
 export const CertificateDocument = ({
   theme,
   data,
@@ -244,6 +251,12 @@ export const CertificateDocument = ({
   data?: CertificateData;
 } & Partial<CertificateData>) => (
   <PdfcnThemeProvider theme={theme}>
-    <CertificateContent data={{ ...sampleData, ...data, ...props }} />
+    <CertificateContent
+      data={{
+        ...sampleData,
+        ...stripUndefined(data),
+        ...stripUndefined(props),
+      }}
+    />
   </PdfcnThemeProvider>
 );
