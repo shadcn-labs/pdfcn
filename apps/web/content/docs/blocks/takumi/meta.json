@@ -28,7 +28,9 @@
     "work-order",
     "cover-letter",
     "work-order",
-    "project-proposal"
+    "project-proposal",
+        "work-order",
+    "quarterly-report"
   ],
   "title": "Takumi"
 }

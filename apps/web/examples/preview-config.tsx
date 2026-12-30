@@ -24,6 +24,7 @@ const BLOCK_NAMES = new Set([
   "press-release",
   "quote-estimate",
   "project-proposal",
+  "quarterly-report",
   "report-financial",
   "report-marketing",
   "report-operations",
