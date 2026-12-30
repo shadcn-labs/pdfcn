@@ -20,6 +20,7 @@ import {
   usePdfcnTheme,
   useSafeMemo,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import { resolveColor } from "@/registry/bases/forme/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -133,6 +134,7 @@ const IntakeHeader = ({
       clinicLogo ? (
         <PdfImage
           height={48}
+          alt={clinicName}
           src={clinicLogo}
           style={{ margin: 0 }}
           width={48}
@@ -562,9 +564,10 @@ const MedicalIntakeFormContent = (props: MedicalIntakeFormProps) => {
  */
 export const MedicalIntakeFormDocument = ({
   theme,
+  document,
   ...props
-}: MedicalIntakeFormProps) => (
-  <PdfcnThemeProvider theme={theme}>
+}: MedicalIntakeFormProps & { document?: PdfDocumentOptions }) => (
+  <PdfcnThemeProvider theme={theme} document={document}>
     <MedicalIntakeFormContent {...props} />
   </PdfcnThemeProvider>
 );

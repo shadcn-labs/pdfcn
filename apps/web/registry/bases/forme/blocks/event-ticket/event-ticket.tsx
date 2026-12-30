@@ -7,6 +7,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import { resolveColor } from "@/registry/bases/forme/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -317,6 +318,7 @@ const EventTicketContent = ({ data }: { data: EventTicketData }) => {
                 {data.logoUrl && (
                   <PdfImage
                     fit="contain"
+                    alt={data.organizer ?? "Logo"}
                     src={data.logoUrl}
                     style={styles.logo}
                   />
@@ -419,6 +421,7 @@ const EventTicketContent = ({ data }: { data: EventTicketData }) => {
                 <PdfImage
                   fit="contain"
                   height={68}
+                  alt={`QR code for ticket ${data.ticketNumber}`}
                   src={data.qrCodeUrl}
                   width={68}
                 />
@@ -455,12 +458,14 @@ const EventTicketContent = ({ data }: { data: EventTicketData }) => {
 
 export const EventTicketDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: EventTicketData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <EventTicketContent data={data} />
   </PdfcnThemeProvider>
 );

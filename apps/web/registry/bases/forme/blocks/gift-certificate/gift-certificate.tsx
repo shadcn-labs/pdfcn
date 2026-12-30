@@ -7,6 +7,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { GiftCertificateData } from "./gift-certificate.types";
@@ -144,6 +145,7 @@ const GiftCertificateContent = ({ data }: { data: GiftCertificateData }) => {
               <Section noWrap style={styles.header}>
                 {data.companyLogo && (
                   <PdfImage
+                    alt={data.companyName ?? "Logo"}
                     src={data.companyLogo ?? "/favicon.png"}
                     style={styles.logo}
                   />
@@ -286,12 +288,14 @@ const GiftCertificateContent = ({ data }: { data: GiftCertificateData }) => {
 
 export const GiftCertificateDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: GiftCertificateData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <GiftCertificateContent data={data} />
   </PdfcnThemeProvider>
 );

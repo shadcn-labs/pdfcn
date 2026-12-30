@@ -15,6 +15,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { LessonPlanProps } from "./lesson-plan.types";
@@ -351,13 +352,15 @@ const LessonPlanContent = ({ data }: { data: LessonPlanProps }) => {
 
 export const LessonPlanDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: LessonPlanProps;
 } & Partial<LessonPlanProps>) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <LessonPlanContent data={{ ...sampleData, ...data, ...props }} />
   </PdfcnThemeProvider>
 );

@@ -72,10 +72,12 @@ const sampleSecurityData: BaseReportData = {
 
 export const SecurityReportDocument = ({
   theme,
+  document,
   data = sampleSecurityData,
 }: ReportTemplateProps) => (
   <ReportTemplateFrame
     theme={theme}
+    document={document}
     data={data}
     titlePrefix="Security Report"
     statusLabel="Security: Action Needed"

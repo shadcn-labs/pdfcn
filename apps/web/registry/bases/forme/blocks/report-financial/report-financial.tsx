@@ -72,10 +72,12 @@ const sampleFinancialData: BaseReportData = {
 
 export const FinancialReportDocument = ({
   theme,
+  document,
   data = sampleFinancialData,
 }: ReportTemplateProps) => (
   <ReportTemplateFrame
     theme={theme}
+    document={document}
     data={data}
     titlePrefix="Financial Report"
     statusLabel="Finance: Healthy"

@@ -67,10 +67,12 @@ const sampleMarketingData: BaseReportData = {
 
 export const MarketingReportDocument = ({
   theme,
+  document,
   data = sampleMarketingData,
 }: ReportTemplateProps) => (
   <ReportTemplateFrame
     theme={theme}
+    document={document}
     data={data}
     titlePrefix="Growth Report"
     statusLabel="Growth: Strong"

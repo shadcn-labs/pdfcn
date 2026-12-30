@@ -6,6 +6,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import { resolveColor } from "@/registry/bases/forme/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
@@ -161,13 +162,14 @@ const CertificateContent = ({ data }: { data: CertificateData }) => {
           <PdfImage
             fit="contain"
             height={240}
+            alt="Watermark"
             src={data.watermarkImageUrl}
             style={{ opacity: data.watermarkOpacity ?? 0.08 }}
           />
         </View>
       ) : null}
       {data.logoUrl ? (
-        <PdfImage src={data.logoUrl} style={styles.logo} />
+        <PdfImage alt="Logo" src={data.logoUrl} style={styles.logo} />
       ) : null}
       <Text noMargin style={styles.eyebrow}>
         {data.eyebrow ?? "Certificate of completion"}
@@ -233,10 +235,12 @@ const stripUndefined = <T extends object>(obj?: T): Partial<T> =>
 
 export const CertificateDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: CertificateData;
 } & Partial<CertificateData>) => {
   const callerData = { ...stripUndefined(data), ...stripUndefined(props) };
@@ -247,7 +251,7 @@ export const CertificateDocument = ({
       : sampleData;
 
   return (
-    <PdfcnThemeProvider theme={theme}>
+    <PdfcnThemeProvider theme={theme} document={document}>
       <CertificateContent data={merged} />
     </PdfcnThemeProvider>
   );

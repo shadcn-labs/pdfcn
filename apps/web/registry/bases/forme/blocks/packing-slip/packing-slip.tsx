@@ -17,6 +17,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { PackingSlipProps, PackingSlipSender } from "./packing-slip.types";
@@ -126,7 +127,11 @@ const PackingSlipContent = ({ data }: { data: PackingSlipProps }) => {
             variant="logo-left"
             logo={
               data.companyLogo ? (
-                <PdfImage src={data.companyLogo} style={{ margin: 0 }} />
+                <PdfImage
+                  alt={data.companyName}
+                  src={data.companyLogo}
+                  style={{ margin: 0 }}
+                />
               ) : undefined
             }
             title="PACKING SLIP"
@@ -273,13 +278,15 @@ const PackingSlipContent = ({ data }: { data: PackingSlipProps }) => {
 
 export const PackingSlipDocument = ({
   theme,
+  document,
   data,
   ...props
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: PackingSlipProps;
 } & Partial<PackingSlipProps>) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <PackingSlipContent data={{ ...sampleData, ...data, ...props }} />
   </PdfcnThemeProvider>
 );

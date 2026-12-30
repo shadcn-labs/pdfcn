@@ -16,6 +16,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceModernData } from "./invoice-modern.types";
@@ -236,12 +237,14 @@ const InvoiceModernContent = ({ data }: { data: InvoiceModernData }) => {
 
 export const InvoiceModernDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: InvoiceModernData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <InvoiceModernContent data={data} />
   </PdfcnThemeProvider>
 );

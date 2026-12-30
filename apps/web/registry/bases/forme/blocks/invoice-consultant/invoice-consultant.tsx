@@ -15,6 +15,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { InvoiceConsultantData } from "./invoice-consultant.types";
@@ -318,12 +319,14 @@ const InvoiceConsultantContent = ({
 
 export const InvoiceConsultantDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: InvoiceConsultantData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <InvoiceConsultantContent data={data} />
   </PdfcnThemeProvider>
 );

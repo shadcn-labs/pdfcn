@@ -4,6 +4,7 @@ import {
   useSafeMemo,
 } from "@/registry/bases/forme/components/theme-provider";
 import {
+  HeadingText,
   Text as PDFText,
   View,
 } from "@/registry/bases/forme/lib/pdf-primitives";
@@ -52,7 +53,9 @@ export const Title = ({
       {eyebrow && (
         <PDFText style={mergePdfStyles(eyebrowStyles)}>{eyebrow}</PDFText>
       )}
-      <PDFText style={mergePdfStyles(titleStyles)}>{title}</PDFText>
+      <HeadingText level={1} style={mergePdfStyles(titleStyles)}>
+        {title}
+      </HeadingText>
       {subtitle && (
         <PDFText style={mergePdfStyles(styles.subtitle, alignment)}>
           {subtitle}

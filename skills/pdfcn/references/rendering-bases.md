@@ -89,6 +89,10 @@ let long lists and tables flow.
 unexpected wraps or tall gaps. Size columns with `flex` ratios (for example `flex: 2` / `flex: 1`)
 instead.
 
+**Document options.** Every Forme block takes `document?: PdfDocumentOptions` and passes it to
+`PdfcnThemeProvider`, which applies it to the block's `<Document>` (`lang`, `pdfUa`, `pdfa`, …).
+Give images and SVGs an `alt`, and use `HeadingText` for titles so they are tagged as headings.
+
 **Rendering to bytes** (as in `apps/web/app/api/pdf/forme/route.tsx`):
 
 ```tsx

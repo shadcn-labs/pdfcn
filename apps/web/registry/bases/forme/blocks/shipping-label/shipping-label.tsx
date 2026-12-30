@@ -6,6 +6,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import { Image } from "@/registry/bases/forme/lib/pdf-primitives";
 import { resolveColor } from "@/registry/bases/forme/lib/resolve-color";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
@@ -276,6 +277,7 @@ const ShippingLabelContent = ({ data }: { data: ShippingLabelData }) => {
               {data.barcodeUrl ? (
                 <Image
                   height={BARCODE_HEIGHT}
+                  alt={`Barcode for ${data.trackingNumber}`}
                   src={data.barcodeUrl}
                   width={BARCODE_WIDTH}
                 />
@@ -305,12 +307,14 @@ const ShippingLabelContent = ({ data }: { data: ShippingLabelData }) => {
 
 export const ShippingLabelDocument = ({
   theme,
+  document,
   data = sampleData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: ShippingLabelData;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <ShippingLabelContent data={data} />
   </PdfcnThemeProvider>
 );

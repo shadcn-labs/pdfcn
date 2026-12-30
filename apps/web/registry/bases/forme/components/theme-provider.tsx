@@ -1,15 +1,22 @@
-import type { Style } from "@formepdf/react";
-import { isValidElement } from "react";
-import type { DependencyList, ReactNode } from "react";
+import type { DocumentProps, Style } from "@formepdf/react";
+import { cloneElement, isValidElement } from "react";
+import type { DependencyList, ReactElement, ReactNode } from "react";
 
 import { professionalTheme } from "@/registry/themes/professional";
 
 export type PdfcnTheme = typeof professionalTheme;
 
+/**
+ * Forme document options, such as `lang`, `pdfUa`, `pdfa` and `author`.
+ * They override what the block sets on its own `<Document>`.
+ */
+export type PdfDocumentOptions = Omit<DocumentProps, "children">;
+
 let serializedTheme = professionalTheme;
 
 export interface PdfcnThemeProviderProps {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   children: ReactNode;
 }
 
@@ -33,16 +40,30 @@ export const mergePdfStyles = (...inputs: PdfStyleInput[]): Style => {
   return merged;
 };
 
+const isDocumentElement = (
+  node: ReactNode
+): node is ReactElement<DocumentProps> =>
+  isValidElement(node) &&
+  typeof node.type === "function" &&
+  (node.type as { __formeType?: string }).__formeType === "Document";
+
+const applyDocumentOptions = (
+  node: ReactNode,
+  options: PdfDocumentOptions | undefined
+): ReactNode =>
+  options && isDocumentElement(node) ? cloneElement(node, options) : node;
+
 const renderForSerializer = (
   children: ReactNode,
   theme: PdfcnTheme
 ): ReactNode => {
   serializedTheme = theme;
 
-  if (!isValidElement(children) || typeof children.type !== "function") {
-    return children;
-  }
-  if ((children.type as { __formeType?: string }).__formeType === "Document") {
+  if (
+    !isValidElement(children) ||
+    typeof children.type !== "function" ||
+    isDocumentElement(children)
+  ) {
     return children;
   }
 
@@ -51,9 +72,13 @@ const renderForSerializer = (
 
 export const PdfcnThemeProvider = ({
   theme,
+  document,
   children,
 }: PdfcnThemeProviderProps) =>
-  renderForSerializer(children, theme ?? professionalTheme);
+  applyDocumentOptions(
+    renderForSerializer(children, theme ?? professionalTheme),
+    document
+  );
 
 export const usePdfcnTheme = (): PdfcnTheme => serializedTheme;
 

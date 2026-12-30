@@ -6,6 +6,7 @@ import {
   PdfcnThemeProvider,
   usePdfcnTheme,
 } from "@/registry/bases/forme/components/theme-provider";
+import type { PdfDocumentOptions } from "@/registry/bases/forme/components/theme-provider";
 import type { PdfcnTheme } from "@/registry/types/pdf-themes";
 
 import type { EventAgendaProps, Session } from "./event-agenda.types";
@@ -580,12 +581,14 @@ export const EventAgendaContent = ({ data }: { data: EventAgendaProps }) => {
 
 export const EventAgendaDocument = ({
   theme,
+  document,
   data = sampleEventAgendaData,
 }: {
   theme?: PdfcnTheme;
+  document?: PdfDocumentOptions;
   data?: EventAgendaProps;
 }) => (
-  <PdfcnThemeProvider theme={theme}>
+  <PdfcnThemeProvider theme={theme} document={document}>
     <EventAgendaContent data={data} />
   </PdfcnThemeProvider>
 );

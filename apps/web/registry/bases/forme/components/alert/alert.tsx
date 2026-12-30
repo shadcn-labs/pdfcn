@@ -43,7 +43,7 @@ export interface PdfAlertProps extends Omit<PDFComponentProps, "children"> {
 const ICON_STROKE_WIDTH = 1.5;
 
 const SvgWrap = ({ children }: { children: ReactNode }) => (
-  <Svg width={16} height={16} viewBox="0 0 16 16">
+  <Svg alt="Alert" width={16} height={16} viewBox="0 0 16 16">
     {children}
   </Svg>
 );

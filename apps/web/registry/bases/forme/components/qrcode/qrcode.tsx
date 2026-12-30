@@ -104,7 +104,12 @@ export const PdfQRCode = ({
 
   return (
     <View style={containerStyles as never}>
-      <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+      <Svg
+        alt={caption ?? `QR code: ${value}`}
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+      >
         {resolvedBgColor !== undefined && (
           <Rect x={0} y={0} width={size} height={size} fill={resolvedBgColor} />
         )}
