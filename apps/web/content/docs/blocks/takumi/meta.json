@@ -14,6 +14,7 @@
     "medical-intake-form",
     "meeting-minutes",
     "packing-slip",
+    "project-proposal",
     "press-release",
     "report-financial",
     "report-marketing",
@@ -21,7 +22,7 @@
     "report-security",
     "shipping-label",
     "work-order",
-    "project-proposal"
+    "resume"
   ],
   "title": "Takumi"
 }
