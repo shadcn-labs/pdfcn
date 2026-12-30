@@ -10,7 +10,7 @@
 
 <p align="center">
   무료 오픈소스, 바로 사용 가능하고 커스터마이징이 가능한 React용 PDF 컴포넌트.<br/>
-  복사, 붙여넣기, 배포하세요. <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> 와 <a href="https://docs.formepdf.com">Forme</a> 위에 구축되었으며, <a href="https://ui.shadcn.com/">shadcn/ui</a> 와 완벽하게 작동합니다.
+  복사, 붙여넣기, 배포하세요. <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a>, <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a> 위에 구축되었으며, <a href="https://ui.shadcn.com/">shadcn/ui</a> 와 완벽하게 작동합니다.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## 특징
 
-- ⚡ **두 가지 렌더링 기반** — Takumi 또는 Forme로 PDF 생성
+- ⚡ **세 가지 렌더링 기반** — Takumi, Forme 또는 bloodpdf로 PDF 생성
 - 🎯 **제로 설정** — 합리적인 기본값으로 바로 사용 가능
 - 👀 **실시간 미리보기** — 모든 컴포넌트와 블록을 문서에서 직접 렌더링
 - 🎨 **완전한 커스터마이징** — 합리적인 props와 공유 테마, 코드는 당신의 소유
@@ -53,32 +53,15 @@ pdfcn 커뮤니티는 [GitHub](https://github.com/shadcn-labs/pdfcn)에 있으�
 
 [MIT](../../LICENSE)
 
+## 크레딧
+
+- [react-pdf](https://react-pdf.org/) 버전: [Akash](https://x.com/akashpise588)의 [pdfx](https://getpdfx.dev/)
+
 ## 기여자
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/pdfcn)](https://github.com/shadcn-labs/pdfcn/graphs/contributors)
 
 > [contrib.rocks](https://contrib.rocks)로 제작됨
-
-## 스폰서
-
-이 프로젝트는 다음의 후원을 받고 있습니다:
-
-<table>
-  <tbody>
-    <tr>
-      <td><strong>골드 스폰서</strong></td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://pro.reactbits.dev?utm_source=www.pdfcn.dev&utm_campaign=github_readme&utm_medium=sponsor">
-          <img src="../../public/sponsors/reactbitpro.svg" alt="React Bits Pro" height="48" />
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-> 이 프로젝트가 유용하셨나요? [후원하기](https://pdfcn.vercel.app/sponsor)를 통해 지원과 유지보수에 도움을 주세요.
 
 ## 통계
 

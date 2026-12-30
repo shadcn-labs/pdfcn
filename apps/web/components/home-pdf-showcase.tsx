@@ -19,7 +19,7 @@ import type {
   PdfRecipe,
   PdfRecipeId,
 } from "@/components/home-pdf-preview";
-import { FormeIcon, TakumiIcon } from "@/components/icons";
+import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
 import { Link } from "@/components/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -54,6 +54,7 @@ interface HomePdfCodeOutput {
 
 const codeCache = new Map<string, HomePdfCodeOutput>();
 const homePdfBaseIcons: Record<HomePdfBase, typeof TakumiIcon> = {
+  bloodpdf: BloodpdfIcon,
   forme: FormeIcon,
   takumi: TakumiIcon,
 };
@@ -123,6 +124,29 @@ const CodeViewer = ({
 
 export const HomePdfShowcase = () => {
   const content = useIntlayer("home-pdf-showcase");
+  const previewContent = useIntlayer("home-pdf-preview");
+  const recipeNames = {
+    "corporate-invoice": previewContent.corporateInvoiceName,
+    "financial-report": previewContent.financialReportName,
+    "minimal-invoice": previewContent.minimalInvoiceName,
+  };
+  const componentDescriptions = {
+    alert: previewContent.alertDescription,
+    badge: previewContent.badgeDescription,
+    card: previewContent.cardDescription,
+    "data-table": previewContent.dataTableDescription,
+    divider: previewContent.dividerDescription,
+    graph: previewContent.graphDescription,
+    "key-value": previewContent.keyValueDescription,
+    list: previewContent.listDescription,
+    "page-footer": previewContent.pageFooterDescription,
+    "page-header": previewContent.pageHeaderDescription,
+    "pdf-image": previewContent.imageDescription,
+    section: previewContent.sectionDescription,
+    signature: previewContent.signatureDescription,
+    table: previewContent.tableDescription,
+    text: previewContent.textDescription,
+  };
   const [selectedPdfId, setSelectedPdfId] =
     useState<PdfRecipeId>("corporate-invoice");
   const [selectedComponentId, setSelectedComponentId] =
@@ -338,7 +362,7 @@ export const HomePdfShowcase = () => {
                       )}
                       onClick={() => handlePdfChange(pdf.id)}
                     >
-                      <span className="truncate">{pdf.name}</span>
+                      <span className="truncate">{recipeNames[pdf.id]}</span>
                     </Button>
                   );
                 })}
@@ -374,7 +398,7 @@ export const HomePdfShowcase = () => {
                   <SelectContent align="end">
                     {homePdfPreviews.map((pdf) => (
                       <SelectItem key={pdf.id} value={pdf.id}>
-                        {pdf.name}
+                        {recipeNames[pdf.id]}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -505,7 +529,7 @@ export const HomePdfShowcase = () => {
                   </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {selectedComponent.description}
+                  {componentDescriptions[selectedComponentId]}
                 </p>
 
                 <CodeBlockCommand

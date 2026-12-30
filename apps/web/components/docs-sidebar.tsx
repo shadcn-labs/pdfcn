@@ -15,7 +15,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { TOP_LEVEL_SECTIONS } from "@/constants/nav";
+import { TOP_LEVEL_SECTION_KEYS, TOP_LEVEL_SECTIONS } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
 import { PAGES_NEW } from "@/lib/docs";
 import { getCurrentBase, getTreeGroups } from "@/lib/page-tree";
@@ -95,6 +95,7 @@ export const DocsSidebar = ({
   ...props
 }: React.ComponentProps<typeof Sidebar> & { tree: Root }) => {
   const content = useIntlayer("docs-sidebar");
+  const navContent = useIntlayer("mobile-nav");
   const { pathWithoutLocale: pathname } = useLocale();
   const currentBase = getCurrentBase(pathname);
   const treeGroups = getTreeGroups(tree, currentBase);
@@ -125,7 +126,9 @@ export const DocsSidebar = ({
                       : pathname.startsWith(href)
                   }
                 >
-                  {name}
+                  {TOP_LEVEL_SECTION_KEYS[name]
+                    ? navContent[TOP_LEVEL_SECTION_KEYS[name]]
+                    : name}
                 </SidebarMenuItemLink>
               ))}
             </SidebarMenu>

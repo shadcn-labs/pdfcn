@@ -7,19 +7,26 @@ export interface LabsNavLink {
 }
 
 export const LABS_LATEST = {
-  description: "Beautiful shaders, made simple",
-  href: "https://shadercn.run",
-  name: "shadercn",
+  description: "shadcn/ui port for Effect UI",
+  href: "https://shadcn-effect.com",
+  name: "shadcn-effect",
 } as const satisfies LabsNavLink;
 
 export const LABS_REGISTRIES = [
   { href: "https://termcn.dev", name: "termcn" },
   { href: "https://emailcn.run", name: "emailcn" },
-  { href: "https://framecn.dev", name: "framecn" },
   { href: "https://ogimagecn.com", name: "ogimagecn" },
   { href: "https://agentcn.run", name: "agentcn" },
   { href: "https://mcpcn.dev", name: "mcpcn" },
   { href: "https://editorcn.vercel.app", name: "editorcn" },
+  { href: "https://shadercn.run", name: "shadercn" },
+  { href: "https://inspectcn.arhamkhnz.com", name: "inspectcn" },
+  { href: "https://mdxcn.dev", name: "mdxcn" },
+  { href: "https://snapcn.dev", name: "snapcn" },
+  { href: "https://www.shadcn-form.com", name: "form-builder" },
+  { href: "https://sensory-ui.com", name: "sensory-ui" },
+  { href: "https://pinui.xyz", name: "pin-ui" },
+  { href: "https://transition-kit.space", name: "transition-kit" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_TEMPLATES = [
@@ -28,6 +35,7 @@ export const LABS_TEMPLATES = [
 
 export const LABS_PORTS = [
   { href: "https://shadcn-cssinjs.com", name: "shadcn-cssinjs" },
+  { href: "https://www.shadcn-remix.com", name: "shadcn-remix" },
 ] as const satisfies readonly LabsNavLink[];
 
 export const LABS_SKILLS = [
@@ -63,3 +71,27 @@ export const TOP_LEVEL_SECTIONS = [
   { href: ROUTES.LLMS, name: "llms.txt" },
   { href: ROUTES.DOCS_CHANGELOG, name: "Changelog" },
 ];
+
+/** Maps a section name to its key in the `mobile-nav` dictionary. */
+export const TOP_LEVEL_SECTION_KEYS: Record<
+  string,
+  | "introduction"
+  | "installation"
+  | "components"
+  | "blocks"
+  | "theming"
+  | "mcp"
+  | "registry"
+  | "llmsTxt"
+  | "changelog"
+> = {
+  Blocks: "blocks",
+  Changelog: "changelog",
+  Components: "components",
+  Installation: "installation",
+  Introduction: "introduction",
+  MCP: "mcp",
+  Registry: "registry",
+  Theming: "theming",
+  "llms.txt": "llmsTxt",
+};

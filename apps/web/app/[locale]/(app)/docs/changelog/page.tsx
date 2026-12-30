@@ -1,4 +1,7 @@
+import { getIntlayer } from "intlayer";
 import { RssIcon } from "lucide-react";
+import type { Metadata } from "next";
+import { useIntlayer } from "next-intlayer";
 
 import { DocsTocFooter } from "@/components/docs-toc-footer";
 import { Link } from "@/components/link";
@@ -7,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { getChangelogPages } from "@/lib/changelog";
 import type { ChangelogPageData } from "@/lib/changelog";
+import { localizeHref } from "@/lib/locale-href";
 import { mdxComponents } from "@/mdx-components";
 import { createPageMetadata } from "@/seo/metadata";
 
@@ -15,14 +19,24 @@ export const dynamic = "force-static";
 
 const NUMBER_OF_LATEST_PAGES = 5;
 
-export const metadata = createPageMetadata({
-  description: "Latest updates and announcements for pdfcn.",
-  ogType: "article",
-  path: ROUTES.DOCS_CHANGELOG,
-  title: "Changelog",
-});
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> => {
+  const { locale } = await params;
+  const content = getIntlayer("changelog", locale);
+
+  return createPageMetadata({
+    description: content.latestUpdatesDescription,
+    ogType: "article",
+    path: localizeHref(ROUTES.DOCS_CHANGELOG, locale),
+    title: content.changelog,
+  });
+};
 
 export default function ChangelogPage() {
+  const content = useIntlayer("changelog");
   const pages = getChangelogPages();
   const latestPages = pages.slice(0, NUMBER_OF_LATEST_PAGES);
   const olderPages = pages.slice(NUMBER_OF_LATEST_PAGES);
@@ -39,7 +53,7 @@ export default function ChangelogPage() {
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
-                  Changelog
+                  {content.changelog}
                 </h1>
                 <Button asChild size="sm" variant="secondary">
                   <a
@@ -48,12 +62,12 @@ export default function ChangelogPage() {
                     target="_blank"
                   >
                     <RssIcon />
-                    RSS
+                    {content.rss}
                   </a>
                 </Button>
               </div>
               <p className="text-muted-foreground text-[1.05rem] text-balance sm:text-base">
-                Latest updates and announcements for pdfcn.
+                {content.latestUpdatesDescription}
               </p>
             </div>
             <div className="w-full flex-1 *:data-[slot=alert]:first:mt-0">
@@ -75,7 +89,7 @@ export default function ChangelogPage() {
               {olderPages.length > 0 && (
                 <div className="mb-24 scroll-mt-24" id="more-updates">
                   <h2 className="mb-6 font-heading text-xl font-semibold tracking-tight">
-                    More Updates
+                    {content.moreUpdates}
                   </h2>
                   <div className="grid auto-rows-fr gap-3 sm:grid-cols-2">
                     {olderPages.map((page) => {
@@ -107,7 +121,7 @@ export default function ChangelogPage() {
           <div className="no-scrollbar mx-8 overflow-y-auto border-b">
             <div className="flex flex-col gap-2 p-4 pt-0 text-sm">
               <p className="sticky top-0 h-6 bg-background text-xs font-medium text-muted-foreground">
-                On This Page
+                {content.onThisPage}
               </p>
               {latestPages.map((page) => {
                 const data = page.data as ChangelogPageData;
@@ -127,7 +141,7 @@ export default function ChangelogPage() {
                   className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground"
                   href="#more-updates"
                 >
-                  More Updates
+                  {content.moreUpdates}
                 </a>
               )}
             </div>

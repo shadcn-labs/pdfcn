@@ -61,13 +61,29 @@ const nextConfig: NextConfig = {
         source: ROUTES.DOCS_THEMING,
       },
       {
+        destination: `/:locale${ROUTES.DOCS_THEMING}/takumi`,
+        permanent: true,
+        source: `/:locale${ROUTES.DOCS_THEMING}`,
+      },
+      {
         destination: ROUTES.THEME_BUILDER_TAKUMI,
         permanent: false,
         source: ROUTES.THEME_BUILDER,
       },
+      {
+        destination: `/:locale${ROUTES.THEME_BUILDER_TAKUMI}`,
+        permanent: false,
+        source: `/:locale${ROUTES.THEME_BUILDER}`,
+      },
     ];
   },
-  serverExternalPackages: ["@formepdf/core"],
+  serverExternalPackages: ["@formepdf/core", "bloodpdf"],
+  turbopack: {
+    resolveAlias: {
+      // bloodpdf's SDK references a repo-only fallback path that isn't on npm.
+      "../../dist/bloodpdf.wasm": "bloodpdf/bloodpdf.wasm",
+    },
+  },
 };
 
 const withMDX = createMDX({});

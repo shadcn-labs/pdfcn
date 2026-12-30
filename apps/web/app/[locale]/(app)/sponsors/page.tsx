@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { getStargazers } from "@/lib/github";
+import { localizeHref } from "@/lib/locale-href";
 import type { Sponsor } from "@/lib/sponsors";
 import { tiers } from "@/lib/sponsors";
 import { createPageMetadata } from "@/seo/metadata";
@@ -59,7 +60,7 @@ export const generateMetadata = async ({
 
   return createPageMetadata({
     description: content.metadataDescription,
-    path: ROUTES.SPONSOR,
+    path: localizeHref(ROUTES.SPONSOR, locale),
     title: content.metadataTitle,
   });
 };

@@ -1,5 +1,6 @@
 import { Link } from "@/components/link";
 import { ROUTES } from "@/constants/routes";
+import { source } from "@/lib/source";
 import { cn } from "@/lib/utils";
 import { BASE_NAMES, BASES, getBase } from "@/registry/bases";
 import type { BaseName } from "@/registry/bases";
@@ -38,11 +39,15 @@ export const DocsBaseSwitcher = ({
   section: string;
   className?: string;
 }) => {
+  // Some items only exist on some bases, so skip links that would 404.
+  const availableBases = BASES.filter((baseItem) =>
+    source.getPage([section, baseItem.name, ...(slug?.split("/") ?? [])])
+  );
   const activeBase = getBase(base as (typeof BASES)[number]["name"]);
 
   return (
     <div className={cn("inline-flex w-full items-center gap-6", className)}>
-      {BASES.map((baseItem) => (
+      {availableBases.map((baseItem) => (
         <Link
           key={baseItem.name}
           href={`${ROUTES.DOCS}/${section}/${baseItem.name}${slug ? `/${slug}` : ""}`}

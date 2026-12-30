@@ -283,6 +283,7 @@ export const CommandMenu = ({
       }
 
       if (
+        open &&
         e.key === "c" &&
         (e.metaKey || e.ctrlKey) &&
         copyPayload.includes("shadcn@latest")
@@ -296,7 +297,7 @@ export const CommandMenu = ({
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [copyPayload, runCommand, copyToClipboard, copyFeedback]);
+  }, [open, copyPayload, runCommand, copyToClipboard, copyFeedback]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen} sounds>
@@ -304,12 +305,12 @@ export const CommandMenu = ({
         <Button
           variant="secondary"
           className={cn(
-            "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64"
+            "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-16 md:w-40 lg:w-56 xl:w-64"
           )}
           onClick={handleOpenClick}
           {...props}
         >
-          <span className="hidden lg:inline-flex">
+          <span className="hidden truncate lg:inline">
             {content.searchDocumentation}
           </span>
           <span className="inline-flex lg:hidden">{content.search}</span>

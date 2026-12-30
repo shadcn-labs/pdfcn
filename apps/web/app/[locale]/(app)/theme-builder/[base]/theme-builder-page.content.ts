@@ -3,6 +3,16 @@ import type { Dictionary } from "intlayer";
 
 const themeBuilderPageContent = {
   content: {
+    metadataDescriptionBloodpdf: t({
+      en: "Design and export a reusable pdfcn theme with a live PDF preview powered by bloodpdf.",
+      es: "Diseña y exporta un tema pdfcn reutilizable con una vista previa de PDF en vivo impulsada por bloodpdf.",
+      fr: "Concevez et exportez un thème pdfcn réutilisable avec un aperçu PDF en direct propulsé par bloodpdf.",
+      ja: "bloodpdf を利用したリアルタイム PDF プレビューで、再利用可能な pdfcn テーマをデザイン・エクスポートしましょう。",
+      ko: "bloodpdf 기반의 실시간 PDF 미리보기로 재사용 가능한 pdfcn 테마를 디자인하고 내보내세요.",
+      pt: "Crie e exporte um tema pdfcn reutilizável com pré-visualização de PDF em tempo real, com tecnologia bloodpdf.",
+      "zh-CN":
+        "设计并导出可复用的 pdfcn 主题，通过 bloodpdf 提供实时 PDF 预览。",
+    }),
     metadataDescriptionForme: t({
       en: "Design and export a reusable pdfcn theme with a live PDF preview powered by Forme.",
       es: "Diseña y exporta un tema pdfcn reutilizable con una vista previa de PDF en vivo impulsada por Forme.",

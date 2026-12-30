@@ -1,0 +1,125 @@
+---
+title: "Link"
+description: "Clickable link styled for PDF documents."
+---
+
+<ComponentPreview base="bloodpdf" name="link" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/link
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install bloodpdf@1.5.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/link/link.tsx"
+  base="bloodpdf"
+  title="components/pdf/link/link.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/theme-provider.tsx"
+  base="bloodpdf"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/resolve-color.ts"
+  base="bloodpdf"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-primitives.tsx"
+  base="bloodpdf"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-svg.tsx"
+  base="bloodpdf"
+  title="lib/pdf-svg.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/render-pdf.tsx"
+  base="bloodpdf"
+  title="lib/render-pdf.tsx"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="bloodpdf"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="bloodpdf"
+  title="types/pdf-components.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Link } from "@/components/pdf/link";
+```
+
+```tsx
+<Link href="https://example.com">Example</Link>
+```
+
+## API Reference
+
+### Link
+
+| Prop        | Type                                | Default     |
+| ----------- | ----------------------------------- | ----------- |
+| `href`      | `string`                            | -           |
+| `align`     | `'left' \| 'center' \| 'right'`     | `'left'`    |
+| `color`     | `string`                            | -           |
+| `variant`   | `'default' \| 'muted' \| 'primary'` | `'default'` |
+| `underline` | `'always' \| 'none'`                | `'always'`  |

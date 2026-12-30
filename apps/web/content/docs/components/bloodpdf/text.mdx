@@ -1,0 +1,128 @@
+---
+title: "Text"
+description: "Body text with typography variants."
+---
+
+<ComponentPreview base="bloodpdf" name="text" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/bloodpdf/text
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install bloodpdf@1.5.0
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/text/text.tsx"
+  base="bloodpdf"
+  title="components/pdf/text/text.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/components/theme-provider.tsx"
+  base="bloodpdf"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/resolve-color.ts"
+  base="bloodpdf"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-primitives.tsx"
+  base="bloodpdf"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/pdf-svg.tsx"
+  base="bloodpdf"
+  title="lib/pdf-svg.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/bloodpdf/lib/render-pdf.tsx"
+  base="bloodpdf"
+  title="lib/render-pdf.tsx"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="bloodpdf"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="bloodpdf"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="bloodpdf"
+  title="types/pdf-components.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Text } from "@/components/pdf/text";
+```
+
+```tsx
+<Text>Hello from pdfcn</Text>
+```
+
+## API Reference
+
+### Text
+
+| Prop         | Type                                                       | Default    |
+| ------------ | ---------------------------------------------------------- | ---------- |
+| `variant`    | `'xs' \| 'sm' \| 'base' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'base'`   |
+| `align`      | `'left' \| 'center' \| 'right' \| 'justify'`               | `'left'`   |
+| `color`      | `string`                                                   | -          |
+| `weight`     | `'normal' \| 'medium' \| 'semibold' \| 'bold'`             | `'normal'` |
+| `italic`     | `boolean`                                                  | `false`    |
+| `decoration` | `'underline' \| 'line-through' \| 'none'`                  | `'none'`   |
+| `transform`  | `'uppercase' \| 'lowercase' \| 'capitalize'`               | -          |
+| `noMargin`   | `boolean`                                                  | `false`    |

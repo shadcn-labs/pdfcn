@@ -24,6 +24,12 @@ const themeSummary = (entry: (typeof THEMES)[number]) => ({
   },
 });
 
+const THEME_BUILDER_ROUTES: Record<string, string> = {
+  bloodpdf: ROUTES.THEME_BUILDER_BLOODPDF,
+  forme: ROUTES.THEME_BUILDER_FORME,
+  takumi: ROUTES.THEME_BUILDER_TAKUMI,
+};
+
 export const ListThemesTool = () => {
   useWebMCP({
     description:
@@ -97,9 +103,7 @@ export const ApplyThemeTool = () => {
       });
       const hash = new URLSearchParams({ theme: state }).toString();
       const builderBase =
-        base === "forme"
-          ? ROUTES.THEME_BUILDER_FORME
-          : ROUTES.THEME_BUILDER_TAKUMI;
+        THEME_BUILDER_ROUTES[base] ?? ROUTES.THEME_BUILDER_TAKUMI;
       const url = localizeHref(`${builderBase}#${hash}`);
 
       window.location.assign(url);
@@ -109,7 +113,7 @@ export const ApplyThemeTool = () => {
       properties: {
         base: {
           description: "PDF rendering engine (default: takumi)",
-          enum: ["takumi", "forme"],
+          enum: ["takumi", "forme", "bloodpdf"],
           type: "string",
         },
         name: {

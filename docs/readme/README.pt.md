@@ -10,7 +10,7 @@
 
 <p align="center">
   Componentes PDF gratuitos, de código aberto, prontos para usar e personalizáveis para React.<br/>
-  Copie, cole e publique. Construído sobre <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> e <a href="https://docs.formepdf.com">Forme</a>, funciona perfeitamente com <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Copie, cole e publique. Construído sobre <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a> e <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, funciona perfeitamente com <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## Recursos
 
-- ⚡ **Duas bases de renderização** — Gere PDFs com Takumi ou Forme
+- ⚡ **Três bases de renderização** — Gere PDFs com Takumi, Forme ou bloodpdf
 - 🎯 **Zero configuração** — Funciona imediatamente com padrões sensatos
 - 👀 **Pré-visualizações ao vivo** — Renderize cada componente e bloco diretamente na documentação
 - 🎨 **Totalmente personalizável** — Props sensatas e temas compartilhados; o código é seu
@@ -53,32 +53,15 @@ Por favor, não abra issues públicas para vulnerabilidades de segurança. Siga 
 
 [MIT](../../LICENSE)
 
+## Créditos
+
+- [pdfx](https://getpdfx.dev/) por [Akash](https://x.com/akashpise588), pela versão para [react-pdf](https://react-pdf.org/).
+
 ## Contribuidores
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/pdfcn)](https://github.com/shadcn-labs/pdfcn/graphs/contributors)
 
 > Feito com [contrib.rocks](https://contrib.rocks)
-
-## Patrocinadores
-
-Este projeto é orgulhosamente apoiado por:
-
-<table>
-  <tbody>
-    <tr>
-      <td><strong>Patrocinadores Gold</strong></td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://pro.reactbits.dev?utm_source=www.pdfcn.dev&utm_campaign=github_readme&utm_medium=sponsor">
-          <img src="../../public/sponsors/reactbitpro.svg" alt="React Bits Pro" height="48" />
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-> Achou este projeto útil? [Patrocine-nos](https://pdfcn.vercel.app/sponsor) para ajudar com suporte e manutenção.
 
 ## Estatísticas
 

@@ -13,34 +13,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { TOP_LEVEL_SECTIONS } from "@/constants/nav";
+import { TOP_LEVEL_SECTION_KEYS, TOP_LEVEL_SECTIONS } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
 import { useFeedback } from "@/hooks/use-feedback";
 import { getCurrentBase, getTreeGroups } from "@/lib/page-tree";
 import { cn } from "@/lib/utils";
-
-const TOP_LEVEL_SECTION_KEYS: Record<
-  string,
-  | "introduction"
-  | "installation"
-  | "components"
-  | "blocks"
-  | "theming"
-  | "mcp"
-  | "registry"
-  | "llmsTxt"
-  | "changelog"
-> = {
-  Blocks: "blocks",
-  Changelog: "changelog",
-  Components: "components",
-  Installation: "installation",
-  Introduction: "introduction",
-  MCP: "mcp",
-  Registry: "registry",
-  Theming: "theming",
-  "llms.txt": "llmsTxt",
-};
 
 const MobileLink = ({
   href,

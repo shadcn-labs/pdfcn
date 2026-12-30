@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ThemeBuilder } from "@/components/theme-builder/theme-builder";
+import { localizeHref } from "@/lib/locale-href";
 import { BASE_NAMES } from "@/registry/bases";
 import type { BaseName } from "@/registry/bases";
 import { createPageMetadata } from "@/seo/metadata";
@@ -22,11 +23,12 @@ export const generateMetadata = async ({
   const content = getIntlayer("theme-builder-page", locale);
 
   return createPageMetadata({
-    description:
-      base === "forme"
-        ? content.metadataDescriptionForme
-        : content.metadataDescriptionTakumi,
-    path: `/theme-builder/${base}`,
+    description: {
+      bloodpdf: content.metadataDescriptionBloodpdf,
+      forme: content.metadataDescriptionForme,
+      takumi: content.metadataDescriptionTakumi,
+    }[base],
+    path: localizeHref(`/theme-builder/${base}`, locale),
     title: content.metadataTitle,
   });
 };

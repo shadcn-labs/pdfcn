@@ -1,10 +1,11 @@
 import { isMarkdownPreferred, rewritePath } from "fumadocs-core/negotiation";
-import { intlayerProxy, multipleProxies } from "next-intlayer/proxy";
+import { intlayerProxy } from "next-intlayer/proxy";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import { ROUTES } from "@/constants/routes";
 import { docsContentRoute, homeContentRoute } from "@/lib/docs";
+import { i18n } from "@/lib/i18n";
 
 const { rewrite: rewriteDocs } = rewritePath(
   `${ROUTES.DOCS}{/*path}`,
@@ -15,37 +16,52 @@ const { rewrite: rewriteSuffix } = rewritePath(
   `${docsContentRoute}{/*path}/content.md`
 );
 
-const docsMarkdownProxy = (request: NextRequest) => {
+const LOCALE_PREFIX = new RegExp(`^/(?:${i18n.languages.join("|")})(?=/|$)`);
+
+const rewriteMarkdown = (request: NextRequest) => {
+  const pathname =
+    request.nextUrl.pathname.replace(LOCALE_PREFIX, "") || ROUTES.HOME;
+  const suffixPath = rewriteSuffix(pathname);
+
+  if (suffixPath) {
+    return NextResponse.rewrite(new URL(suffixPath, request.nextUrl));
+  }
+
+  if (!isMarkdownPreferred(request)) {
+    return null;
+  }
+
   if (
-    request.nextUrl.pathname === ROUTES.HOME &&
-    (request.method === "GET" || request.method === "HEAD") &&
-    isMarkdownPreferred(request)
+    pathname === ROUTES.HOME &&
+    (request.method === "GET" || request.method === "HEAD")
   ) {
-    const url = request.nextUrl.clone();
-    url.pathname = homeContentRoute;
-
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(new URL(homeContentRoute, request.nextUrl));
   }
 
-  const result = rewriteSuffix(request.nextUrl.pathname);
-  if (result) {
-    return NextResponse.rewrite(new URL(result, request.nextUrl));
-  }
+  const docsPath = rewriteDocs(pathname);
 
-  if (isMarkdownPreferred(request)) {
-    const result2 = rewriteDocs(request.nextUrl.pathname);
-
-    if (result2) {
-      return NextResponse.rewrite(new URL(result2, request.nextUrl));
-    }
-  }
-
-  return NextResponse.next();
+  return docsPath
+    ? NextResponse.rewrite(new URL(docsPath, request.nextUrl))
+    : null;
 };
 
-export default multipleProxies([intlayerProxy, docsMarkdownProxy]);
+const proxy = (request: NextRequest) => {
+  const markdown = rewriteMarkdown(request);
+
+  if (markdown) {
+    return markdown;
+  }
+
+  return request.nextUrl.pathname.endsWith(".md")
+    ? NextResponse.next()
+    : intlayerProxy(request);
+};
+
+export default proxy;
 
 export const config = {
-  matcher:
+  matcher: [
     "/((?!api|static|assets|robots|sitemap|sw|service-worker|manifest|.*\\..*|_next).*)",
+    "/(.*\\.md)",
+  ],
 };

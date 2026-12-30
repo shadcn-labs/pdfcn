@@ -10,7 +10,7 @@
 
 <p align="center">
   Composants PDF gratuits, open source, prêts à l'emploi et personnalisables pour React.<br/>
-  Copiez, collez et déployez. Construit sur <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> et <a href="https://docs.formepdf.com">Forme</a>, fonctionne parfaitement avec <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Copiez, collez et déployez. Construit sur <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a> et <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, fonctionne parfaitement avec <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## Fonctionnalités
 
-- ⚡ **Deux bases de rendu** — Générez des PDF avec Takumi ou Forme
+- ⚡ **Trois bases de rendu** — Générez des PDF avec Takumi, Forme ou bloodpdf
 - 🎯 **Zéro configuration** — Fonctionne immédiatement avec des valeurs par défaut sensées
 - 👀 **Aperçus en direct** — Affichez chaque composant et bloc directement dans la documentation
 - 🎨 **Entièrement personnalisable** — Props sensées et thèmes partagés ; le code vous appartient
@@ -53,32 +53,15 @@ Merci de ne pas ouvrir d'issues publiques pour les vulnérabilités de sécurit�
 
 [MIT](../../LICENSE)
 
+## Crédits
+
+- [pdfx](https://getpdfx.dev/) par [Akash](https://x.com/akashpise588), pour la version [react-pdf](https://react-pdf.org/).
+
 ## Contributeurs
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/pdfcn)](https://github.com/shadcn-labs/pdfcn/graphs/contributors)
 
 > Réalisé avec [contrib.rocks](https://contrib.rocks)
-
-## Sponsors
-
-Ce projet est fièrement soutenu par :
-
-<table>
-  <tbody>
-    <tr>
-      <td><strong>Sponsors Gold</strong></td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://pro.reactbits.dev?utm_source=www.pdfcn.dev&utm_campaign=github_readme&utm_medium=sponsor">
-          <img src="../../public/sponsors/reactbitpro.svg" alt="React Bits Pro" height="48" />
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-> Ce projet vous est utile ? [Sponsorisez-nous](https://pdfcn.vercel.app/sponsor) pour nous aider avec le support et la maintenance.
 
 ## Statistiques
 

@@ -10,7 +10,7 @@
 
 <p align="center">
   Componentes PDF para React gratuitos, de código abierto, listos para usar y personalizables.<br/>
-  Copia, pega y publica. Construido sobre <a href="https://takumi.kane.tw/docs/pdf">Takumi</a> y <a href="https://docs.formepdf.com">Forme</a>, funciona a la perfección con <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Copia, pega y publica. Construido sobre <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a> y <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, funciona a la perfección con <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## Características
 
-- ⚡ **Dos motores de renderizado** — Genera PDFs con Takumi o Forme
+- ⚡ **Tres motores de renderizado** — Genera PDFs con Takumi, Forme o bloodpdf
 - 🎯 **Sin configuración** — Funciona de inmediato con valores predeterminados razonables
 - 👀 **Vistas previas en vivo** — Renderiza cada componente y bloque directamente en la documentación
 - 🎨 **Totalmente personalizable** — Props sensatos y temas compartidos; el código es tuyo
@@ -53,32 +53,15 @@ Por favor, no abras issues públicos para vulnerabilidades de seguridad. Sigue [
 
 [MIT](../../LICENSE)
 
+## Créditos
+
+- [pdfx](https://getpdfx.dev/) de [Akash](https://x.com/akashpise588), por la versión para [react-pdf](https://react-pdf.org/).
+
 ## Colaboradores
 
 [![Contributors](https://contrib.rocks/image?repo=shadcn-labs/pdfcn)](https://github.com/shadcn-labs/pdfcn/graphs/contributors)
 
 > Hecho con [contrib.rocks](https://contrib.rocks)
-
-## Patrocinadores
-
-Este proyecto cuenta con el orgulloso apoyo de:
-
-<table>
-  <tbody>
-    <tr>
-      <td><strong>Patrocinadores oro</strong></td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://pro.reactbits.dev?utm_source=www.pdfcn.dev&utm_campaign=github_readme&utm_medium=sponsor">
-          <img src="../../public/sponsors/reactbitpro.svg" alt="React Bits Pro" height="48" />
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-> ¿Te resulta útil este proyecto? [Patrocínanos](https://pdfcn.vercel.app/sponsor) para ayudar con el soporte y el mantenimiento.
 
 ## Estadísticas
 
