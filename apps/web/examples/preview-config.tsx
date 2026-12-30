@@ -6,9 +6,9 @@ import { pointToCssPixel } from "@/registry/bases/takumi/lib/pdf-primitives";
 const DEFAULT_MARGIN = 40;
 
 const BLOCK_NAMES = new Set([
-  "cover-letter",
   "event-agenda",
   "event-ticket",
+  "cover-letter",
   "gift-certificate",
   "invoice-classic",
   "invoice-consultant",

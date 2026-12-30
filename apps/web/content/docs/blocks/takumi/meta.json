@@ -3,6 +3,7 @@
     "index",
     "gift-certificate",
     "event-agenda",
+    "cover-letter",
     "event-ticket",
     "invoice-classic",
     "invoice-consultant",
@@ -21,7 +22,7 @@
     "report-security",
     "shipping-label",
     "work-order",
-    "cover-letter"
+    "resume"
   ],
   "title": "Takumi"
 }
