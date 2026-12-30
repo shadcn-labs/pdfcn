@@ -1669,10 +1669,6 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
-      "description": "Business Letter PDF block (takumi)",
-      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
-      "description": "Project Proposal PDF block (takumi)",
-      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Quarterly Report PDF block (takumi)",
       "files": [
         {
@@ -1703,8 +1699,8 @@
       "type": "registry:block"
     },
     {
-      "dependencies": ["@formepdf/react", "@formepdf/core"],
-      "description": "Theme provider for the forme base",
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Project Proposal PDF block (takumi)",
       "files": [
         {
           "path": "registry/bases/takumi/blocks/project-proposal/project-proposal.tsx",
@@ -1731,8 +1727,8 @@
       "type": "registry:block"
     },
     {
-      "dependencies": ["@formepdf/react", "@formepdf/core"],
-      "description": "Theme provider for the forme base",
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Business Letter PDF block (takumi)",
       "files": [
         {
           "path": "registry/bases/takumi/blocks/business-letter/business-letter.tsx",
@@ -1919,7 +1915,6 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
-      "description": "Card PDF component (forme)",
       "description": "Code PDF component (forme)",
       "files": [
         {
@@ -1950,7 +1945,7 @@
     },
     {
       "dependencies": ["@formepdf/react", "@formepdf/core"],
-      "description": "Data Table PDF component (forme)",
+      "description": "Card PDF component (forme)",
       "files": [
         {
           "path": "registry/bases/forme/components/card/card.tsx",

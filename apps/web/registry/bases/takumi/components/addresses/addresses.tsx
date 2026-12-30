@@ -25,7 +25,10 @@ const renderAddressColumn = (
   columnKey: string,
   columnStyle?: Style
 ): React.ReactElement => (
-  <View key={columnKey} style={columnStyle ? [styles.column, columnStyle] : styles.column}>
+  <View
+    key={columnKey}
+    style={columnStyle ? [styles.column, columnStyle] : styles.column}
+  >
     <PDFText style={[styles.label, { color: accent }]}>
       {label.toUpperCase()}
     </PDFText>
@@ -33,7 +36,9 @@ const renderAddressColumn = (
       {splitLines(address).map((line, index) => (
         <PDFText
           key={
-            line ? `${columnKey}-line-${index}-${line}` : `${columnKey}-blank-${index}`
+            line
+              ? `${columnKey}-line-${index}-${line}`
+              : `${columnKey}-blank-${index}`
           }
           style={styles.addressText}
         >

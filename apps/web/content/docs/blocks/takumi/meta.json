@@ -1,10 +1,12 @@
 {
   "pages": [
     "index",
+    "business-letter",
     "certificate",
-    "gift-certificate",
+    "cover-letter",
     "event-agenda",
     "event-ticket",
+    "gift-certificate",
     "invoice-classic",
     "invoice-consultant",
     "invoice-corporate",
@@ -16,23 +18,17 @@
     "meeting-minutes",
     "packing-slip",
     "press-release",
+    "project-proposal",
+    "quarterly-report",
     "quote-estimate",
     "receipt",
     "report-financial",
     "report-marketing",
     "report-operations",
     "report-security",
-    "shipping-label",
-    "work-order",
-    "business-letter",
-    "work-order",
     "resume",
-    "work-order",
-    "cover-letter",
-    "work-order",
-    "project-proposal",
-        "work-order",
-    "quarterly-report"
+    "shipping-label",
+    "work-order"
   ],
   "title": "Takumi"
 }

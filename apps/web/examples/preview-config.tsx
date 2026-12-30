@@ -7,8 +7,8 @@ const DEFAULT_MARGIN = 40;
 
 const BLOCK_NAMES = new Set([
   "business-letter",
-  "cover-letter",
   "certificate",
+  "cover-letter",
   "event-agenda",
   "event-ticket",
   "gift-certificate",
@@ -23,9 +23,9 @@ const BLOCK_NAMES = new Set([
   "meeting-minutes",
   "packing-slip",
   "press-release",
-  "quote-estimate",
   "project-proposal",
   "quarterly-report",
+  "quote-estimate",
   "receipt",
   "report-financial",
   "report-marketing",

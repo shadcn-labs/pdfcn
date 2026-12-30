@@ -35,7 +35,10 @@ const sampleData: QuarterlyReportProps = {
     title: "Customers by region",
   },
   company: "Aurora Analytics",
-  highlights: ["Enterprise plan launched in July.", "Three new partners in APAC."],
+  highlights: [
+    "Enterprise plan launched in July.",
+    "Three new partners in APAC.",
+  ],
   priorities: [
     { label: "Self-serve onboarding", value: 70 },
     { label: "SOC 2 Type II", value: 45 },
@@ -121,9 +124,7 @@ const QuarterlyReportContent = ({ data }: { data: QuarterlyReportProps }) => {
   const hasHighlights = (data.highlights ?? []).length > 0;
   const hasWatchList = (data.watchList ?? []).length > 0;
   const hasPriorities = (data.priorities ?? []).length > 0;
-  const footerCenter = [data.company, data.quarter]
-    .filter(Boolean)
-    .join(" · ");
+  const footerCenter = [data.company, data.quarter].filter(Boolean).join(" · ");
 
   return (
     <Document title={`${data.quarter} / Quarterly business review`}>
