@@ -27,6 +27,7 @@ const BLOCK_NAMES = new Set([
   "report-financial",
   "report-marketing",
   "report-operations",
+  "quarterly-report",
   "report-security",
   "resume",
   "shipping-label",
