@@ -21,6 +21,7 @@ const BLOCK_NAMES = new Set([
   "medical-intake-form",
   "meeting-minutes",
   "packing-slip",
+  "project-proposal",
   "press-release",
   "quote-estimate",
   "report-financial",
