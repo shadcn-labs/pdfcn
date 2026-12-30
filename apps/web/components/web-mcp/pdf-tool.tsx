@@ -21,6 +21,7 @@ const BLOCK_NAMES = [
   "packing-slip",
   "press-release",
   "quote-estimate",
+  "receipt",
   "report-financial",
   "report-marketing",
   "report-operations",

@@ -82,6 +82,7 @@ import forme_press_release from "@/examples/forme/press-release";
 import forme_progress from "@/examples/forme/progress";
 import forme_qrcode from "@/examples/forme/qrcode";
 import forme_quote from "@/examples/forme/quote";
+import forme_receipt from "@/examples/forme/receipt";
 import forme_report_financial from "@/examples/forme/report-financial";
 import forme_report_marketing from "@/examples/forme/report-marketing";
 import forme_report_operations from "@/examples/forme/report-operations";
@@ -142,6 +143,7 @@ import takumi_quarterly_report from "@/examples/takumi/quarterly-report";
 import takumi_qrcode from "@/examples/takumi/qrcode";
 import takumi_quote from "@/examples/takumi/quote";
 import takumi_quote_estimate from "@/examples/takumi/quote-estimate";
+import takumi_receipt from "@/examples/takumi/receipt";
 import takumi_report_financial from "@/examples/takumi/report-financial";
 import takumi_report_marketing from "@/examples/takumi/report-marketing";
 import takumi_report_operations from "@/examples/takumi/report-operations";
@@ -250,6 +252,7 @@ export const demos: Record<BaseName, DemoMap> = {
     progress: forme_progress,
     qrcode: forme_qrcode,
     quote: forme_quote,
+    receipt: forme_receipt,
     "report-financial": forme_report_financial,
     "report-marketing": forme_report_marketing,
     "report-operations": forme_report_operations,
@@ -312,6 +315,7 @@ export const demos: Record<BaseName, DemoMap> = {
     qrcode: takumi_qrcode,
     quote: takumi_quote,
     "quote-estimate": takumi_quote_estimate,
+    receipt: takumi_receipt,
     "report-financial": takumi_report_financial,
     "report-marketing": takumi_report_marketing,
     "report-operations": takumi_report_operations,
