@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { Link } from "@/components/link";
 import { ROUTES } from "@/constants/routes";
 import { source } from "@/lib/source";
 import { cn } from "@/lib/utils";

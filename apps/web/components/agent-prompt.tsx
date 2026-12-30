@@ -2,6 +2,7 @@
 
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useIntlayer } from "next-intlayer";
 
 import { motionIconProps } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ const installCommand = `npx shadcn@latest add ${SITE.REGISTRY}/takumi/text`;
 const agentInstallPrompt = `Read the pdfcn agent instructions at ${FALLBACK_SITE_ORIGIN}${ROUTES.LLMS}, then install pdfcn in this project. Use the Takumi renderer by default (components under ${SITE.REGISTRY}/takumi/*); use Forme (${SITE.REGISTRY}/forme/*) only if the project already uses @formepdf/react or the user asks for it. Run ${installCommand}. Then add a basic example that renders a Document and Page from "@/components/pdf/pdf-primitives", wraps the content in PdfcnThemeProvider from "@/components/pdf/theme-provider", and uses Text from "@/components/pdf/text". For complete documents, install a block such as ${SITE.REGISTRY}/takumi/invoice-minimal instead of building from scratch. Preserve the existing Tailwind CSS and shadcn/ui setup. Do not manually rewrite registry components unless the command fails; if it fails, inspect ${FALLBACK_SITE_ORIGIN}/r/takumi/text.json and install the listed dependencies.`;
 
 export const AgentPrompt = ({ className }: { className?: string }) => {
+  const content = useIntlayer("agent-prompt");
   const { copyToClipboard, isCopied } = useCopyToClipboard({ timeout: 2500 });
 
   const handleCopy = async () => {
@@ -50,9 +52,7 @@ export const AgentPrompt = ({ className }: { className?: string }) => {
           </motion.span>
         )}
       </AnimatePresence>
-      {isCopied
-        ? "Copied — paste into your agent"
-        : "Copy prompt for your agent"}
+      {isCopied ? content.copied : content.copy}
     </Button>
   );
 };

@@ -8,9 +8,11 @@ import {
   DollarSignIcon,
   FileTextIcon,
 } from "lucide-react";
+import { useIntlayer } from "next-intlayer";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useLocalizedHref } from "@/components/link";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -165,7 +167,9 @@ export const CommandMenu = ({
   navItems: { href: string; label: string }[];
   tree: PageTreeRoot;
 }) => {
+  const content = useIntlayer("command-menu");
   const router = useRouter();
+  const localizeHref = useLocalizedHref();
   const pathname = usePathname();
   const isMac = useIsMac();
   const [packageManager] = usePackageManager();
@@ -242,7 +246,7 @@ export const CommandMenu = ({
         keywords={buildDocPageKeywords(parsed, url, breadcrumb)}
         value={[...breadcrumb, title].filter(Boolean).join(" ")}
         onHighlight={() => handleDocPageHighlight({ name: title, url })}
-        onSelect={() => runCommand(() => router.push(url))}
+        onSelect={() => runCommand(() => router.push(localizeHref(url)))}
       >
         <DocPageLeadingIcon parsed={parsed} />
         {title}
@@ -301,13 +305,15 @@ export const CommandMenu = ({
         <Button
           variant="secondary"
           className={cn(
-            "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-12 md:w-40 lg:w-56 xl:w-64"
+            "bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start pl-2.5 font-normal shadow-none sm:pr-16 md:w-40 lg:w-56 xl:w-64"
           )}
           onClick={handleOpenClick}
           {...props}
         >
-          <span className="hidden lg:inline-flex">Search documentation...</span>
-          <span className="inline-flex lg:hidden">Search...</span>
+          <span className="hidden truncate lg:inline">
+            {content.searchDocumentation}
+          </span>
+          <span className="inline-flex lg:hidden">{content.search}</span>
           <div className="absolute top-1.5 right-1.5 hidden gap-1 sm:flex">
             <Kbd>{isMac ? "⌘" : "Ctrl"}</Kbd>
             <Kbd className="aspect-square">K</Kbd>
@@ -319,20 +325,23 @@ export const CommandMenu = ({
         className="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800"
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Search documentation...</DialogTitle>
-          <DialogDescription>Search for a command to run...</DialogDescription>
+          <DialogTitle>{content.searchDocumentation}</DialogTitle>
+          <DialogDescription>{content.searchForCommand}</DialogDescription>
         </DialogHeader>
         <Command
           className="**:data-[slot=command-input-wrapper]:bg-input/50 **:data-[slot=command-input-wrapper]:border-input rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border"
           filter={handleFilter}
         >
-          <CommandInput placeholder="Search documentation..." />
+          <CommandInput placeholder={String(content.searchDocumentation)} />
           <CommandList className="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
             <CommandEmpty className="text-muted-foreground py-12 text-center text-sm">
-              No results found.
+              {content.noResultsFound}
             </CommandEmpty>
             {navItems && navItems.length > 0 && (
-              <CommandGroup heading="Pages" className={GROUP_HEADING_CLS}>
+              <CommandGroup
+                heading={String(content.pages)}
+                className={GROUP_HEADING_CLS}
+              >
                 {navItems.map((item) => (
                   <CommandMenuItem
                     key={item.href}
@@ -342,7 +351,9 @@ export const CommandMenu = ({
                       setShowGoToPage(true);
                       setCopyPayload("");
                     }}
-                    onSelect={() => runCommand(() => router.push(item.href))}
+                    onSelect={() =>
+                      runCommand(() => router.push(localizeHref(item.href)))
+                    }
                   >
                     <ArrowRightIcon />
                     {item.label}
@@ -375,7 +386,7 @@ export const CommandMenu = ({
               <CornerDownLeftIcon />
             </Kbd>{" "}
             {showGoToPage ? (
-              <span className="min-w-0 truncate">Go to Page</span>
+              <span className="min-w-0 truncate">{content.goToPage}</span>
             ) : null}
           </div>
           {copyPayload && (

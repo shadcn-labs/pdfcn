@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import type { Variants } from "motion/react";
+import { useIntlayer } from "next-intlayer";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
@@ -22,7 +23,7 @@ import { LogoMark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { LINK } from "@/constants/links";
-import { SITE, UTM_PARAMS } from "@/constants/site";
+import { UTM_PARAMS } from "@/constants/site";
 import { useSubscribePrompt } from "@/hooks/use-subscribe-prompt";
 import { trackEvent } from "@/lib/events";
 import { subscribeToShadcnWeekly } from "@/lib/subscribe";
@@ -89,6 +90,7 @@ const focusOnMount = (node: HTMLElement | null) => {
  */
 export const SubscribePrompt = () => {
   const pathname = usePathname();
+  const content = useIntlayer("subscribe-prompt");
   const { dismiss, open } = useSubscribePrompt();
   const [view, setView] = useState<"main" | "weekly">("main");
   const [direction, setDirection] = useState(1);
@@ -171,7 +173,7 @@ export const SubscribePrompt = () => {
 
     if (!value) {
       setStatus("error");
-      setMessage("Enter your email address.");
+      setMessage(content.enterEmail.value);
       return;
     }
 
@@ -206,14 +208,13 @@ export const SubscribePrompt = () => {
           id="subscribe-prompt-title"
           className="text-[17px] font-semibold tracking-tight text-balance"
         >
-          Liking {SITE.NAME} so far?
+          {content.title}
         </h2>
         <p
           id="subscribe-prompt-description"
           className="text-muted-foreground text-sm text-pretty"
         >
-          Star the repo and follow Shadcn Labs on X for new components and
-          releases.
+          {content.intro}
         </p>
       </div>
 
@@ -223,10 +224,10 @@ export const SubscribePrompt = () => {
             href={addQueryParams(LINK.GITHUB, UTM_PARAMS.SOURCE)}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Star ${SITE.NAME} on GitHub`}
+            aria-label={content.starLabel.value}
           >
             <GithubIcon aria-hidden="true" className="size-4" />
-            Star
+            {content.star}
           </a>
         </Button>
         <Button asChild variant="outline" className="justify-center">
@@ -234,10 +235,10 @@ export const SubscribePrompt = () => {
             href={addQueryParams(LINK.X_SHADCN_LABS, UTM_PARAMS.SOURCE)}
             target="_blank"
             rel="noreferrer"
-            aria-label="Follow Shadcn Labs on X"
+            aria-label={content.followLabel.value}
           >
             <XBrandIcon aria-hidden="true" className="size-3.5" />
-            Follow
+            {content.follow}
           </a>
         </Button>
       </div>
@@ -256,10 +257,10 @@ export const SubscribePrompt = () => {
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[15px] leading-tight font-semibold">
-            Get Shadcn Weekly
+            {content.getWeekly}
           </span>
           <span className="text-[13px] leading-snug text-white/80">
-            The best of shadcn, every Monday
+            {content.bestOfShadcn}
           </span>
         </span>
         <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
@@ -297,22 +298,22 @@ export const SubscribePrompt = () => {
               tabIndex={-1}
               className="text-[17px] font-semibold tracking-tight text-balance outline-none"
             >
-              Thanks for subscribing!
+              {content.thanks}
             </h2>
             <span
               id="subscribe-prompt-description"
               className="text-muted-foreground text-sm text-balance"
             >
-              We&apos;ve sent you an email to{" "}
+              {content.confirmBefore}{" "}
               <strong className="text-foreground font-medium">
-                confirm your address
+                {content.confirmStrong}
               </strong>
-              . If you don&apos;t see it, check your spam.
+              {content.confirmAfter}
             </span>
           </output>
           <Button asChild variant="outline" className="w-full">
             <a href={latestIssueUrl} target="_blank" rel="noreferrer">
-              Read the latest issue
+              {content.readLatest}
             </a>
           </Button>
         </>
@@ -323,22 +324,22 @@ export const SubscribePrompt = () => {
               id="subscribe-prompt-title"
               className="text-[17px] font-semibold tracking-tight text-balance"
             >
-              The best of shadcn, every Monday
+              {content.bestOfShadcn}
             </h2>
             <p
               id="subscribe-prompt-description"
               className="text-muted-foreground text-sm text-pretty"
             >
-              News, tutorials and tools from the ecosystem. See the{" "}
+              {content.newsBefore}{" "}
               <a
                 href={latestIssueUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="font-medium underline underline-offset-4"
               >
-                latest issue
+                {content.latestIssue}
               </a>
-              .
+              {content.newsAfter}
             </p>
           </div>
           <form className="flex flex-col gap-2" onSubmit={handleSubmit}>
@@ -360,7 +361,7 @@ export const SubscribePrompt = () => {
               autoComplete="email"
               inputMode="email"
               placeholder="you@example.com"
-              aria-label="Email address for Shadcn Weekly"
+              aria-label={content.emailLabel.value}
               aria-invalid={status === "error"}
               disabled={status === "loading"}
               value={email}
@@ -387,10 +388,10 @@ export const SubscribePrompt = () => {
               {status === "loading" ? (
                 <>
                   <Loader2Icon aria-hidden="true" className="animate-spin" />
-                  Subscribing
+                  {content.subscribing}
                 </>
               ) : (
-                "Subscribe"
+                content.subscribe
               )}
             </Button>
             {status === "error" && message ? (
@@ -402,7 +403,7 @@ export const SubscribePrompt = () => {
               </p>
             ) : (
               <p className="text-muted-foreground -mt-1 text-center text-xs">
-                Free, no spam, unsubscribe anytime.
+                {content.freeNoSpam}
               </p>
             )}
           </form>
@@ -439,7 +440,7 @@ export const SubscribePrompt = () => {
             {view === "weekly" ? (
               <button
                 type="button"
-                aria-label="Back"
+                aria-label={content.back.value}
                 onClick={showMain}
                 disabled={status === "loading"}
                 className={cn(cornerButton, "left-3 disabled:opacity-50")}
@@ -449,7 +450,7 @@ export const SubscribePrompt = () => {
             ) : null}
             <button
               type="button"
-              aria-label="Dismiss"
+              aria-label={content.dismiss.value}
               onClick={dismiss}
               className={cn(cornerButton, "right-3")}
             >

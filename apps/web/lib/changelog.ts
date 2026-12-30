@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { DOCS_DIR } from "@/lib/docs";
+import { i18n } from "@/lib/i18n";
 import { source } from "@/lib/source";
 
 export interface ChangelogPageData {
@@ -58,7 +59,7 @@ export const getDateFromFile = (slugs: string[]) => {
 
 export const getChangelogPages = () =>
   source
-    .getPages()
+    .getPages(i18n.defaultLanguage)
     .filter((page) => page.slugs[0] === "changelog" && page.slugs.length > 1)
     .map((page) => ({
       ...page,

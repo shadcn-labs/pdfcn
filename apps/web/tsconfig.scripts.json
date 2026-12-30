@@ -11,6 +11,6 @@
     "allowImportingTsExtensions": true,
     "strictNullChecks": true
   },
-  "include": ["scripts/**/*.ts", "scripts/**/*.mts"],
+  "include": ["scripts/**/*.ts", "scripts/**/*.mts", "./.intlayer/**/*.ts"],
   "exclude": ["node_modules"]
 }

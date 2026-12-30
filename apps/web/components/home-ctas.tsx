@@ -1,17 +1,19 @@
 "use client";
 
-import Link from "next/link";
+import { useIntlayer } from "next-intlayer";
 import { useCallback, useRef } from "react";
 
 import { ArrowRightIcon } from "@/components/animated-icons/arrow-right";
 import type { ArrowRightIconHandle } from "@/components/animated-icons/arrow-right";
 import { ComponentIcon } from "@/components/animated-icons/component";
 import type { ComponentIconHandle } from "@/components/animated-icons/component";
+import { Link } from "@/components/link";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
 const GetStartedButton = () => {
+  const content = useIntlayer("home-ctas");
   const arrowRightRef = useRef<ArrowRightIconHandle>(null);
 
   const handleMouseEnter = useCallback(() => {
@@ -31,7 +33,7 @@ const GetStartedButton = () => {
       onMouseLeave={handleMouseLeave}
     >
       <Link href={ROUTES.DOCS_INSTALLATION} transitionTypes={["nav-forward"]}>
-        Get Started
+        {content.getStarted}
         <ArrowRightIcon className="hidden sm:inline" ref={arrowRightRef} />
       </Link>
     </Button>
@@ -39,6 +41,7 @@ const GetStartedButton = () => {
 };
 
 const BrowseComponentsButton = () => {
+  const content = useIntlayer("home-ctas");
   const componentIconRef = useRef<ComponentIconHandle>(null);
 
   const handleMouseEnter = useCallback(() => {
@@ -64,7 +67,7 @@ const BrowseComponentsButton = () => {
           ref={componentIconRef}
           size={22}
         />
-        Browse Components
+        {content.browseComponents}
       </Link>
     </Button>
   );

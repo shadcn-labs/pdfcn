@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { markdownResponse } from "@/lib/api";
+import { i18n } from "@/lib/i18n";
 import { getLLMText, getPageMarkdownUrl, source } from "@/lib/source";
 
 export const revalidate = false;
@@ -29,7 +30,6 @@ export const HEAD = (
 ) => docsMarkdown(context, false);
 
 export const generateStaticParams = () =>
-  source.getPages().map((page) => ({
-    lang: page.locale,
+  source.getPages(i18n.defaultLanguage).map((page) => ({
     slug: getPageMarkdownUrl(page).segments,
   }));

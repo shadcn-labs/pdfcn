@@ -23,7 +23,7 @@ export const ROUTES = {
   ROBOTS: "/robots.txt",
   RSS: "/rss.xml",
   SITEMAP: "/sitemap.xml",
-  SPONSOR: "/sponsor",
+  SPONSOR: "/sponsors",
   SUBSCRIBE: "/api/subscribe",
   THEME_BUILDER: "/theme-builder",
   THEME_BUILDER_BLOODPDF: "/theme-builder/bloodpdf",

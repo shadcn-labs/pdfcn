@@ -5,6 +5,10 @@
 <h1 align="center">pdfcn</h1>
 
 <p align="center">
+  <sub><a href="docs/readme/README.zh-CN.md">中文</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pt.md">Português</a></sub>
+</p>
+
+<p align="center">
   Free & open-source, ready-to-use, customizable PDF components for React.<br/>
   Copy, paste, and ship. Built on <a href="https://takumi.kane.tw/docs/pdf">Takumi</a>, <a href="https://docs.formepdf.com">Forme</a>, and <a href="https://github.com/ilyasakin/bloodpdf">bloodpdf</a>, works seamlessly with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
 </p>

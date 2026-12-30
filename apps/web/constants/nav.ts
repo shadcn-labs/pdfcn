@@ -71,3 +71,27 @@ export const TOP_LEVEL_SECTIONS = [
   { href: ROUTES.LLMS, name: "llms.txt" },
   { href: ROUTES.DOCS_CHANGELOG, name: "Changelog" },
 ];
+
+/** Maps a section name to its key in the `mobile-nav` dictionary. */
+export const TOP_LEVEL_SECTION_KEYS: Record<
+  string,
+  | "introduction"
+  | "installation"
+  | "components"
+  | "blocks"
+  | "theming"
+  | "mcp"
+  | "registry"
+  | "llmsTxt"
+  | "changelog"
+> = {
+  Blocks: "blocks",
+  Changelog: "changelog",
+  Components: "components",
+  Installation: "installation",
+  Introduction: "introduction",
+  MCP: "mcp",
+  Registry: "registry",
+  Theming: "theming",
+  "llms.txt": "llmsTxt",
+};
