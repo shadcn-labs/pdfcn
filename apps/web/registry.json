@@ -1142,6 +1142,37 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
+      "description": "Quarterly Report PDF block (takumi)",
+      "files": [
+        {
+          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quarterly-report/quarterly-report.tsx"
+        },
+        {
+          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/quarterly-report/quarterly-report.types.ts"
+        }
+      ],
+      "name": "takumi/quarterly-report",
+      "registryDependencies": [
+        "@pdfcn/takumi/utils",
+        "@pdfcn/takumi/graph",
+        "@pdfcn/takumi/keep-together",
+        "@pdfcn/takumi/list",
+        "@pdfcn/takumi/page-footer",
+        "@pdfcn/takumi/page-header",
+        "@pdfcn/takumi/page-number",
+        "@pdfcn/takumi/section",
+        "@pdfcn/takumi/stack",
+        "@pdfcn/takumi/text"
+      ],
+      "title": "Quarterly Report",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
       "description": "Medical Intake Form PDF block (takumi)",
       "files": [
         {
@@ -1508,33 +1539,28 @@
     },
     {
       "dependencies": ["takumi-pdf", "@takumi-rs/helpers"],
-      "description": "Quarterly Report PDF block (takumi)",
+      "description": "Resume PDF block (takumi)",
       "files": [
         {
-          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.tsx",
+          "path": "registry/bases/takumi/blocks/resume/resume.tsx",
           "type": "registry:block",
-          "target": "components/pdf/blocks/quarterly-report/quarterly-report.tsx"
+          "target": "components/pdf/blocks/resume/resume.tsx"
         },
         {
-          "path": "registry/bases/takumi/blocks/quarterly-report/quarterly-report.types.ts",
+          "path": "registry/bases/takumi/blocks/resume/resume.types.ts",
           "type": "registry:block",
-          "target": "components/pdf/blocks/quarterly-report/quarterly-report.types.ts"
+          "target": "components/pdf/blocks/resume/resume.types.ts"
         }
       ],
-      "name": "takumi/quarterly-report",
+      "name": "takumi/resume",
       "registryDependencies": [
         "@pdfcn/takumi/utils",
-        "@pdfcn/takumi/graph",
-        "@pdfcn/takumi/keep-together",
-        "@pdfcn/takumi/list",
-        "@pdfcn/takumi/page-footer",
-        "@pdfcn/takumi/page-header",
-        "@pdfcn/takumi/page-number",
+        "@pdfcn/takumi/badge",
+        "@pdfcn/takumi/pdf-image",
         "@pdfcn/takumi/section",
-        "@pdfcn/takumi/stack",
         "@pdfcn/takumi/text"
       ],
-      "title": "Quarterly Report",
+      "title": "Resume",
       "type": "registry:block"
     },
     {
