@@ -134,6 +134,50 @@ const renderBloodpdfPreview = async (name: string, theme?: PdfcnTheme) => {
   return pdf;
 };
 
+const loadInkoxideElement = async (name: string, theme?: PdfcnTheme) => {
+  if (theme) {
+    const { InvoiceClassicDocument } =
+      await import("@/registry/bases/inkoxide/blocks/invoice-classic/invoice-classic");
+
+    return createElement(InvoiceClassicDocument, { theme });
+  }
+
+  const { demos } = await import("@/examples/__index__");
+  const Demo = demos.inkoxide[name];
+  if (!Demo) {
+    throw new Error(`Unknown Inkoxide demo: ${name}`);
+  }
+
+  return createElement(Demo);
+};
+
+const registeredInkoxideFonts = new Set<string>();
+
+const renderInkoxidePreview = async (name: string, theme?: PdfcnTheme) => {
+  const [{ Font, renderToBuffer }, { sources }, element] = await Promise.all([
+    import("@inkoxide/react/browser"),
+    loadPreviewLogo(),
+    loadInkoxideElement(name, theme),
+  ]);
+
+  const fonts = getPreviewFonts([
+    theme?.typography.body.fontFamily,
+    theme?.typography.heading.fontFamily,
+  ]);
+  for (const { family, src, weight } of fonts) {
+    if (typeof src === "string" && !registeredInkoxideFonts.has(src)) {
+      registeredInkoxideFonts.add(src);
+      Font.register({ family, fontWeight: weight as number, src });
+    }
+  }
+
+  return renderToBuffer(element, {
+    images: Object.fromEntries(
+      sources.map(({ data, src }) => [src, new Uint8Array(data)])
+    ),
+  });
+};
+
 const assertPdfHasPages = (pdfBytes: Uint8Array) => {
   const source = new TextDecoder("latin1").decode(pdfBytes);
   const pageCounts = [...source.matchAll(/\/Count\s+(\d+)/g)].map((match) =>
@@ -195,6 +239,8 @@ export const PdfPreview = ({
           pdfBytes = new Uint8Array(buffer);
         } else if (base === "bloodpdf") {
           pdfBytes = await renderBloodpdfPreview(name, theme);
+        } else if (base === "inkoxide") {
+          pdfBytes = await renderInkoxidePreview(name, theme);
         } else if (theme) {
           const [
             { InvoiceClassicDocument },

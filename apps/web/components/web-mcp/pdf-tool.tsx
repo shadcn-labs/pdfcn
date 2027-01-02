@@ -4,7 +4,7 @@ import { useWebMCP } from "use-webmcp-tool";
 
 import { SITE } from "@/constants/site";
 
-const BASES = ["takumi", "forme", "bloodpdf"];
+const BASES = ["takumi", "forme", "bloodpdf", "inkoxide"];
 
 const BLOCK_NAMES = [
   "business-letter",
@@ -40,12 +40,12 @@ const BLOCK_NAMES = [
 /** Blocks that are not available on every base. */
 const PARTIAL_BLOCK_BASES: Record<string, string[]> = {
   "business-letter": ["takumi"],
-  certificate: ["takumi", "forme"],
+  certificate: ["takumi", "forme", "inkoxide"],
   "cover-letter": ["takumi"],
   "project-proposal": ["takumi"],
   "quarterly-report": ["takumi"],
   "quote-estimate": ["takumi"],
-  receipt: ["takumi", "forme"],
+  receipt: ["takumi", "forme", "inkoxide"],
   resume: ["takumi"],
 };
 

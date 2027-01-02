@@ -495,6 +495,27 @@ export const BloodpdfIcon = ({
   </svg>
 );
 
+// Inkoxide's mark, in a single color.
+export const InkoxideIcon = ({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    className={cn("size-4", className)}
+    fill="currentColor"
+    {...props}
+  >
+    <path
+      fillRule="evenodd"
+      d="M6 0h12a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6zM7 5.5A1.5 1.5 0 0 0 5.5 7v10A1.5 1.5 0 0 0 7 18.5h10a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 17 5.5z"
+    />
+    <rect x="8" y="8" width="8" height="4.5" rx=".75" />
+    <rect x="8" y="14" width="5" height="1.75" rx=".6" />
+  </svg>
+);
+
 export const ShadcnIcon = ({
   className,
   ...props

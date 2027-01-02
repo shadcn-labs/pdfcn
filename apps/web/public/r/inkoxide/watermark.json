@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inkoxide/watermark",
+  "title": "Watermark",
+  "description": "Watermark PDF component (inkoxide)",
+  "dependencies": [
+    "@inkoxide/react"
+  ],
+  "registryDependencies": [
+    "@pdfcn/inkoxide/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/inkoxide/components/watermark/watermark.tsx",
+      "content": "import { usePdfcnTheme } from \"@/components/pdf/theme-provider\";\nimport {\n  StyleSheet,\n  Text,\n  View,\n} from \"@/lib/pdf-primitives\";\nimport type { Style } from \"@/lib/pdf-primitives\";\nimport { resolveColor } from \"@/lib/resolve-color\";\nimport type { PDFComponentProps } from \"@/types/pdf-components\";\n\nexport type WatermarkPosition =\n  | \"center\"\n  | \"top-left\"\n  | \"top-right\"\n  | \"bottom-left\"\n  | \"bottom-right\";\n\n/**\n * Diagonal watermark overlaid across the full page using absolute positioning.\n * Props - `text` | `opacity` | `fontSize` | `color` | `angle` | `position` | `fixed` | `style`\n * @see {@link PdfWatermarkProps}\n */\nexport interface PdfWatermarkProps extends Omit<PDFComponentProps, \"children\"> {\n  text: string;\n  opacity?: number;\n  fontSize?: number;\n  color?: string;\n  angle?: number;\n  position?: WatermarkPosition;\n  /**\n   * Draws it on every page, for which it goes directly in the `Page`.\n   * @default true\n   */\n  fixed?: boolean;\n  children?: never;\n}\n\nconst styles = StyleSheet.create({\n  layer: {\n    bottom: 0,\n    left: 0,\n    padding: 48,\n    position: \"absolute\",\n    right: 0,\n    top: 0,\n  },\n});\n\nconst POSITIONS = {\n  \"bottom-left\": { alignItems: \"flex-start\", justifyContent: \"flex-end\" },\n  \"bottom-right\": { alignItems: \"flex-end\", justifyContent: \"flex-end\" },\n  center: { alignItems: \"center\", justifyContent: \"center\" },\n  \"top-left\": { alignItems: \"flex-start\", justifyContent: \"flex-start\" },\n  \"top-right\": { alignItems: \"flex-end\", justifyContent: \"flex-start\" },\n} as const satisfies Record<WatermarkPosition, Style>;\n\nexport const PdfWatermark = ({\n  text,\n  opacity = 0.15,\n  fontSize = 60,\n  color = \"mutedForeground\",\n  angle = -45,\n  position = \"center\",\n  fixed = true,\n  style,\n}: PdfWatermarkProps) => {\n  const theme = usePdfcnTheme();\n  const resolvedColor = resolveColor(color, theme.colors);\n\n  return (\n    <View fixed={fixed} style={[styles.layer, POSITIONS[position]]}>\n      <Text\n        style={[\n          {\n            color: resolvedColor,\n            fontFamily: theme.typography.heading.fontFamily,\n            fontSize,\n            fontWeight: 700,\n            opacity,\n            transform: `rotate(${angle}deg)`,\n          },\n          style,\n        ]}\n      >\n        {text}\n      </Text>\n    </View>\n  );\n};\n",
+      "type": "registry:component",
+      "target": "components/pdf/watermark/watermark.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

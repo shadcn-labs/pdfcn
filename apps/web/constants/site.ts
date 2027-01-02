@@ -20,7 +20,7 @@ export const SITE = {
     TWITTER: "@alaymanguy",
   },
   DESCRIPTION: {
-    LONG: "A collection of beautifully designed, accessible, and customizable PDF components. Built on Takumi, Forme, and bloodpdf. Works with shadcn/ui.",
+    LONG: "A collection of beautifully designed, accessible, and customizable PDF components. Built on Takumi, Forme, bloodpdf, and Inkoxide. Works with shadcn/ui.",
     SHORT: "Beautiful PDFs, made simple",
   },
   KEYWORDS: [
@@ -30,6 +30,7 @@ export const SITE = {
     "takumi-pdf",
     "forme",
     "bloodpdf",
+    "inkoxide",
     "react pdf",
     "npx shadcn add",
   ] as const,

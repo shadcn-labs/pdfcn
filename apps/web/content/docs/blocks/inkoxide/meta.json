@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "index",
+    "event-agenda",
+    "event-ticket",
+    "gift-certificate",
+    "certificate",
+    "invoice-classic",
+    "invoice-consultant",
+    "invoice-corporate",
+    "invoice-creative",
+    "invoice-minimal",
+    "invoice-modern",
+    "lesson-plan",
+    "medical-intake-form",
+    "meeting-minutes",
+    "packing-slip",
+    "press-release",
+    "report-financial",
+    "report-marketing",
+    "report-operations",
+    "report-security",
+    "receipt",
+    "shipping-label",
+    "work-order"
+  ],
+  "title": "Inkoxide"
+}

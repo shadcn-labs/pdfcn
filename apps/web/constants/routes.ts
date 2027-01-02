@@ -28,5 +28,6 @@ export const ROUTES = {
   THEME_BUILDER: "/theme-builder",
   THEME_BUILDER_BLOODPDF: "/theme-builder/bloodpdf",
   THEME_BUILDER_FORME: "/theme-builder/forme",
+  THEME_BUILDER_INKOXIDE: "/theme-builder/inkoxide",
   THEME_BUILDER_TAKUMI: "/theme-builder/takumi",
 } as const;

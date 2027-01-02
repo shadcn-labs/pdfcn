@@ -35,6 +35,12 @@ importers:
       '@formepdf/react':
         specifier: ^0.25.0
         version: 0.25.0(react@19.2.5)
+      '@inkoxide/react':
+        specifier: ^2.1.1
+        version: 2.1.1(@inkoxide/wasm@2.1.1)(ajv@8.20.0)(react@19.2.5)
+      '@inkoxide/wasm':
+        specifier: ^2.1.1
+        version: 2.1.1
       '@takumi-rs/helpers':
         specifier: ^2.10.0
         version: 2.10.0(react@19.2.5)
@@ -857,6 +863,90 @@ packages:
   '@img/sharp-win32-x64@0.35.4':
     resolution: {integrity: sha512-XtmnYhBcrORsJ4XJngyzr/EWP0hRZLAZRFaApdKuviyqF78+ylxh2y06ZmtULAMOnObJ3ucpN0AcwSWnMowTRg==}
     engines: {node: '>=20.9.0'}
+    cpu: [x64]
+    os: [win32]
+
+  '@inkoxide/darwin-arm64@2.1.1':
+    resolution: {integrity: sha512-93w2TVujv6I6K33GlDJM8/adCK3kM5J1Vu7a+iDKSPPhyqUJbF5F3zTlXTN+n5jQbGM79sBSLIlGTlT+Gc0ThA==}
+    engines: {node: '>=24'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@inkoxide/darwin-x64@2.1.1':
+    resolution: {integrity: sha512-I9ZYXldPr8BgwBJS5sMzLOCmpwQ1CMrapKy7RWAxeRmy8RiHqL/5NlE4UUgOVgZfyS6HHkENDxk0vQ6lVQUzlw==}
+    engines: {node: '>=24'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@inkoxide/linux-arm64-gnu@2.1.1':
+    resolution: {integrity: sha512-XcSd0QKMwPoNbNpQ4otDzSWImIsAE5NhFU8vQt0lx8X6sLa+jPz7to8zp6Ka9FECB3zWJiBZ9uaYwt1JgvBVkw==}
+    engines: {node: '>=24'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@inkoxide/linux-x64-gnu@2.1.1':
+    resolution: {integrity: sha512-ybinljZlrD1bPxeq9jdLQKCoaDXTG3tal6CJOeGrNA+RrglYSsEmOM7Rv2Jr2kA7fB8vCp5TynYU6RGKtM9Npg==}
+    engines: {node: '>=24'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@inkoxide/linux-x64-musl@2.1.1':
+    resolution: {integrity: sha512-wSMS+DcDFxcSfH1DZ2cN8pShggdNbgxJ77yiiJ6dDOmsXFMuDNwlDFchNyPVjJEKrtw8vH3qP66nIEuaGKjGUA==}
+    engines: {node: '>=24'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@inkoxide/react@2.1.1':
+    resolution: {integrity: sha512-DAHQf7kc/HYpbbfcqGqJi9VUrHfu8D/tq0bTrI5Ma/Jecu82CtY3xT4IW2DsCXt7z0BJGEXHKYgHddHagzfwCg==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@inkoxide/tailwind': ^2.1.1
+      '@inkoxide/wasm': ^2.1.1
+      react: ^18.2.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@inkoxide/tailwind':
+        optional: true
+      '@inkoxide/wasm':
+        optional: true
+
+  '@inkoxide/render@2.1.1':
+    resolution: {integrity: sha512-GyG07yDZO5fPnEO7sJ1CiQKpM546Bu8fqnLK0bvVbUTFSVcgHL9HW2rtuOP7Q+sf/Qs2APlfZun6ve3LuHWVtQ==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@inkoxide/tailwind': ^2.1.1
+      '@inkoxide/wasm': ^2.1.1
+    peerDependenciesMeta:
+      '@inkoxide/tailwind':
+        optional: true
+      '@inkoxide/wasm':
+        optional: true
+
+  '@inkoxide/schema@3.0.0':
+    resolution: {integrity: sha512-XZla18VuQAQJ/6Nimo/HNlLL352C72XyJFr0pij9eDolFhtkuQyQCDVCrz89SWSgFRorUt8FDPjpSes/ntzcDw==}
+    engines: {node: '>=24'}
+
+  '@inkoxide/style@2.1.1':
+    resolution: {integrity: sha512-e5EaaAaKFwwopmKJ+iE8WWrJgg844j86ruOE+hsuUb2t2x5GBoxPtxnhpjDgPhSnlFxgcL7WFRLkBPvkKIK+hQ==}
+    engines: {node: '>=24'}
+
+  '@inkoxide/tree@2.1.1':
+    resolution: {integrity: sha512-tutTVKBR2tLcvBwcb7hiqsIa57HSIZRnFYuftElydLfratA4YKtFMr3yXL5e1KGbNXyY5YC/owShIf09GpcR6Q==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@inkoxide/tailwind': ^2.1.1
+    peerDependenciesMeta:
+      '@inkoxide/tailwind':
+        optional: true
+
+  '@inkoxide/wasm@2.1.1':
+    resolution: {integrity: sha512-iOyPFQgJtDrwgtxNmNi7b7QGUHJorh5KdOE/ZE3vA4XDFGCC9aij0AYEYAIarKR2n9OeA0LiaFIl40HEyDjS6A==}
+
+  '@inkoxide/win32-x64-msvc@2.1.1':
+    resolution: {integrity: sha512-+ZbPXWZLADHZWm9G6f9tQKdR6TnwsE0Fts+LUAmH0gle74GJvWcQ0Ed/leLetb0bfKPU2OwjbHvUrU6ayc0NBw==}
+    engines: {node: '>=24'}
     cpu: [x64]
     os: [win32]
 
@@ -2596,6 +2686,10 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
+  culori@4.0.2:
+    resolution: {integrity: sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
   data-uri-to-buffer@4.0.1:
     resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==}
     engines: {node: '>= 12'}
@@ -3138,6 +3232,10 @@ packages:
 
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
+
+  inkoxide@2.1.1:
+    resolution: {integrity: sha512-SkGjB70TXjVzhNEhbCJcVWNaNdrpThdYZz8qco9XLATN7v2dOde2iZW/smzf/y1/SzztCLzPAmfvcLydmDW5Wg==}
+    engines: {node: '>=24'}
 
   inline-style-parser@0.2.7:
     resolution: {integrity: sha512-Nb2ctOyNR8DqQoR0OwRG95uNWIC0C1lCgf5Naz5H6Ji72KZ8OcFZLz2P5sNgwlyoJ8Yif11oMuYs5pBQa86csA==}
@@ -4173,6 +4271,9 @@ packages:
   scheduler@0.27.0:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
 
+  scheduler@0.28.0:
+    resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
+
   scroll-into-view-if-needed@3.1.0:
     resolution: {integrity: sha512-49oNpRjWRvnU8NyGVmUaYG4jtTkNonFZI86MmGRDqBphEK2EXT9gdEUoQPZhuBM8yWHxCWbobltqYO5M4XrUvQ==}
 
@@ -4688,6 +4789,9 @@ packages:
 
   zod@4.3.6:
     resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -5244,6 +5348,65 @@ snapshots:
     optional: true
 
   '@img/sharp-win32-x64@0.35.4':
+    optional: true
+
+  '@inkoxide/darwin-arm64@2.1.1':
+    optional: true
+
+  '@inkoxide/darwin-x64@2.1.1':
+    optional: true
+
+  '@inkoxide/linux-arm64-gnu@2.1.1':
+    optional: true
+
+  '@inkoxide/linux-x64-gnu@2.1.1':
+    optional: true
+
+  '@inkoxide/linux-x64-musl@2.1.1':
+    optional: true
+
+  '@inkoxide/react@2.1.1(@inkoxide/wasm@2.1.1)(ajv@8.20.0)(react@19.2.5)':
+    dependencies:
+      '@inkoxide/render': 2.1.1(@inkoxide/wasm@2.1.1)(ajv@8.20.0)
+      '@inkoxide/schema': 3.0.0
+      '@inkoxide/tree': 2.1.1(ajv@8.20.0)
+      react: 19.2.5
+      scheduler: 0.28.0
+      zod: 4.6.7
+    optionalDependencies:
+      '@inkoxide/wasm': 2.1.1
+    transitivePeerDependencies:
+      - ajv
+
+  '@inkoxide/render@2.1.1(@inkoxide/wasm@2.1.1)(ajv@8.20.0)':
+    dependencies:
+      '@inkoxide/schema': 3.0.0
+      '@inkoxide/tree': 2.1.1(ajv@8.20.0)
+      inkoxide: 2.1.1
+      zod: 4.6.7
+    optionalDependencies:
+      '@inkoxide/wasm': 2.1.1
+    transitivePeerDependencies:
+      - ajv
+
+  '@inkoxide/schema@3.0.0': {}
+
+  '@inkoxide/style@2.1.1':
+    dependencies:
+      '@inkoxide/schema': 3.0.0
+      culori: 4.0.2
+
+  '@inkoxide/tree@2.1.1(ajv@8.20.0)':
+    dependencies:
+      '@inkoxide/schema': 3.0.0
+      '@inkoxide/style': 2.1.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
+    transitivePeerDependencies:
+      - ajv
+
+  '@inkoxide/wasm@2.1.1': {}
+
+  '@inkoxide/win32-x64-msvc@2.1.1':
     optional: true
 
   '@inquirer/ansi@2.0.5': {}
@@ -6774,6 +6937,8 @@ snapshots:
 
   csstype@3.2.3: {}
 
+  culori@4.0.2: {}
+
   data-uri-to-buffer@4.0.1: {}
 
   debug@4.4.3:
@@ -7412,6 +7577,15 @@ snapshots:
       resolve-from: 4.0.0
 
   inherits@2.0.4: {}
+
+  inkoxide@2.1.1:
+    optionalDependencies:
+      '@inkoxide/darwin-arm64': 2.1.1
+      '@inkoxide/darwin-x64': 2.1.1
+      '@inkoxide/linux-arm64-gnu': 2.1.1
+      '@inkoxide/linux-x64-gnu': 2.1.1
+      '@inkoxide/linux-x64-musl': 2.1.1
+      '@inkoxide/win32-x64-msvc': 2.1.1
 
   inline-style-parser@0.2.7: {}
 
@@ -8731,6 +8905,8 @@ snapshots:
 
   scheduler@0.27.0: {}
 
+  scheduler@0.28.0: {}
+
   scroll-into-view-if-needed@3.1.0:
     dependencies:
       compute-scroll-into-view: 3.1.1
@@ -9305,5 +9481,7 @@ snapshots:
   zod@3.25.76: {}
 
   zod@4.3.6: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}

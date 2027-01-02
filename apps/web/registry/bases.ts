@@ -1,6 +1,12 @@
-import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
+import {
+  BloodpdfIcon,
+  FormeIcon,
+  InkoxideIcon,
+  TakumiIcon,
+} from "@/components/icons";
 import { bloodpdfRegistryBase } from "@/registry/bases/bloodpdf/registry";
 import { formeRegistryBase } from "@/registry/bases/forme/registry";
+import { inkoxideRegistryBase } from "@/registry/bases/inkoxide/registry";
 import { takumiRegistryBase } from "@/registry/bases/takumi/registry";
 
 export const BASES = [
@@ -35,6 +41,17 @@ export const BASES = [
       logo: BloodpdfIcon,
     },
     title: "bloodpdf",
+    type: "registry:style" as const,
+  },
+  {
+    ...inkoxideRegistryBase,
+    dependencies: ["@inkoxide/react"],
+    description:
+      "React PDF components rendered with Inkoxide’s Rust engine — native in Node, WebAssembly in the browser.",
+    meta: {
+      logo: InkoxideIcon,
+    },
+    title: "Inkoxide",
     type: "registry:style" as const,
   },
 ] as const;

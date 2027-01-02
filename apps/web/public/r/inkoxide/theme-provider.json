@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inkoxide/theme-provider",
+  "title": "Theme Provider",
+  "description": "Theme provider for the inkoxide base",
+  "dependencies": [
+    "@inkoxide/react"
+  ],
+  "registryDependencies": [
+    "@pdfcn/theme-professional"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/inkoxide/components/theme-provider.tsx",
+      "content": "import type { DependencyList, ReactNode } from \"react\";\n\nimport type { Style } from \"@/lib/pdf-primitives\";\nimport { professionalTheme } from \"@/lib/pdf-themes/professional\";\n\nexport type PdfcnTheme = typeof professionalTheme;\n\nlet currentTheme = professionalTheme;\n\nexport interface PdfcnThemeProviderProps {\n  theme?: PdfcnTheme;\n  children: ReactNode;\n}\n\ntype PdfStyleInput = Style | PdfStyleInput[] | false | null | undefined;\n\nconst mergeStyleInput = (target: Style, input: PdfStyleInput): void => {\n  if (Array.isArray(input)) {\n    for (const item of input) {\n      mergeStyleInput(target, item);\n    }\n  } else if (input) {\n    Object.assign(target, input);\n  }\n};\n\nexport const mergePdfStyles = (...inputs: PdfStyleInput[]): Style => {\n  const merged: Style = {};\n  for (const input of inputs) {\n    mergeStyleInput(merged, input);\n  }\n  return merged;\n};\n\nexport const PdfcnThemeProvider = ({\n  theme,\n  children,\n}: PdfcnThemeProviderProps) => {\n  // Route handlers and Server Components have no React context. A document\n  // renders in one pass, with its children right after the provider.\n  currentTheme = theme ?? professionalTheme;\n  return children;\n};\n\nexport const usePdfcnTheme = (): PdfcnTheme => currentTheme;\n\nexport const useSafeMemo = <T,>(factory: () => T, _deps: DependencyList): T =>\n  factory();\n",
+      "type": "registry:lib",
+      "target": "components/pdf/theme-provider.tsx"
+    },
+    {
+      "path": "registry/bases/inkoxide/lib/pdf-primitives.tsx",
+      "content": "import {\n  Footer,\n  Header,\n  Document as InkoxideDocument,\n  Image as InkoxideImage,\n  Link as InkoxideLink,\n  Page as InkoxidePage,\n  StyleSheet as InkoxideStyleSheet,\n  Text as InkoxideText,\n  View as InkoxideView,\n} from \"@inkoxide/react\";\nimport type { ComponentProps, ReactNode } from \"react\";\n\nexport type Style = NonNullable<\n  Exclude<\n    ComponentProps<typeof InkoxideView>[\"style\"],\n    readonly unknown[] | false\n  >\n>;\n\nexport type StyleInput =\n  | Style\n  | false\n  | null\n  | undefined\n  | readonly StyleInput[];\n\n/**\n * Themes name the standard PDF fonts, which every PDF viewer replaces with its\n * own. Inkoxide embeds the fonts it draws with, so these names become fonts it\n * comes with. Register any other font with `Font.register`.\n */\nconst STANDARD_FONTS: Record<string, string> = {\n  Courier: \"Roboto Mono\",\n  Helvetica: \"Inter\",\n  \"Times-Roman\": \"Inter\",\n};\n\nconst styleList = (input: StyleInput): Style[] => {\n  if (!input) {\n    return [];\n  }\n  if (Array.isArray(input)) {\n    return input.flatMap(styleList);\n  }\n\n  const style = input as Style;\n  const font = STANDARD_FONTS[String(style.fontFamily)];\n  return [font ? { ...style, fontFamily: font } : style];\n};\n\n/** One style from nested ones; a later entry wins. */\nexport const mergeStyles = (input: StyleInput): Style =>\n  Object.assign({}, ...styleList(input));\n\ntype LinkProps = ComponentProps<typeof InkoxideLink>;\n\ntype WithStyle<T> = Omit<T, \"style\"> & { style?: StyleInput };\n\nexport const Document = InkoxideDocument;\n\nexport const Page = ({\n  style,\n  ...props\n}: WithStyle<ComponentProps<typeof InkoxidePage>>) => (\n  <InkoxidePage {...props} style={styleList(style)} />\n);\n\nexport const View = ({\n  style,\n  ...props\n}: WithStyle<ComponentProps<typeof InkoxideView>>) => (\n  <InkoxideView {...props} style={styleList(style)} />\n);\n\nexport const Text = ({\n  style,\n  ...props\n}: WithStyle<ComponentProps<typeof InkoxideText>>) => (\n  <InkoxideText {...props} style={styleList(style)} />\n);\n\nexport const Link = ({ style, ...props }: WithStyle<LinkProps>) => (\n  <InkoxideLink {...(props as LinkProps)} style={styleList(style)} />\n);\n\nexport const Image = ({\n  style,\n  ...props\n}: WithStyle<ComponentProps<typeof InkoxideImage>>) => (\n  <InkoxideImage {...props} style={styleList(style)} />\n);\n\n/** Repeats on every page, which keeps room for it. Goes directly in a `Page`. */\nexport const Fixed = ({\n  position,\n  style,\n  children,\n}: {\n  position: \"header\" | \"footer\";\n  style?: StyleInput;\n  children?: ReactNode;\n}) =>\n  position === \"header\" ? (\n    <Header style={styleList(style)}>{children}</Header>\n  ) : (\n    <Footer style={styleList(style)}>{children}</Footer>\n  );\n\nexport const StyleSheet = InkoxideStyleSheet;\n",
+      "type": "registry:lib",
+      "target": "lib/pdf-primitives.tsx"
+    }
+  ],
+  "type": "registry:lib"
+}

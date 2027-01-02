@@ -109,7 +109,7 @@ export const homePdfComponentCatalog = {
 } as const;
 
 export type ComponentPartId = keyof typeof homePdfComponentCatalog;
-export type HomePdfBase = "takumi" | "forme" | "bloodpdf";
+export type HomePdfBase = "takumi" | "forme" | "bloodpdf" | "inkoxide";
 
 export const homePdfBases: {
   id: HomePdfBase;
@@ -118,6 +118,7 @@ export const homePdfBases: {
   { id: "takumi", label: "Takumi" },
   { id: "forme", label: "Forme" },
   { id: "bloodpdf", label: "bloodpdf" },
+  { id: "inkoxide", label: "Inkoxide" },
 ];
 
 export interface PdfRecipe {
