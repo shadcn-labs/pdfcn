@@ -43,10 +43,11 @@ apps/web/
 │   ├── registry.json             # public index
 │   ├── takumi/<name>.json        # one file per item, sources inlined
 │   ├── forme/<name>.json
-│   └── bloodpdf/<name>.json
+│   ├── bloodpdf/<name>.json
+│   └── inkoxide/<name>.json
 ├── examples/
 │   ├── <base>/<name>.tsx         # preview demo per item (default export, no props)
-│   ├── __index__.ts              # demos map: { takumi, forme, bloodpdf }
+│   ├── __index__.ts              # demos map: { takumi, forme, bloodpdf, inkoxide }
 │   ├── preview-config.tsx        # Takumi and bloodpdf preview page margins and sizes (BLOCK_NAMES, COMPONENT_SIZES)
 │   └── preview-assets.ts         # Forme preview image source replacement
 ├── app/api/pdf/<base>/route.tsx  # GET ?name=<demo> → PDF; &format=document → JSON tree

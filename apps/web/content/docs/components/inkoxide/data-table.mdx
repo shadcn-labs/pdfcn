@@ -1,0 +1,170 @@
+---
+title: "Data Table"
+description: "Tabular data with columns and rows."
+---
+
+<ComponentPreview base="inkoxide" name="data-table" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/data-table
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.tsx"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.types.ts"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.tsx"
+  base="inkoxide"
+  title="components/pdf/table/table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.types.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DataTable } from "@/components/pdf/data-table";
+```
+
+```tsx
+<DataTable
+  columns={[{ key: "name", header: "Name" }]}
+  data={[{ name: "Widget" }]}
+/>
+```
+
+### Variants
+
+Use any `TableVariant` for the table treatment and `size="compact"` for denser reports.
+
+```tsx
+<DataTable columns={columns} data={rows} variant="striped" size="compact" />
+```
+
+## API Reference
+
+### DataTable
+
+| Prop      | Type                                                                                        | Default     |
+| --------- | ------------------------------------------------------------------------------------------- | ----------- |
+| `columns` | `DataTableColumn<T>[]`                                                                      | -           |
+| `data`    | `T[]`                                                                                       | -           |
+| `variant` | `'line' \| 'grid' \| 'minimal' \| 'striped' \| 'compact' \| 'bordered' \| 'primary-header'` | `'grid'`    |
+| `footer`  | `Partial<Record<keyof T, string \| number>>`                                                | -           |
+| `stripe`  | `boolean`                                                                                   | `false`     |
+| `size`    | `'default' \| 'compact'`                                                                    | `'default'` |
+| `noWrap`  | `boolean`                                                                                   | `false`     |
+| `style`   | `Style`                                                                                     | -           |
+
+### DataTableColumn
+
+`key` is the row-field accessor—for example, `key: "name"` reads `row.name`. It is not React's reserved `key` prop.
+
+| Prop           | Type                            | Default  |
+| -------------- | ------------------------------- | -------- |
+| `key`          | `keyof T & string`              | -        |
+| `header`       | `string`                        | -        |
+| `align`        | `'left' \| 'center' \| 'right'` | `'left'` |
+| `width`        | `string \| number`              | -        |
+| `render`       | `(value, row) => ReactNode`     | -        |
+| `renderFooter` | `(value) => ReactNode`          | -        |

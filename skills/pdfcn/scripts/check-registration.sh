@@ -25,7 +25,7 @@ const normalize = (text) =>
   text
     .replace(/\r\n/g, "\n")
     .replace(/((?:from|import)\s*)(["'])@\/[^"']+\2/g, '$1"@/"');
-const bases = (process.env.BASES || "takumi forme bloodpdf").trim().split(/\s+/);
+const bases = (process.env.BASES || "takumi forme bloodpdf inkoxide").trim().split(/\s+/);
 const kind = bases.some((b) => exists(`registry/bases/${b}/blocks/${name}`))
   ? "blocks"
   : "components";

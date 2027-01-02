@@ -1,0 +1,114 @@
+---
+title: "Badge"
+description: "Compact status badge for labels and tags."
+---
+
+<ComponentPreview base="inkoxide" name="badge" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/badge
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/badge/badge.tsx"
+  base="inkoxide"
+  title="components/pdf/badge/badge.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/pdf/badge";
+```
+
+```tsx
+<Badge>Badge</Badge>
+```
+
+## API Reference
+
+### Badge
+
+| Prop         | Type                                                                                       | Default   |
+| ------------ | ------------------------------------------------------------------------------------------ | --------- |
+| `label`      | `string`                                                                                   | -         |
+| `children`   | `string`                                                                                   | -         |
+| `variant`    | `'default' \| 'primary' \| 'success' \| 'warning' \| 'destructive' \| 'info' \| 'outline'` | 'default' |
+| `size`       | `'sm' \| 'md' \| 'lg'`                                                                     | 'md'      |
+| `background` | `string`                                                                                   | -         |
+| `color`      | `string`                                                                                   | -         |

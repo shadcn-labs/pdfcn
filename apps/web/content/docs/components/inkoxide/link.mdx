@@ -1,0 +1,113 @@
+---
+title: "Link"
+description: "Clickable link styled for PDF documents."
+---
+
+<ComponentPreview base="inkoxide" name="link" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/link
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/link/link.tsx"
+  base="inkoxide"
+  title="components/pdf/link/link.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Link } from "@/components/pdf/link";
+```
+
+```tsx
+<Link href="https://example.com">Example</Link>
+```
+
+## API Reference
+
+### Link
+
+| Prop        | Type                                | Default     |
+| ----------- | ----------------------------------- | ----------- |
+| `href`      | `string`                            | -           |
+| `align`     | `'left' \| 'center' \| 'right'`     | `'left'`    |
+| `color`     | `string`                            | -           |
+| `variant`   | `'default' \| 'muted' \| 'primary'` | `'default'` |
+| `underline` | `'always' \| 'none'`                | `'always'`  |

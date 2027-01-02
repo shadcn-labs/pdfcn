@@ -5,7 +5,7 @@ description: Install PDF components, blocks, and themes from the registry.
 
 ## Prerequisites
 
-A React project that can run [Takumi](https://takumi.kane.tw/docs/pdf), [Forme](https://docs.formepdf.com), or [bloodpdf](https://github.com/ilyasakin/bloodpdf).
+A React project that can run [Takumi](https://takumi.kane.tw/docs/pdf), [Forme](https://docs.formepdf.com), [bloodpdf](https://github.com/ilyasakin/bloodpdf), or [Inkoxide](https://github.com/eddiesr93/inkoxide).
 
 ## Installation
 
@@ -25,6 +25,12 @@ bloodpdf components use the `bloodpdf/` namespace:
 
 ```bash
 npx shadcn@latest add @pdfcn/bloodpdf/text
+```
+
+Inkoxide components use the `inkoxide/` namespace:
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/text
 ```
 
 The registry installs the matching renderer dependencies and the shared theme utilities required by the selected component.
@@ -94,6 +100,24 @@ const nextConfig = {
 };
 ```
 
+## Render with Inkoxide
+
+Render a document to bytes with `renderToBuffer`:
+
+```tsx
+import { Font, renderToBuffer } from "@inkoxide/react";
+
+import { InvoiceMinimalDocument } from "@/components/pdf/blocks/invoice-minimal/invoice-minimal";
+
+Font.register({ family: "Lato", src: "./fonts/Lato-Regular.woff2" });
+
+const pdf = await renderToBuffer(<InvoiceMinimalDocument />);
+```
+
+- **Fonts** are always embedded, as TTF, OTF, WOFF, or WOFF2. The standard PDF font names used by the theme presets are mapped to Inter (`Helvetica`, `Times-Roman`) and Roboto Mono (`Courier`).
+- **In the browser**, import from `@inkoxide/react/browser` and install `@inkoxide/wasm`.
+- **Next.js** needs `serverExternalPackages: ["@inkoxide/react"]` in `next.config`.
+
 ## Install a Block
 
 Blocks are complete document templates composed from registry components:
@@ -112,6 +136,12 @@ For bloodpdf:
 
 ```bash
 npx shadcn@latest add @pdfcn/bloodpdf/invoice-minimal
+```
+
+For Inkoxide:
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/invoice-minimal
 ```
 
 ## Install a Theme

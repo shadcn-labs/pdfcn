@@ -14,7 +14,7 @@ apps/web/registry/bases/<base>/components/<name>/
 └── <name>.styles.ts    # optional, when styles are large (see list/)
 ```
 
-Create the same folder, file names, exports, and props under `takumi`, `forme`, and `bloodpdf`.
+Create the same folder, file names, exports, and props under `takumi`, `forme`, `bloodpdf`, and `inkoxide`.
 `divider/` is a compact reference for the whole pattern.
 
 ## Template (Takumi)

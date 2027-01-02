@@ -1,0 +1,117 @@
+---
+title: "Watermark"
+description: "Diagonal or centered watermark overlay."
+---
+
+<ComponentPreview base="inkoxide" name="watermark" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/watermark
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/watermark/watermark.tsx"
+  base="inkoxide"
+  title="components/pdf/watermark/watermark.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PdfWatermark } from "@/components/pdf/watermark";
+import { Text } from "@/components/pdf/text";
+```
+
+```tsx
+<PdfWatermark text="DRAFT" />
+```
+
+## API Reference
+
+### PdfWatermark
+
+| Prop       | Type                                                                       | Default |
+| ---------- | -------------------------------------------------------------------------- | ------- |
+| `text`     | `string`                                                                   | -       |
+| `opacity`  | `number`                                                                   | -       |
+| `fontSize` | `number`                                                                   | -       |
+| `color`    | `string`                                                                   | -       |
+| `angle`    | `number`                                                                   | -       |
+| `position` | `'center' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | -       |
+| `fixed`    | `boolean`                                                                  | true    |
+| `children` | `never`                                                                    | -       |

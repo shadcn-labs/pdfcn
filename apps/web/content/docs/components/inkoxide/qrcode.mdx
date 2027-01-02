@@ -1,0 +1,122 @@
+---
+title: "QR Code"
+description: "QR code generated from a string value."
+---
+
+<ComponentPreview base="inkoxide" name="qrcode" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/qrcode
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/qrcode/qrcode.tsx"
+  base="inkoxide"
+  title="components/pdf/qrcode/qrcode.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-svg.tsx"
+  base="inkoxide"
+  title="lib/pdf-svg.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PdfQRCode } from "@/components/pdf/qrcode";
+```
+
+```tsx
+<PdfQRCode value="https://pdfcn.dev" />
+```
+
+## API Reference
+
+### PdfQRCode
+
+| Prop              | Type                       | Default |
+| ----------------- | -------------------------- | ------- |
+| `value`           | `string`                   | -       |
+| `size`            | `number`                   | -       |
+| `color`           | `string`                   | -       |
+| `backgroundColor` | `string`                   | -       |
+| `errorLevel`      | `'L' \| 'M' \| 'Q' \| 'H'` | -       |
+| `margin`          | `number`                   | -       |
+| `caption`         | `string`                   | -       |
+| `children`        | `never`                    | -       |

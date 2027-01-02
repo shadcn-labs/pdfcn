@@ -1,0 +1,139 @@
+---
+title: "Form"
+description: "Labeled form groups for PDF inputs."
+---
+
+<ComponentPreview base="inkoxide" name="form" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/form
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.tsx"
+  base="inkoxide"
+  title="components/pdf/form/form.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.styles.ts"
+  base="inkoxide"
+  title="components/pdf/form/form.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.types.ts"
+  base="inkoxide"
+  title="components/pdf/form/form.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PdfForm } from "@/components/pdf/form";
+```
+
+```tsx
+<PdfForm title="Contact" groups={[{ fields: [{ label: "Email" }] }]} />
+```
+
+### Variants
+
+```tsx
+<PdfForm
+  variant="outlined"
+  labelPosition="left"
+  groups={[{ title: "Contact", layout: "two-column", fields }]}
+/>
+```
+
+## API Reference
+
+### PdfForm
+
+| Prop            | Type                                            | Default       |
+| --------------- | ----------------------------------------------- | ------------- |
+| `title`         | `string`                                        | -             |
+| `subtitle`      | `string`                                        | -             |
+| `groups`        | `PdfFormGroup[]`                                | -             |
+| `variant`       | `'underline' \| 'box' \| 'outlined' \| 'ghost'` | `'underline'` |
+| `labelPosition` | `'above' \| 'left'`                             | `'above'`     |
+| `noWrap`        | `boolean`                                       | `false`       |
+| `style`         | `Style`                                         | -             |
+
+Groups support `single`, `two-column`, and `three-column` layouts.

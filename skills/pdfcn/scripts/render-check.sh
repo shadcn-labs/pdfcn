@@ -13,7 +13,7 @@ mkdir -p "$out"
 have() { command -v "$1" >/dev/null 2>&1; }
 status=0
 
-for base in ${BASES:-takumi forme bloodpdf}; do
+for base in ${BASES:-takumi forme bloodpdf inkoxide}; do
   pdf="$out/$base-$name.pdf"
   prev="$out/$base-$name.previous.pdf"
   if [ -f "$pdf" ]; then mv "$pdf" "$prev"; fi

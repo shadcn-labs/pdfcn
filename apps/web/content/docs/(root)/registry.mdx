@@ -3,7 +3,7 @@ title: Registry
 description: Learn how to use the pdfcn registry with the shadcn CLI.
 ---
 
-The **pdfcn** registry ships Takumi, Forme, and bloodpdf components, blocks, and themes in the [shadcn registry format](https://ui.shadcn.com/docs/registry). Register the namespace once in `components.json`, then pull items by name with the CLI.
+The **pdfcn** registry ships Takumi, Forme, bloodpdf, and Inkoxide components, blocks, and themes in the [shadcn registry format](https://ui.shadcn.com/docs/registry). Register the namespace once in `components.json`, then pull items by name with the CLI.
 
 ## Setup
 
@@ -21,7 +21,7 @@ You can replace `@pdfcn` with another namespace; it only needs to match what you
 
 ## Usage
 
-Items are namespaced by base: `takumi/` for Takumi, `forme/` for Forme, and `bloodpdf/` for bloodpdf.
+Items are namespaced by base: `takumi/` for Takumi, `forme/` for Forme, `bloodpdf/` for bloodpdf, and `inkoxide/` for Inkoxide.
 
 Registry files follow these destinations:
 
@@ -88,4 +88,24 @@ Without a registry alias, use the full URL (as on each docs page):
 
 ```bash
 npx shadcn@latest add https://pdfcn.dev/r/bloodpdf/text.json
+```
+
+### Inkoxide
+
+Install a component:
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/text
+```
+
+Install a block:
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/invoice-minimal
+```
+
+Without a registry alias, use the full URL (as on each docs page):
+
+```bash
+npx shadcn@latest add https://pdfcn.dev/r/inkoxide/text.json
 ```

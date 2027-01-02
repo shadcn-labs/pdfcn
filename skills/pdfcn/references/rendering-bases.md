@@ -2,7 +2,7 @@
 
 A **base** is the PDF engine an item targets. pdfcn keeps one implementation per base with the
 same file names, exports, and props, so users switch engines by switching the registry
-namespace (`@pdfcn/takumi/...`, `@pdfcn/forme/...`, or `@pdfcn/bloodpdf/...`). The list of bases lives in
+namespace (`@pdfcn/takumi/...`, `@pdfcn/forme/...`, `@pdfcn/bloodpdf/...`, or `@pdfcn/inkoxide/...`). The list of bases lives in
 `apps/web/registry/bases.ts`.
 
 ## At a glance
@@ -121,6 +121,28 @@ const { pdf } = await renderPdf(<InvoiceDocument />, {
   margin: "0px",
   pageSize: "A4",
 });
+```
+
+## Inkoxide
+
+`@inkoxide/react` lays out React PDF primitives with a Rust engine: native in Node, WebAssembly in
+the browser (`@inkoxide/react/browser` with `@inkoxide/wasm`). Components follow the Forme ones.
+The differences:
+
+- **Primitives**: blocks and examples take `Document`, `Page`, `StyleSheet`, and `View` from
+  `@/registry/bases/inkoxide/lib/pdf-primitives`, which accept nested style arrays.
+- **Footers**: a sticky `PageFooter` goes directly in the `Page` and is drawn in the bottom margin, so
+  the margin leaves room for it.
+- **Fonts** are always embedded. The theme names `Helvetica` and `Times-Roman` map to Inter, and
+  `Courier` to Roboto Mono; register others with `Font.register`.
+- **Borders and SVG strokes** can be dashed.
+
+**Rendering to bytes**:
+
+```tsx
+import { renderToBuffer } from "@inkoxide/react";
+
+const pdf = await renderToBuffer(<InvoiceDocument />);
 ```
 
 ## Serving a PDF from a Next.js route (consumer)

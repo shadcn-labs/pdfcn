@@ -1,0 +1,171 @@
+---
+title: "Shipping Label"
+description: "Print-ready 4x6 shipping label with sender, recipient, barcode area, and carrier info."
+---
+
+<ComponentPreview base="inkoxide" name="shipping-label" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/shipping-label
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react qrcode
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/shipping-label/shipping-label.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/shipping-label/shipping-label.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/qrcode/qrcode.tsx"
+  base="inkoxide"
+  title="components/pdf/qrcode/qrcode.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/text/text.tsx"
+  base="inkoxide"
+  title="components/pdf/text/text.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-svg.tsx"
+  base="inkoxide"
+  title="lib/pdf-svg.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/shipping-label/shipping-label.types.ts"
+  base="inkoxide"
+  title="components/pdf/blocks/shipping-label/shipping-label.types.ts"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ShippingLabelDocument } from "@/components/pdf/shipping-label";
+```
+
+```tsx
+<ShippingLabelDocument
+  data={{
+    carrier: "UPS",
+    serviceLevel: "Ground",
+    trackingNumber: "1Z999AA10123456784",
+    from: {
+      name: "Acme Warehouse",
+      address: "100 Industrial Blvd",
+      city: "Seattle",
+      state: "WA",
+      zip: "98101",
+    },
+    to: {
+      name: "Jane Doe",
+      address: "456 Oak Ave, Apt 12",
+      city: "Portland",
+      state: "OR",
+      zip: "97201",
+      phone: "(503) 555-0142",
+    },
+    weight: "4.2 lbs",
+    dimensions: '12" x 8" x 6"',
+    handlingLabels: ["FRAGILE"],
+    accentColor: "#1d4ed8",
+  }}
+/>
+```
+
+### With a carrier barcode image
+
+Provide `barcodeUrl` to render a full-width barcode image instead of the QR code:
+
+```tsx
+<ShippingLabelDocument
+  data={{
+    // ...
+    trackingNumber: "1Z999AA10123456784",
+    barcodeUrl: "https://example.com/barcodes/1Z999AA10123456784.png",
+  }}
+/>
+```
+
+## Props
+
+| Prop    | Type                | Description                                                      |
+| ------- | ------------------- | ---------------------------------------------------------------- |
+| `data`  | `ShippingLabelData` | Label content: addresses, carrier, tracking, and package details |
+| `theme` | `PdfcnTheme`        | Optional theme override                                          |

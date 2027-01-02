@@ -1,0 +1,195 @@
+---
+title: "Packing Slip"
+description: "Printable packing slip document with order details, itemized list, and shipping info."
+---
+
+<ComponentPreview base="inkoxide" name="packing-slip" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/packing-slip
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/packing-slip/packing-slip.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/packing-slip/packing-slip.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/packing-slip/packing-slip.types.ts"
+  base="inkoxide"
+  title="components/pdf/blocks/packing-slip/packing-slip.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/key-value/key-value.tsx"
+  base="inkoxide"
+  title="components/pdf/key-value/key-value.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-footer/page-footer.tsx"
+  base="inkoxide"
+  title="components/pdf/page-footer/page-footer.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-header/page-header.tsx"
+  base="inkoxide"
+  title="components/pdf/page-header/page-header.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/pdf-image/pdf-image.tsx"
+  base="inkoxide"
+  title="components/pdf/pdf-image/pdf-image.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/section/section.tsx"
+  base="inkoxide"
+  title="components/pdf/section/section.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.tsx"
+  base="inkoxide"
+  title="components/pdf/table/table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.types.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/text/text.tsx"
+  base="inkoxide"
+  title="components/pdf/text/text.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PackingSlipDocument } from "@/components/pdf/packing-slip";
+```
+
+```tsx
+<PackingSlipDocument
+  companyName="Acme Store"
+  orderNumber="ORD-2026-0891"
+  orderDate="Sep 10, 2026"
+  shipTo={{
+    name: "Jane Doe",
+    address: "456 Oak Ave",
+    city: "Portland",
+    state: "OR",
+    zip: "97201",
+  }}
+  shipFrom={{
+    name: "Acme Warehouse",
+    address: "100 Industrial Blvd",
+    city: "Seattle",
+    state: "WA",
+    zip: "98101",
+  }}
+  items={[
+    {
+      name: "Widget Pro",
+      sku: "WP-001",
+      qtyPacked: 2,
+      qtyOrdered: 2,
+      unitPrice: 49.99,
+    },
+  ]}
+  shipping={{
+    carrier: "UPS",
+    trackingNumber: "1Z999AA10123456784",
+    method: "Ground",
+    estimatedDelivery: "Sep 15, 2026",
+  }}
+  accentColor="#059669"
+/>
+```
