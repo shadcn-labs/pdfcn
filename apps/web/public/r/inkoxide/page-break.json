@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inkoxide/page-break",
+  "title": "Page Break",
+  "description": "Page Break PDF component (inkoxide)",
+  "dependencies": [
+    "@inkoxide/react"
+  ],
+  "registryDependencies": [
+    "@pdfcn/inkoxide/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/bases/inkoxide/components/page-break/page-break.tsx",
+      "content": "import { PageBreak as InkoxidePageBreak } from \"@inkoxide/react\";\n\nimport type { PDFComponentProps } from \"@/types/pdf-components\";\n\nexport interface PageBreakProps extends Omit<PDFComponentProps, \"children\"> {\n  children?: never;\n}\n\nexport const PageBreak = (_props: PageBreakProps) => <InkoxidePageBreak />;\n",
+      "type": "registry:component",
+      "target": "components/pdf/page-break/page-break.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

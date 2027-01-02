@@ -21,7 +21,12 @@ import {
 } from "react";
 import { toast } from "sonner";
 
-import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
+import {
+  BloodpdfIcon,
+  FormeIcon,
+  InkoxideIcon,
+  TakumiIcon,
+} from "@/components/icons";
 import { PdfPreview } from "@/components/pdf-preview-wrapper";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -46,6 +51,7 @@ const BASE_SWITCHER = [
     label: "bloodpdf",
     name: "bloodpdf" as const,
   },
+  { icon: InkoxideIcon, label: "Inkoxide", name: "inkoxide" as const },
 ];
 
 export const ThemeBuilder = ({ base }: { base: BaseName }) => {

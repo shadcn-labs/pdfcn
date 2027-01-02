@@ -4197,6 +4197,1348 @@
       ],
       "title": "Lesson Plan",
       "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Theme provider for the inkoxide base",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/theme-provider.tsx",
+          "type": "registry:lib",
+          "target": "components/pdf/theme-provider.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/lib/pdf-primitives.tsx",
+          "type": "registry:lib",
+          "target": "lib/pdf-primitives.tsx"
+        }
+      ],
+      "name": "inkoxide/theme-provider",
+      "registryDependencies": ["@pdfcn/theme-professional"],
+      "title": "Theme Provider",
+      "type": "registry:lib"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Theme context and helpers for the inkoxide base",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/lib/resolve-color.ts",
+          "type": "registry:lib",
+          "target": "lib/resolve-color.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/lib/maybe-fixed.tsx",
+          "type": "registry:lib",
+          "target": "lib/maybe-fixed.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/theme-provider.tsx",
+          "type": "registry:lib",
+          "target": "components/pdf/theme-provider.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/lib/pdf-primitives.tsx",
+          "type": "registry:lib",
+          "target": "lib/pdf-primitives.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/lib/pdf-svg.tsx",
+          "type": "registry:lib",
+          "target": "lib/pdf-svg.tsx"
+        }
+      ],
+      "name": "inkoxide/utils",
+      "registryDependencies": ["@pdfcn/theme-professional"],
+      "title": "Inkoxide Utils",
+      "type": "registry:lib"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Alert PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/alert/alert.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/alert/alert.tsx"
+        }
+      ],
+      "name": "inkoxide/alert",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Alert",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Badge PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/badge/badge.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/badge/badge.tsx"
+        }
+      ],
+      "name": "inkoxide/badge",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Badge",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Barcode PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/barcode/barcode.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/barcode/barcode.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/barcode/barcode.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.types.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/barcode/barcode.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/barcode/barcode.utils.ts"
+        }
+      ],
+      "name": "inkoxide/barcode",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Barcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Card PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/card/card.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/card/card.tsx"
+        }
+      ],
+      "name": "inkoxide/card",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Card",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Code PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/code/code.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/code/code.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/code/code.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.types.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/code/code.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/code/code.utils.ts"
+        }
+      ],
+      "name": "inkoxide/code",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Code",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Columns PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/columns/columns.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/columns/columns.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/columns/columns.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.types.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/columns/columns.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/columns/columns.utils.ts"
+        }
+      ],
+      "name": "inkoxide/columns",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Columns",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Data Table PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/data-table/data-table.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/data-table/data-table.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/data-table/data-table.types.ts"
+        }
+      ],
+      "name": "inkoxide/data-table",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/table"
+      ],
+      "title": "Data Table",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Divider PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/divider/divider.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/divider/divider.tsx"
+        }
+      ],
+      "name": "inkoxide/divider",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Divider",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Form PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/form/form.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/form/form.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/form/form.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/form/form.types.ts"
+        }
+      ],
+      "name": "inkoxide/form",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Form",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Graph PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/graph/graph.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/graph/graph.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/graph/graph.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.types.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/graph/graph.utils.ts",
+          "type": "registry:component",
+          "target": "components/pdf/graph/graph.utils.ts"
+        }
+      ],
+      "name": "inkoxide/graph",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Graph",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Heading PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/heading/heading.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/heading/heading.tsx"
+        }
+      ],
+      "name": "inkoxide/heading",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Heading",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Keep Together PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/keep-together/keep-together.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/keep-together/keep-together.tsx"
+        }
+      ],
+      "name": "inkoxide/keep-together",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Keep Together",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Key Value PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/key-value/key-value.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/key-value/key-value.tsx"
+        }
+      ],
+      "name": "inkoxide/key-value",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Key Value",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Link PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/link/link.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/link/link.tsx"
+        }
+      ],
+      "name": "inkoxide/link",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Link",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "List PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/list/list.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/list/list.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/list/list.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/list/list.types.ts"
+        }
+      ],
+      "name": "inkoxide/list",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "List",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Page Break PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/page-break/page-break.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-break/page-break.tsx"
+        }
+      ],
+      "name": "inkoxide/page-break",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Page Break",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Page Footer PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/page-footer/page-footer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-footer/page-footer.tsx"
+        }
+      ],
+      "name": "inkoxide/page-footer",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Page Footer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Page Header PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/page-header/page-header.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-header/page-header.tsx"
+        }
+      ],
+      "name": "inkoxide/page-header",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Page Header",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Page Number PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/page-number/page-number.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/page-number/page-number.tsx"
+        }
+      ],
+      "name": "inkoxide/page-number",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Page Number",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Pdf Image PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/pdf-image/pdf-image.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/pdf-image/pdf-image.tsx"
+        }
+      ],
+      "name": "inkoxide/pdf-image",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Pdf Image",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Progress PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/progress/progress.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/progress/progress.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/progress/progress.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/progress/progress.types.ts"
+        }
+      ],
+      "name": "inkoxide/progress",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Progress",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react", "qrcode"],
+      "description": "Qrcode PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/qrcode/qrcode.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/qrcode/qrcode.tsx"
+        }
+      ],
+      "name": "inkoxide/qrcode",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Qrcode",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Quote PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/quote/quote.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/quote/quote.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/quote/quote.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/quote/quote.types.ts"
+        }
+      ],
+      "name": "inkoxide/quote",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Quote",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Section PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/section/section.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/section/section.tsx"
+        }
+      ],
+      "name": "inkoxide/section",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Section",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Signature PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/signature/signature.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/signature/signature.tsx"
+        }
+      ],
+      "name": "inkoxide/signature",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Signature",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Spacer PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/spacer/spacer.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/spacer/spacer.tsx"
+        }
+      ],
+      "name": "inkoxide/spacer",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Spacer",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Stack PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/stack/stack.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stack/stack.tsx"
+        }
+      ],
+      "name": "inkoxide/stack",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Stack",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Stats PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/stats/stats.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/stats/stats.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/stats/stats.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/stats/stats.types.ts"
+        }
+      ],
+      "name": "inkoxide/stats",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Stats",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Table PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/table/table.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/table/table.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/table/table.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/table/table.types.ts"
+        }
+      ],
+      "name": "inkoxide/table",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Table",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Text PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/text/text.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/text/text.tsx"
+        }
+      ],
+      "name": "inkoxide/text",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Text",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Title PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/title/title.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/title/title.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/title/title.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/title/title.types.ts"
+        }
+      ],
+      "name": "inkoxide/title",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Title",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Totals PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/totals/totals.styles.ts",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.styles.ts"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/totals/totals.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/components/totals/totals.types.ts",
+          "type": "registry:component",
+          "target": "components/pdf/totals/totals.types.ts"
+        }
+      ],
+      "name": "inkoxide/totals",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Totals",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Watermark PDF component (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/components/watermark/watermark.tsx",
+          "type": "registry:component",
+          "target": "components/pdf/watermark/watermark.tsx"
+        }
+      ],
+      "name": "inkoxide/watermark",
+      "registryDependencies": ["@pdfcn/inkoxide/utils"],
+      "title": "Watermark",
+      "type": "registry:ui"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Event Agenda PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/event-agenda/event-agenda.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-agenda/event-agenda.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/event-agenda/event-agenda.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-agenda/event-agenda.types.ts"
+        }
+      ],
+      "name": "inkoxide/event-agenda",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Event Agenda",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Certificate PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/certificate/certificate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/certificate/certificate.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/certificate/certificate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/certificate/certificate.types.ts"
+        }
+      ],
+      "name": "inkoxide/certificate",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Certificate",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Classic PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-classic/invoice-classic.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-classic/invoice-classic.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-classic/invoice-classic.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-classic/invoice-classic.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-classic",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Classic",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Consultant PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-consultant/invoice-consultant.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-consultant/invoice-consultant.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-consultant/invoice-consultant.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-consultant/invoice-consultant.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-consultant",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Consultant",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Corporate PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-corporate/invoice-corporate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-corporate/invoice-corporate.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-corporate/invoice-corporate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-corporate/invoice-corporate.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-corporate",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Corporate",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Creative PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-creative/invoice-creative.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-creative/invoice-creative.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-creative/invoice-creative.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-creative/invoice-creative.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-creative",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Creative",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Minimal PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-minimal/invoice-minimal.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-minimal/invoice-minimal.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-minimal/invoice-minimal.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-minimal/invoice-minimal.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-minimal",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Minimal",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Invoice Modern PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-modern/invoice-modern.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-modern/invoice-modern.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/invoice-modern/invoice-modern.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/invoice-modern/invoice-modern.types.ts"
+        }
+      ],
+      "name": "inkoxide/invoice-modern",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Invoice Modern",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Packing Slip PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/packing-slip/packing-slip.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/packing-slip/packing-slip.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/packing-slip/packing-slip.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/packing-slip/packing-slip.types.ts"
+        }
+      ],
+      "name": "inkoxide/packing-slip",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Packing Slip",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Meeting Minutes PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/meeting-minutes/meeting-minutes.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/meeting-minutes/meeting-minutes.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/meeting-minutes/meeting-minutes.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/meeting-minutes/meeting-minutes.types.ts"
+        }
+      ],
+      "name": "inkoxide/meeting-minutes",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Meeting Minutes",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Press Release PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/press-release/press-release.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/press-release/press-release.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/press-release/press-release.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/press-release/press-release.types.ts"
+        }
+      ],
+      "name": "inkoxide/press-release",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Press Release",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Gift Certificate PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/gift-certificate/gift-certificate.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/gift-certificate/gift-certificate.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/gift-certificate/gift-certificate.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/gift-certificate/gift-certificate.types.ts"
+        }
+      ],
+      "name": "inkoxide/gift-certificate",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Gift Certificate",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Medical Intake Form PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/medical-intake-form/medical-intake-form.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/medical-intake-form/medical-intake-form.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/medical-intake-form/medical-intake-form.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/medical-intake-form/medical-intake-form.types.ts"
+        }
+      ],
+      "name": "inkoxide/medical-intake-form",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/form",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/signature",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Medical Intake Form",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react", "qrcode"],
+      "description": "Shipping Label PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/shipping-label/shipping-label.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/shipping-label/shipping-label.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/shipping-label/shipping-label.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/shipping-label/shipping-label.types.ts"
+        }
+      ],
+      "name": "inkoxide/shipping-label",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/qrcode",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Shipping Label",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Receipt PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/receipt/receipt.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/receipt/receipt.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/receipt/receipt.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/receipt/receipt.types.ts"
+        }
+      ],
+      "name": "inkoxide/receipt",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/barcode",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text",
+        "@pdfcn/inkoxide/totals"
+      ],
+      "title": "Receipt",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react", "qrcode"],
+      "description": "Event Ticket PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/event-ticket/event-ticket.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-ticket/event-ticket.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/event-ticket/event-ticket.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/event-ticket/event-ticket.types.ts"
+        }
+      ],
+      "name": "inkoxide/event-ticket",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/qrcode",
+        "@pdfcn/inkoxide/text",
+        "@pdfcn/inkoxide/utils"
+      ],
+      "title": "Event Ticket",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Report Financial PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/report-financial/report-financial.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report-financial.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-financial/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-financial/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-financial/report.types.ts"
+        }
+      ],
+      "name": "inkoxide/report-financial",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/data-table",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/page-number",
+        "@pdfcn/inkoxide/graph",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Report Financial",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Report Marketing PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/report-marketing/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-marketing/report-marketing.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report-marketing.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-marketing/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-marketing/report.types.ts"
+        }
+      ],
+      "name": "inkoxide/report-marketing",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/data-table",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/page-number",
+        "@pdfcn/inkoxide/graph",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Report Marketing",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Report Operations PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/report-operations/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-operations/report-operations.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report-operations.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-operations/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-operations/report.types.ts"
+        }
+      ],
+      "name": "inkoxide/report-operations",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/data-table",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/page-number",
+        "@pdfcn/inkoxide/graph",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Report Operations",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Report Security PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/report-security/report-layout.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report-layout.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-security/report-security.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report-security.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/report-security/report.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/report-security/report.types.ts"
+        }
+      ],
+      "name": "inkoxide/report-security",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/data-table",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/page-number",
+        "@pdfcn/inkoxide/graph",
+        "@pdfcn/inkoxide/list",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Report Security",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Work Order PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/work-order/work-order.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/work-order/work-order.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/work-order/work-order.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/work-order/work-order.types.ts"
+        }
+      ],
+      "name": "inkoxide/work-order",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/badge",
+        "@pdfcn/inkoxide/key-value",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/pdf-image",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/signature",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Work Order",
+      "type": "registry:block"
+    },
+    {
+      "dependencies": ["@inkoxide/react"],
+      "description": "Lesson Plan PDF block (inkoxide)",
+      "files": [
+        {
+          "path": "registry/bases/inkoxide/blocks/lesson-plan/lesson-plan.tsx",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/lesson-plan/lesson-plan.tsx"
+        },
+        {
+          "path": "registry/bases/inkoxide/blocks/lesson-plan/lesson-plan.types.ts",
+          "type": "registry:block",
+          "target": "components/pdf/blocks/lesson-plan/lesson-plan.types.ts"
+        }
+      ],
+      "name": "inkoxide/lesson-plan",
+      "registryDependencies": [
+        "@pdfcn/inkoxide/utils",
+        "@pdfcn/inkoxide/page-footer",
+        "@pdfcn/inkoxide/page-header",
+        "@pdfcn/inkoxide/section",
+        "@pdfcn/inkoxide/table",
+        "@pdfcn/inkoxide/text"
+      ],
+      "title": "Lesson Plan",
+      "type": "registry:block"
     }
   ],
   "name": "pdfcn"

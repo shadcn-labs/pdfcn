@@ -1,0 +1,109 @@
+---
+title: "Page Break"
+description: "Forces a page break in the document."
+---
+
+<ComponentPreview base="inkoxide" name="page-break" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/page-break
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-break/page-break.tsx"
+  base="inkoxide"
+  title="components/pdf/page-break/page-break.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PageBreak } from "@/components/pdf/page-break";
+```
+
+```tsx
+<PageBreak />
+```
+
+## API Reference
+
+### PageBreak
+
+| Prop       | Type    | Default |
+| ---------- | ------- | ------- |
+| `children` | `never` | -       |

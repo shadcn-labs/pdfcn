@@ -99,6 +99,61 @@ import forme_title from "@/examples/forme/title";
 import forme_totals from "@/examples/forme/totals";
 import forme_watermark from "@/examples/forme/watermark";
 import forme_work_order from "@/examples/forme/work-order";
+import inkoxide_alert from "@/examples/inkoxide/alert";
+import inkoxide_badge from "@/examples/inkoxide/badge";
+import inkoxide_barcode from "@/examples/inkoxide/barcode";
+import inkoxide_card from "@/examples/inkoxide/card";
+import inkoxide_certificate from "@/examples/inkoxide/certificate";
+import inkoxide_code from "@/examples/inkoxide/code";
+import inkoxide_columns from "@/examples/inkoxide/columns";
+import inkoxide_data_table from "@/examples/inkoxide/data-table";
+import inkoxide_divider from "@/examples/inkoxide/divider";
+import inkoxide_event_agenda from "@/examples/inkoxide/event-agenda";
+import inkoxide_event_ticket from "@/examples/inkoxide/event-ticket";
+import inkoxide_form from "@/examples/inkoxide/form";
+import inkoxide_gift_certificate from "@/examples/inkoxide/gift-certificate";
+import inkoxide_graph from "@/examples/inkoxide/graph";
+import inkoxide_heading from "@/examples/inkoxide/heading";
+import inkoxide_invoice_classic from "@/examples/inkoxide/invoice-classic";
+import inkoxide_invoice_consultant from "@/examples/inkoxide/invoice-consultant";
+import inkoxide_invoice_corporate from "@/examples/inkoxide/invoice-corporate";
+import inkoxide_invoice_creative from "@/examples/inkoxide/invoice-creative";
+import inkoxide_invoice_minimal from "@/examples/inkoxide/invoice-minimal";
+import inkoxide_invoice_modern from "@/examples/inkoxide/invoice-modern";
+import inkoxide_keep_together from "@/examples/inkoxide/keep-together";
+import inkoxide_key_value from "@/examples/inkoxide/key-value";
+import inkoxide_lesson_plan from "@/examples/inkoxide/lesson-plan";
+import inkoxide_link from "@/examples/inkoxide/link";
+import inkoxide_list from "@/examples/inkoxide/list";
+import inkoxide_medical_intake_form from "@/examples/inkoxide/medical-intake-form";
+import inkoxide_meeting_minutes from "@/examples/inkoxide/meeting-minutes";
+import inkoxide_packing_slip from "@/examples/inkoxide/packing-slip";
+import inkoxide_page_break from "@/examples/inkoxide/page-break";
+import inkoxide_page_footer from "@/examples/inkoxide/page-footer";
+import inkoxide_page_header from "@/examples/inkoxide/page-header";
+import inkoxide_page_number from "@/examples/inkoxide/page-number";
+import inkoxide_pdf_image from "@/examples/inkoxide/pdf-image";
+import inkoxide_press_release from "@/examples/inkoxide/press-release";
+import inkoxide_progress from "@/examples/inkoxide/progress";
+import inkoxide_qrcode from "@/examples/inkoxide/qrcode";
+import inkoxide_quote from "@/examples/inkoxide/quote";
+import inkoxide_receipt from "@/examples/inkoxide/receipt";
+import inkoxide_report_financial from "@/examples/inkoxide/report-financial";
+import inkoxide_report_marketing from "@/examples/inkoxide/report-marketing";
+import inkoxide_report_operations from "@/examples/inkoxide/report-operations";
+import inkoxide_report_security from "@/examples/inkoxide/report-security";
+import inkoxide_section from "@/examples/inkoxide/section";
+import inkoxide_shipping_label from "@/examples/inkoxide/shipping-label";
+import inkoxide_signature from "@/examples/inkoxide/signature";
+import inkoxide_spacer from "@/examples/inkoxide/spacer";
+import inkoxide_stack from "@/examples/inkoxide/stack";
+import inkoxide_stats from "@/examples/inkoxide/stats";
+import inkoxide_table from "@/examples/inkoxide/table";
+import inkoxide_text from "@/examples/inkoxide/text";
+import inkoxide_title from "@/examples/inkoxide/title";
+import inkoxide_totals from "@/examples/inkoxide/totals";
+import inkoxide_watermark from "@/examples/inkoxide/watermark";
+import inkoxide_work_order from "@/examples/inkoxide/work-order";
 import takumi_addresses from "@/examples/takumi/addresses";
 import takumi_alert from "@/examples/takumi/alert";
 import takumi_badge from "@/examples/takumi/badge";
@@ -269,6 +324,63 @@ export const demos: Record<BaseName, DemoMap> = {
     totals: forme_totals,
     watermark: forme_watermark,
     "work-order": forme_work_order,
+  },
+  inkoxide: {
+    alert: inkoxide_alert,
+    badge: inkoxide_badge,
+    barcode: inkoxide_barcode,
+    card: inkoxide_card,
+    certificate: inkoxide_certificate,
+    code: inkoxide_code,
+    columns: inkoxide_columns,
+    "data-table": inkoxide_data_table,
+    divider: inkoxide_divider,
+    "event-agenda": inkoxide_event_agenda,
+    "event-ticket": inkoxide_event_ticket,
+    form: inkoxide_form,
+    "gift-certificate": inkoxide_gift_certificate,
+    graph: inkoxide_graph,
+    heading: inkoxide_heading,
+    "invoice-classic": inkoxide_invoice_classic,
+    "invoice-consultant": inkoxide_invoice_consultant,
+    "invoice-corporate": inkoxide_invoice_corporate,
+    "invoice-creative": inkoxide_invoice_creative,
+    "invoice-minimal": inkoxide_invoice_minimal,
+    "invoice-modern": inkoxide_invoice_modern,
+    "keep-together": inkoxide_keep_together,
+    "key-value": inkoxide_key_value,
+    "lesson-plan": inkoxide_lesson_plan,
+    link: inkoxide_link,
+    list: inkoxide_list,
+    "medical-intake-form": inkoxide_medical_intake_form,
+    "meeting-minutes": inkoxide_meeting_minutes,
+    "packing-slip": inkoxide_packing_slip,
+    "page-break": inkoxide_page_break,
+    "page-footer": inkoxide_page_footer,
+    "page-header": inkoxide_page_header,
+    "page-number": inkoxide_page_number,
+    "pdf-image": inkoxide_pdf_image,
+    "press-release": inkoxide_press_release,
+    progress: inkoxide_progress,
+    qrcode: inkoxide_qrcode,
+    quote: inkoxide_quote,
+    receipt: inkoxide_receipt,
+    "report-financial": inkoxide_report_financial,
+    "report-marketing": inkoxide_report_marketing,
+    "report-operations": inkoxide_report_operations,
+    "report-security": inkoxide_report_security,
+    section: inkoxide_section,
+    "shipping-label": inkoxide_shipping_label,
+    signature: inkoxide_signature,
+    spacer: inkoxide_spacer,
+    stack: inkoxide_stack,
+    stats: inkoxide_stats,
+    table: inkoxide_table,
+    text: inkoxide_text,
+    title: inkoxide_title,
+    totals: inkoxide_totals,
+    watermark: inkoxide_watermark,
+    "work-order": inkoxide_work_order,
   },
   takumi: {
     addresses: takumi_addresses,

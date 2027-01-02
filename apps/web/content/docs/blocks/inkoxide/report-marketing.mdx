@@ -1,0 +1,239 @@
+---
+title: "Report Marketing"
+description: "Marketing report document template."
+---
+
+<ComponentPreview base="inkoxide" name="report-marketing" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/report-marketing
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/report-marketing/report-marketing.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/report-marketing/report-marketing.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/report-marketing/report-layout.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/report-marketing/report-layout.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/report-marketing/report.types.ts"
+  base="inkoxide"
+  title="components/pdf/blocks/report-marketing/report.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/badge/badge.tsx"
+  base="inkoxide"
+  title="components/pdf/badge/badge.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.tsx"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/data-table/data-table.types.ts"
+  base="inkoxide"
+  title="components/pdf/data-table/data-table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/graph/graph.styles.ts"
+  base="inkoxide"
+  title="components/pdf/graph/graph.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/graph/graph.tsx"
+  base="inkoxide"
+  title="components/pdf/graph/graph.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/graph/graph.types.ts"
+  base="inkoxide"
+  title="components/pdf/graph/graph.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/graph/graph.utils.ts"
+  base="inkoxide"
+  title="components/pdf/graph/graph.utils.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/key-value/key-value.tsx"
+  base="inkoxide"
+  title="components/pdf/key-value/key-value.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.styles.ts"
+  base="inkoxide"
+  title="components/pdf/list/list.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.tsx"
+  base="inkoxide"
+  title="components/pdf/list/list.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.types.ts"
+  base="inkoxide"
+  title="components/pdf/list/list.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-footer/page-footer.tsx"
+  base="inkoxide"
+  title="components/pdf/page-footer/page-footer.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-header/page-header.tsx"
+  base="inkoxide"
+  title="components/pdf/page-header/page-header.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-number/page-number.tsx"
+  base="inkoxide"
+  title="components/pdf/page-number/page-number.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/section/section.tsx"
+  base="inkoxide"
+  title="components/pdf/section/section.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.tsx"
+  base="inkoxide"
+  title="components/pdf/table/table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.types.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/text/text.tsx"
+  base="inkoxide"
+  title="components/pdf/text/text.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-svg.tsx"
+  base="inkoxide"
+  title="lib/pdf-svg.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MarketingReportDocument } from "@/components/pdf/report-marketing";
+```
+
+```tsx
+<MarketingReportDocument />
+```

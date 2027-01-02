@@ -59,7 +59,7 @@ const nextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["@formepdf/core", "bloodpdf"],
+  serverExternalPackages: ["@formepdf/core", "@inkoxide/react", "bloodpdf"],
   turbopack: {
     resolveAlias: {
       // bloodpdf's SDK references a repo-only fallback path that isn't on npm.

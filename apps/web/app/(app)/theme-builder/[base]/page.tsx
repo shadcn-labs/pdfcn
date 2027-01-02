@@ -13,6 +13,8 @@ const BASE_COPY: Record<BaseName, string> = {
     "Design and export a reusable pdfcn theme with a live PDF preview powered by bloodpdf.",
   forme:
     "Design and export a reusable pdfcn theme with a live PDF preview powered by Forme.",
+  inkoxide:
+    "Design and export a reusable pdfcn theme with a live PDF preview powered by Inkoxide.",
   takumi:
     "Design and export a reusable pdfcn theme with a live PDF preview powered by Takumi.",
 };

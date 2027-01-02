@@ -26,6 +26,7 @@ const themeSummary = (entry: (typeof THEMES)[number]) => ({
 const THEME_BUILDER_ROUTES: Record<string, string> = {
   bloodpdf: ROUTES.THEME_BUILDER_BLOODPDF,
   forme: ROUTES.THEME_BUILDER_FORME,
+  inkoxide: ROUTES.THEME_BUILDER_INKOXIDE,
   takumi: ROUTES.THEME_BUILDER_TAKUMI,
 };
 
@@ -110,7 +111,7 @@ export const ApplyThemeTool = () => {
       properties: {
         base: {
           description: "PDF rendering engine (default: takumi)",
-          enum: ["takumi", "forme", "bloodpdf"],
+          enum: ["takumi", "forme", "bloodpdf", "inkoxide"],
           type: "string",
         },
         name: {

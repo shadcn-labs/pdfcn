@@ -1,0 +1,122 @@
+---
+title: "Page Footer"
+description: "Repeating page footer."
+---
+
+<ComponentPreview base="inkoxide" name="page-footer" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/page-footer
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-footer/page-footer.tsx"
+  base="inkoxide"
+  title="components/pdf/page-footer/page-footer.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PageFooter } from "@/components/pdf/page-footer";
+```
+
+```tsx
+<PageFooter leftText="pdfcn" rightText="Confidential" />
+```
+
+## API Reference
+
+### PageFooter
+
+| Prop         | Type                                                                               | Default  |
+| ------------ | ---------------------------------------------------------------------------------- | -------- |
+| `leftText`   | `string`                                                                           | -        |
+| `rightText`  | `string`                                                                           | -        |
+| `centerText` | `string`                                                                           | -        |
+| `variant`    | `'simple' \| 'centered' \| 'branded' \| 'minimal' \| 'three-column' \| 'detailed'` | 'simple' |
+| `background` | `string`                                                                           | -        |
+| `textColor`  | `string`                                                                           | -        |
+| `marginTop`  | `number`                                                                           | -        |
+| `address`    | `string`                                                                           | -        |
+| `phone`      | `string`                                                                           | -        |
+| `email`      | `string`                                                                           | -        |
+| `website`    | `string`                                                                           | -        |
+| `fixed`      | `boolean`                                                                          | false    |
+| `sticky`     | `boolean`                                                                          | false    |
+| `noWrap`     | `boolean`                                                                          | true     |

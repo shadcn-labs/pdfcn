@@ -15,7 +15,7 @@ interface BlockInfo {
 
 const BLOCKS: BlockInfo[] = [
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Traditional invoice layout with company header, bill-to section, itemized table, and payment terms.",
     installCommand:
@@ -25,7 +25,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Professional invoice designed for consulting services with hourly billing sections.",
     installCommand:
@@ -35,7 +35,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Clean corporate invoice with modern styling and structured data tables.",
     installCommand:
@@ -45,7 +45,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Visually distinctive invoice with creative layout and accent colors.",
     installCommand:
@@ -55,7 +55,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Stripped-down invoice with clean typography and generous whitespace.",
     installCommand:
@@ -65,7 +65,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Contemporary invoice with bold headers and a polished layout.",
     installCommand:
@@ -75,7 +75,7 @@ const BLOCKS: BlockInfo[] = [
     type: "invoice",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Comprehensive financial report with summary metrics, data tables, and charts.",
     installCommand:
@@ -85,7 +85,7 @@ const BLOCKS: BlockInfo[] = [
     type: "report",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Marketing performance report with KPI summaries, campaign data, and trend analysis.",
     installCommand:
@@ -95,7 +95,7 @@ const BLOCKS: BlockInfo[] = [
     type: "report",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Operational metrics report with status tracking, progress indicators, and risk assessment.",
     installCommand:
@@ -105,7 +105,7 @@ const BLOCKS: BlockInfo[] = [
     type: "report",
   },
   {
-    bases: ["takumi", "forme", "bloodpdf"],
+    bases: ["takumi", "forme", "bloodpdf", "inkoxide"],
     description:
       "Security audit report with compliance metrics, vulnerability tracking, and incident summary.",
     installCommand:
@@ -305,7 +305,7 @@ export const PreviewBlockTool = () => {
       properties: {
         base: {
           description: "PDF rendering engine (default: takumi)",
-          enum: ["takumi", "forme", "bloodpdf"],
+          enum: ["takumi", "forme", "bloodpdf", "inkoxide"],
           type: "string",
         },
         name: {

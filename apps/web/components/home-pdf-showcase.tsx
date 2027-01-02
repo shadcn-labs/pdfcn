@@ -19,7 +19,12 @@ import type {
   PdfRecipe,
   PdfRecipeId,
 } from "@/components/home-pdf-preview";
-import { BloodpdfIcon, FormeIcon, TakumiIcon } from "@/components/icons";
+import {
+  BloodpdfIcon,
+  FormeIcon,
+  InkoxideIcon,
+  TakumiIcon,
+} from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,6 +60,7 @@ const codeCache = new Map<string, HomePdfCodeOutput>();
 const homePdfBaseIcons: Record<HomePdfBase, typeof TakumiIcon> = {
   bloodpdf: BloodpdfIcon,
   forme: FormeIcon,
+  inkoxide: InkoxideIcon,
   takumi: TakumiIcon,
 };
 

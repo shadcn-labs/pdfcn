@@ -31,7 +31,7 @@ Branch names seen in merged PRs: `feat/<name>-block`, `fix/<topic>`, `style/<top
 ## 3. Implement
 
 Follow [components.md](components.md) or [blocks.md](blocks.md), including the registration
-checklist, for **every** base (`takumi`, `forme`, `bloodpdf`). If you leave a base for a
+checklist, for **every** base (`takumi`, `forme`, `bloodpdf`, `inkoxide`). If you leave a base for a
 follow-up, say so in the PR and list the block in `PARTIAL_BLOCK_BASES` in
 `components/web-mcp/pdf-tool.tsx`.
 

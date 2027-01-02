@@ -1,0 +1,242 @@
+---
+title: "Medical Intake Form"
+description: "Printable patient intake and registration form with personal, insurance, medical history, and consent sections."
+---
+
+<ComponentPreview base="inkoxide" name="medical-intake-form" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/medical-intake-form
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/medical-intake-form/medical-intake-form.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/medical-intake-form/medical-intake-form.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/medical-intake-form/medical-intake-form.types.ts"
+  base="inkoxide"
+  title="components/pdf/blocks/medical-intake-form/medical-intake-form.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.styles.ts"
+  base="inkoxide"
+  title="components/pdf/form/form.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.tsx"
+  base="inkoxide"
+  title="components/pdf/form/form.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/form/form.types.ts"
+  base="inkoxide"
+  title="components/pdf/form/form.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.styles.ts"
+  base="inkoxide"
+  title="components/pdf/list/list.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.tsx"
+  base="inkoxide"
+  title="components/pdf/list/list.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/list/list.types.ts"
+  base="inkoxide"
+  title="components/pdf/list/list.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-footer/page-footer.tsx"
+  base="inkoxide"
+  title="components/pdf/page-footer/page-footer.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-header/page-header.tsx"
+  base="inkoxide"
+  title="components/pdf/page-header/page-header.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/pdf-image/pdf-image.tsx"
+  base="inkoxide"
+  title="components/pdf/pdf-image/pdf-image.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/section/section.tsx"
+  base="inkoxide"
+  title="components/pdf/section/section.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/signature/signature.tsx"
+  base="inkoxide"
+  title="components/pdf/signature/signature.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.styles.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.styles.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.tsx"
+  base="inkoxide"
+  title="components/pdf/table/table.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/table/table.types.ts"
+  base="inkoxide"
+  title="components/pdf/table/table.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/text/text.tsx"
+  base="inkoxide"
+  title="components/pdf/text/text.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MedicalIntakeFormDocument } from "@/components/pdf/blocks/medical-intake-form/medical-intake-form";
+```
+
+```tsx
+<MedicalIntakeFormDocument
+  clinicName="Sunrise Family Medicine"
+  clinicAddress="200 Health Plaza, Denver, CO 80202"
+  clinicPhone="(303) 555-0180"
+  accentColor="#0d9488"
+/>
+```
+
+## Sections
+
+Every section is rendered by default and can be hidden by setting its prop to `false`.
+
+```tsx
+<MedicalIntakeFormDocument
+  clinicName="Sunrise Family Medicine"
+  personalInfo
+  emergencyContact
+  insurance
+  medicalHistory
+  medications
+  allergies
+  reasonForVisit
+  consent
+/>
+```
+
+| Prop               | Section                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| `personalInfo`     | Name, date of birth, gender, phone, email, and address fields |
+| `emergencyContact` | Contact name, relationship, and phone fields                  |
+| `insurance`        | Provider, policy, group, and subscriber fields                |
+| `medicalHistory`   | Condition checklist with allergy and medication prompts       |
+| `medications`      | Medication, dosage, frequency, and prescribing doctor table   |
+| `allergies`        | Allergen, reaction, and severity table                        |
+| `reasonForVisit`   | Free-text area for symptoms and reason for the visit          |
+| `consent`          | HIPAA authorization, treatment consent, and signature lines   |
+
+## Props
+
+| Prop            | Type         | Description                                                 |
+| --------------- | ------------ | ----------------------------------------------------------- |
+| `clinicName`    | `string`     | Clinic name shown in the header and consent text            |
+| `clinicLogo`    | `string`     | Optional logo image source                                  |
+| `clinicAddress` | `string`     | Address shown in the header and footer                      |
+| `clinicPhone`   | `string`     | Phone number shown in the header and footer                 |
+| `accentColor`   | `string`     | Theme token or CSS color used for section rules and accents |
+| `theme`         | `PdfcnTheme` | Theme override for the whole document                       |

@@ -1,0 +1,161 @@
+---
+title: "Press Release"
+description: "Printable press release document with headline, body, quotes, and media contact info."
+---
+
+<ComponentPreview base="inkoxide" name="press-release" hideCode />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @pdfcn/inkoxide/press-release
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @inkoxide/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/press-release/press-release.tsx"
+  base="inkoxide"
+  title="components/pdf/blocks/press-release/press-release.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/theme-provider.tsx"
+  base="inkoxide"
+  title="components/pdf/theme-provider.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/resolve-color.ts"
+  base="inkoxide"
+  title="lib/resolve-color.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/professional.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/professional.ts"
+/>
+
+<ComponentSource
+  src="registry/themes/primitives.ts"
+  base="inkoxide"
+  title="lib/pdf-themes/primitives.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-themes.ts"
+  base="inkoxide"
+  title="types/pdf-themes.ts"
+/>
+
+<ComponentSource
+  src="registry/types/pdf-components.ts"
+  base="inkoxide"
+  title="types/pdf-components.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/blocks/press-release/press-release.types.ts"
+  base="inkoxide"
+  title="components/pdf/blocks/press-release/press-release.types.ts"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-footer/page-footer.tsx"
+  base="inkoxide"
+  title="components/pdf/page-footer/page-footer.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/page-header/page-header.tsx"
+  base="inkoxide"
+  title="components/pdf/page-header/page-header.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/pdf-image/pdf-image.tsx"
+  base="inkoxide"
+  title="components/pdf/pdf-image/pdf-image.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/section/section.tsx"
+  base="inkoxide"
+  title="components/pdf/section/section.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/components/text/text.tsx"
+  base="inkoxide"
+  title="components/pdf/text/text.tsx"
+/>
+
+<ComponentSource
+  src="registry/bases/inkoxide/lib/pdf-primitives.tsx"
+  base="inkoxide"
+  title="lib/pdf-primitives.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PressReleaseDocument } from "@/components/pdf/press-release";
+```
+
+```tsx
+<PressReleaseDocument
+  companyName="Acme Corp"
+  date="September 10, 2026"
+  headline="Acme Corp Launches Revolutionary PDF Toolkit for Developers"
+  subheadline="New open-source library makes generating professional PDFs in React effortless"
+  dateline={{ city: "San Francisco", state: "CA" }}
+  body={[
+    "Acme Corp today announced the launch of pdfcn, an open-source React component library for generating professional PDF documents.",
+    "pdfcn is designed to work seamlessly with shadcn/ui and follows the same registry-based distribution model.",
+  ]}
+  quotes={[
+    {
+      text: "We built pdfcn because generating PDFs in React was unnecessarily painful.",
+      author: "Jane Doe",
+      title: "CTO, Acme Corp",
+    },
+  ]}
+  boilerplate="Acme Corp is a leading provider of developer tools and open-source software."
+  mediaContact={{
+    name: "Press Team",
+    email: "press@acme.com",
+    phone: "(555) 123-4567",
+  }}
+  accentColor="#1e40af"
+/>
+```

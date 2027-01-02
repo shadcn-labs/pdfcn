@@ -14,6 +14,8 @@
   "dependencies": {
     "@formepdf/core": "^0.25.0",
     "@formepdf/react": "^0.25.0",
+    "@inkoxide/react": "^2.1.1",
+    "@inkoxide/wasm": "^2.1.1",
     "@takumi-rs/helpers": "^2.10.0",
     "@vercel/analytics": "^2.0.1",
     "@web-kits/audio": "^0.1.0",

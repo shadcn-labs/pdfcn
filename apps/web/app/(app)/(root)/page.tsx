@@ -23,7 +23,8 @@ const IndexPage = () => (
               <>
                 Ready to use, customizable pdf components for React.
                 <br className="hidden sm:block" />
-                Built on Takumi, Forme, and bloodpdf. Distributed via shadcn.
+                Built on Takumi, Forme, bloodpdf, and Inkoxide. Distributed via
+                shadcn.
               </>
             }
             descriptionClassName="max-w-2xl text-lg sm:text-xl"
